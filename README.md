@@ -9,6 +9,30 @@
 - [`BUILD_GUIDE.md`](BUILD_GUIDE.md) — official scorecard alignment, exact event cutoff, phases, Windows strategy, verification plan, evidence rules, and test matrix.
 - [`FRONTEND_SPEC.md`](FRONTEND_SPEC.md) — selected surfaces, copy, state labels, interaction/privacy defaults, visual system, responsive behavior, and accessibility contract.
 
+## Implementation
+
+The app lives in this repository alongside the planning documents:
+
+```text
+src/            React/TypeScript UI, domain logic (lib/), patrol engine, Omega workflow
+server/         local API worker (omega-cli.ts)
+tests/          unit, workflow and pull-the-plug recovery tests
+src-tauri/      Tauri 2 host (Windows target)
+```
+
+Requires Node.js 22.18+ and pnpm.
+
+```bash
+pnpm install
+pnpm dev        # UI on http://localhost:1420
+pnpm omega      # local API on http://127.0.0.1:8787
+pnpm test       # vitest
+pnpm build      # production web build
+```
+
+Status: the core workflow is implemented and tested on Linux. The Tauri Windows shell is scaffolded but not built or run on Windows; the six-hour run, SonarQube gate and native capture remain open per `BUILD_GUIDE.md`.
+
+
 ## Selected planning defaults
 
 - Local-first Tauri 2 Windows desktop app with React/TypeScript and a local Node.js Omega worker.
