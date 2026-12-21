@@ -394,6 +394,119 @@ select {
   margin-bottom: var(--space-1);
 }
 
+/* Story sections */
+.story {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+  gap: var(--space-6);
+  align-items: center;
+  margin-top: var(--space-6);
+  padding: var(--space-7) var(--space-6);
+  border-radius: 8px;
+  background-size: cover;
+  background-position: center;
+}
+.story-route {
+  background-image: linear-gradient(rgba(246, 242, 233, 0.9), rgba(246, 242, 233, 0.92)),
+    url("/assets/cue-route-patrol-story.jpg");
+}
+.story-evidence {
+  background-image: linear-gradient(rgba(246, 242, 233, 0.9), rgba(246, 242, 233, 0.92)),
+    url("/assets/cue-evidence-audit-bg.jpg");
+}
+.story-copy p {
+  max-width: 46rem;
+}
+.story-foreground {
+  width: 100%;
+  max-width: 28rem;
+  justify-self: center;
+}
+.route-strip {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--space-2);
+  font-family: var(--mono);
+  font-size: 0.875rem;
+}
+.route-strip li {
+  border-left: 3px solid var(--strong-rule);
+  padding: var(--space-2) var(--space-3);
+  background: var(--surface);
+}
+.route-strip li[aria-current="step"] {
+  border-left-color: var(--accent);
+  font-weight: 600;
+}
+@media (max-width: 899px) {
+  .story {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Limits */
+.limits {
+  margin-top: var(--space-6);
+  max-width: 56rem;
+}
+
+/* Header context */
+.header-context {
+  margin-left: auto;
+  text-align: right;
+}
+.header-sub {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+
+/* Row extras */
+.row-id {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+.path-reveal {
+  background: var(--paper);
+  border: 1px solid var(--strong-rule);
+  padding: var(--space-1) var(--space-2);
+  overflow-wrap: anywhere;
+}
+.inspector-title {
+  margin-bottom: var(--space-1);
+}
+.trace-ref {
+  color: var(--muted);
+}
+.hero-routes {
+  list-style: none;
+  margin: 0;
+  padding: var(--space-2) var(--space-4);
+}
+.hero-routes li {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-2) 0;
+  border-bottom: 1px dotted var(--rule);
+}
+
+/* Patch Review */
+.patch-list {
+  list-style: none;
+  padding: 0;
+}
+.patch-item {
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  padding: var(--space-4);
+  margin-bottom: var(--space-4);
+  background: var(--surface);
+}
+
 @media (prefers-reduced-motion: reduce) {
   * {
     transition: none !important;

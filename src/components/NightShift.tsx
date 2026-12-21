@@ -1,5 +1,5 @@
 import type { Dispatch } from "react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import type { Action, CueState, RouteRow } from "../lib/state";
 import type { HumanDisposition } from "../lib/types";
 
@@ -11,6 +11,21 @@ const DISPOSITIONS: HumanDisposition[] = [
   "Cannot determine",
 ];
 
+const NARROW_QUERY = "(max-width: 899px)";
+
+function useNarrow(): boolean {
+  const [narrow, setNarrow] = useState(
+    () => typeof window !== "undefined" && window.matchMedia(NARROW_QUERY).matches,
+  );
+  useEffect(() => {
+    const mq = window.matchMedia(NARROW_QUERY);
+    const onChange = (e: MediaQueryListEvent): void => setNarrow(e.matches);
+    mq.addEventListener("change", onChange);
+    return () => mq.removeEventListener("change", onChange);
+  }, []);
+  return narrow;
+}
+
 export function NightShift(props: {
   state: CueState;
   dispatch: Dispatch<Action>;
@@ -18,6 +33,8 @@ export function NightShift(props: {
 }) {
   const { state, dispatch } = props;
   const [busy, setBusy] = useState(false);
+  const [revealPath, setRevealPath] = useState(false);
+  const narrow = useNarrow();
   const selected = state.rows.find((r) => r.route.id === state.selectedRouteId) ?? null;
 
   async function startRun(): Promise<void> {
@@ -60,12 +77,17 @@ export function NightShift(props: {
     dispatch({ type: "interrupted", reason: "The run was stopped mid-task. A checkpoint was saved." });
   }
 
-  const canStart = Boolean(state.manifest) && !busy && !state.runId;
-  const controlsDisabled = !state.runId || busy;
+  const canStart = Boolean(state.manifest) && !busy && !state.runId && !narrow;
+  const controlsDisabled = !state.runId || busy || narrow;
 
   return (
     <section aria-labelledby="run-title" className="surface">
       <h1 id="run-title">Night Shift</h1>
+      {narrow && (
+        <p className="notice" role="status">
+          Review-only layout. Starting, stopping and resuming runs require the desktop workspace.
+        </p>
+      )}
       <p className="lede">
         A durable Omega workflow: Scout observes route states, Triage scopes
         work, the Verifier/Reporter gates results. Every step is checkpointed.
@@ -122,6 +144,7 @@ export function NightShift(props: {
                     >
                       {row.route.label}
                     </button>
+                    <span className="mono row-id">{row.route.id}</span>
                   </td>
                   <td>{row.visit}</td>
                   <td>{row.disposition}</td>
@@ -136,20 +159,43 @@ export function NightShift(props: {
           <h2>Inspector</h2>
           {selected ? (
             <>
+              <h3 className="inspector-title">{selected.route.label}</h3>
               <p className="mono">{selected.route.id}</p>
               <dl className="facts">
+                <dt>Run / target</dt>
+                <dd className="mono">{state.runId ?? "No run"} / {state.manifest?.targetAlias ?? "No target"}</dd>
+                <dt>Manifest</dt>
+                <dd className="mono">
+                  {state.manifest?.manifestId ?? "None"} (rev. {state.manifest?.routeStates.length ?? 0} route states)
+                </dd>
                 <dt>Visit status</dt>
                 <dd>{selected.visit}</dd>
                 <dt>Human review</dt>
                 <dd>{selected.disposition}</dd>
                 <dt>Evidence</dt>
                 <dd>{selected.evidence}</dd>
+                <dt>Uncertainty</dt>
+                <dd>
+                  {selected.visit === "Observed"
+                    ? "Automated observation only. A human must review it."
+                    : "No observation recorded. Blocked or errored route states stay in coverage."}
+                </dd>
               </dl>
+              <button
+                type="button"
+                className="button-secondary"
+                aria-expanded={revealPath}
+                onClick={() => setRevealPath((v) => !v)}
+              >
+                {revealPath ? "Hide" : "Reveal"} route path locally
+              </button>
+              {revealPath && <p className="mono path-reveal">{selected.route.path}</p>}
               <div className="field">
                 <label htmlFor="disposition">Record human disposition</label>
                 <select
                   id="disposition"
                   value={selected.disposition}
+                  disabled={narrow}
                   onChange={(e) =>
                     dispatch({
                       type: "disposition",
@@ -164,6 +210,9 @@ export function NightShift(props: {
                     </option>
                   ))}
                 </select>
+                <p className="help">
+                  A disposition is a separate human record. It never overwrites the raw observation.
+                </p>
               </div>
             </>
           ) : (
@@ -179,6 +228,7 @@ export function NightShift(props: {
               <li key={event.seq} className={`trace-item trace-${event.result}`}>
                 <span className="mono">#{event.seq}</span>{" "}
                 <span className="trace-actor">{event.actor}</span> {event.summary}
+                {event.routeStateId && <span className="mono trace-ref"> [{event.routeStateId}]</span>}
               </li>
             ))}
           </ol>
@@ -186,6 +236,13 @@ export function NightShift(props: {
       </div>
 
       <div className="button-row">
+        <button
+          type="button"
+          className="button-secondary"
+          onClick={() => dispatch({ type: "go", surface: "patch" })}
+        >
+          Open Patch Review
+        </button>
         <button
           type="button"
           className="button-secondary"

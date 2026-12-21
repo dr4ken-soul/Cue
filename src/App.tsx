@@ -5,6 +5,7 @@ import { Header } from "./components/Header";
 import { Welcome } from "./components/Welcome";
 import { Setup } from "./components/Setup";
 import { NightShift } from "./components/NightShift";
+import { PatchReview } from "./components/PatchReview";
 import { EvidenceFolio } from "./components/EvidenceFolio";
 import { RecoveryReview } from "./components/RecoveryReview";
 
@@ -20,7 +21,7 @@ export function App() {
     } catch (err) {
       const message =
         err instanceof ManifestError
-          ? `${err.field}: ${err.message}`
+          ? err.message
           : err instanceof SyntaxError
             ? `manifest: invalid JSON (${err.message})`
             : "manifest: unknown error";
@@ -28,17 +29,26 @@ export function App() {
     }
   }
 
+  const runContext = state.manifest
+    ? `${state.manifest.targetAlias} / ${state.manifest.manifestId}${state.runId ? ` / ${state.runId}` : ""}`
+    : "No project selected";
+  const checkpoint = state.checkpoint
+    ? `checkpoint ${state.checkpoint.completed} done, ${state.checkpoint.pending} pending`
+    : null;
+
   return (
     <div className="app-shell">
       <Header
         surface={state.surface}
         status={runStatusText(state)}
+        runContext={runContext}
+        checkpoint={checkpoint}
         onNavigate={(surface) => dispatch({ type: "go", surface })}
       />
       <main id="main" className="main">
         {notice && <p className="notice">{notice}</p>}
         {state.surface === "welcome" && (
-          <Welcome onStart={() => dispatch({ type: "go", surface: "setup" })} />
+          <Welcome state={state} onStart={() => dispatch({ type: "go", surface: "setup" })} />
         )}
         {state.surface === "setup" && (
           <Setup
@@ -51,6 +61,7 @@ export function App() {
         {state.surface === "nightshift" && (
           <NightShift state={state} dispatch={dispatch} onNotice={setNotice} />
         )}
+        {state.surface === "patch" && <PatchReview state={state} />}
         {state.surface === "folio" && <EvidenceFolio state={state} />}
         {state.surface === "recovery" && (
           <RecoveryReview state={state} dispatch={dispatch} />

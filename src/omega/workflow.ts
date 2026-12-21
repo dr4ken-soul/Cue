@@ -7,8 +7,9 @@
  */
 import { manifestHash } from "../lib/manifest.ts";
 import { patrolRoute, type PatrolResult } from "../patrol/patrol.ts";
-import type { RouteRow } from "../lib/state.ts";
-import type { Manifest, TraceEvent, WorkItem } from "../lib/types.ts";
+import { interpretTriage, type ProviderConfig, type TriageNote } from "../lib/provider.ts";
+import type { RouteRow } from "../lib/state";
+import type { Manifest, SonarIssue, TraceEvent, WorkItem } from "../lib/types";
 
 export interface OmegaRun {
   runId: string;
@@ -18,6 +19,8 @@ export interface OmegaRun {
   pendingRouteIds: string[];
   workItems: WorkItem[];
   events: Omit<TraceEvent, "seq">[];
+  triageNotes: Map<string, TriageNote>;
+  sonarIssues: SonarIssue[];
 }
 
 export function newRunId(): string {
@@ -36,6 +39,8 @@ export function createRun(manifest: Manifest, runId = newRunId()): OmegaRun {
     pendingRouteIds: manifest.routeStates.map((r) => r.id),
     workItems: [],
     events: [],
+    triageNotes: new Map(),
+    sonarIssues: [],
   };
 }
 
@@ -66,8 +71,31 @@ export async function scoutStep(run: OmegaRun, routeId: string, fetchImpl?: type
 }
 
 /** Triage: turn failed observations into bounded work items, never invent fixes. */
-export function triageStep(run: OmegaRun, result: PatrolResult): WorkItem[] {
+export async function triageStep(
+  run: OmegaRun,
+  result: PatrolResult,
+  config: ProviderConfig = { provider: "none", model: "none", apiKey: null },
+  fetchImpl: typeof fetch = fetch,
+): Promise<WorkItem[]> {
   const failed = result.observations.filter((o) => o.result === "fail");
+  const note = await interpretTriage(
+    {
+      routeLabel: run.manifest.routeStates.find((r) => r.id === result.routeId)?.label ?? result.routeId,
+      checks: failed.map((o) => o.check),
+      details: failed.map((o) => o.detail),
+    },
+    config,
+    fetchImpl,
+  );
+  run.triageNotes.set(result.routeId, note);
+  event(
+    run,
+    "triage",
+    `Triage note (${note.source === "model" ? `model ${note.model}` : "local"}): ${note.note}`,
+    "info",
+    result.routeId,
+  );
+
   if (failed.length === 0) {
     event(run, "triage", `No actionable issue for ${result.routeId}.`, "info", result.routeId);
     return [];
@@ -90,6 +118,50 @@ export function triageStep(run: OmegaRun, result: PatrolResult): WorkItem[] {
     result.routeId,
   );
   return [item];
+}
+
+/**
+ * Scout's approved SonarQube intake: read-only issue list from the public
+ * project when credentials are configured. Each issue keeps its key, rule,
+ * file, line and severity exactly as Sonar reports them.
+ */
+export async function sonarIntake(
+  run: OmegaRun,
+  env: Record<string, string | undefined>,
+  fetchImpl: typeof fetch = fetch,
+): Promise<SonarIssue[]> {
+  const token = env.SONAR_TOKEN?.trim();
+  const project = env.SONAR_PROJECT_KEY?.trim();
+  const org = env.SONAR_ORG?.trim();
+  if (!token || !project) {
+    event(run, "scout", "Sonar intake skipped: SONAR_TOKEN or SONAR_PROJECT_KEY is not configured.", "info");
+    return [];
+  }
+  const url = `https://sonarcloud.io/api/issues/search?componentKeys=${encodeURIComponent(project)}${org ? `&organization=${encodeURIComponent(org)}` : ""}&resolved=false&ps=50`;
+  try {
+    const res = await fetchImpl(url, { headers: { Authorization: `Bearer ${token}` } });
+    if (!res.ok) {
+      event(run, "scout", `Sonar intake failed: HTTP ${res.status}. No issues imported.`, "error");
+      return [];
+    }
+    const data = (await res.json()) as {
+      issues?: Array<{ key: string; rule: string; component: string; line?: number; severity?: string; message?: string }>;
+    };
+    const issues: SonarIssue[] = (data.issues ?? []).map((i) => ({
+      key: i.key,
+      rule: i.rule,
+      component: i.component,
+      line: i.line ?? null,
+      severity: i.severity ?? "UNKNOWN",
+      message: i.message ?? "",
+    }));
+    run.sonarIssues = issues;
+    event(run, "scout", `Sonar intake: ${issues.length} open issue(s) imported read-only from ${project}.`, "ok");
+    return issues;
+  } catch {
+    event(run, "scout", "Sonar intake failed: project unreachable. No issues imported.", "error");
+    return [];
+  }
 }
 
 /** Verifier/Reporter: record durable completion for one route state. */

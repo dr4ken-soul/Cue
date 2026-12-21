@@ -120,6 +120,15 @@ export interface TraceEvent {
   checkpointRef?: string;
 }
 
+export interface SonarIssue {
+  key: string;
+  rule: string;
+  component: string;
+  line: number | null;
+  severity: string;
+  message: string;
+}
+
 export interface WorkItem {
   id: string;
   sourceObservationIds: string[];

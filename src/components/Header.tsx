@@ -1,6 +1,6 @@
 import type { CueState } from "../lib/state";
 
-const SURFACES: Array<{ id: CueState["surface"]; label: string }> = [
+const RAIL: Array<{ id: CueState["surface"]; label: string }> = [
   { id: "welcome", label: "Overview" },
   { id: "setup", label: "Setup" },
   { id: "nightshift", label: "Night Shift" },
@@ -10,6 +10,8 @@ const SURFACES: Array<{ id: CueState["surface"]; label: string }> = [
 export function Header(props: {
   surface: CueState["surface"];
   status: string;
+  runContext: string;
+  checkpoint: string | null;
   onNavigate: (surface: CueState["surface"]) => void;
 }) {
   return (
@@ -18,8 +20,8 @@ export function Header(props: {
         <img className="brand-mark" src="/assets/cue-logo.png" alt="" aria-hidden="true" />
         <span className="brand-word">Cue</span>
       </div>
-      <nav aria-label="Primary" className="nav">
-        {SURFACES.map((s) => (
+      <nav aria-label="Primary" className="rail">
+        {RAIL.map((s) => (
           <button
             key={s.id}
             type="button"
@@ -31,9 +33,13 @@ export function Header(props: {
           </button>
         ))}
       </nav>
-      <p className="header-status mono" aria-live="polite">
-        {props.status}
-      </p>
+      <div className="header-context">
+        <p className="mono header-status" aria-live="polite">
+          {props.status}
+        </p>
+        <p className="mono header-sub">{props.runContext}</p>
+        {props.checkpoint && <p className="mono header-sub">{props.checkpoint}</p>}
+      </div>
     </header>
   );
 }

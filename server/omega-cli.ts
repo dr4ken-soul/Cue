@@ -5,9 +5,10 @@
 import { createServer, type IncomingMessage, type ServerResponse } from "node:http";
 import { readFileSync, existsSync } from "node:fs";
 import { join } from "node:path";
-import { createRun, newRunId, scoutStep, triageStep, verifierStep, type OmegaRun } from "../src/omega/workflow.ts";
+import { createRun, newRunId, scoutStep, sonarIntake, triageStep, verifierStep, type OmegaRun } from "../src/omega/workflow.ts";
 import { validateManifest } from "../src/lib/manifest.ts";
-import { appendEvent, loadCheckpointRaw, runDir, saveCheckpoint, writeMorningReport } from "../src/lib/run-store.ts";
+import { appendEvent, deleteRun, exportRun, listRunFiles, loadCheckpointRaw, runDir, saveCheckpoint, writeMorningReport } from "../src/lib/run-store.ts";
+import { providerConfigFromEnv } from "../src/lib/provider.ts";
 import { RUNTIME_VERSION, CHECKPOINT_SCHEMA_VERSION, parseCheckpoint } from "../src/lib/checkpoint.ts";
 import type { Checkpoint, Manifest } from "../src/lib/types.ts";
 
@@ -57,7 +58,7 @@ async function step(run: RunState): Promise<boolean> {
   if (!routeId) return false;
   const result = await scoutStep(run, routeId);
   run.results.set(routeId, result);
-  triageStep(run, result);
+  await triageStep(run, result, providerConfigFromEnv(process.env));
   verifierStep(run, routeId);
   pending.shift();
   persist(run);
@@ -80,6 +81,7 @@ async function handle(req: IncomingMessage, res: ServerResponse): Promise<void> 
     pending.length = 0;
     pending.push(...run.pendingRouteIds);
     persist(run);
+    await sonarIntake(run, process.env);
 
     // Execute the whole manifest, one durable step at a time.
     while (pending.length > 0 && !run.stopped) {
@@ -152,6 +154,46 @@ async function handle(req: IncomingMessage, res: ServerResponse): Promise<void> 
   if (req.method === "GET" && cpMatch) {
     const raw = loadCheckpointRaw(cpMatch[1]);
     json(res, raw ? 200 : 404, raw ? parseCheckpoint(raw) : { error: "No checkpoint." });
+    return;
+  }
+
+  const filesMatch = /^\/api\/run\/([^/]+)\/files$/.exec(url);
+  if (req.method === "GET" && filesMatch) {
+    json(res, 200, { runId: filesMatch[1], files: listRunFiles(filesMatch[1]) });
+    return;
+  }
+
+  const exportMatch = /^\/api\/run\/([^/]+)\/export$/.exec(url);
+  if (req.method === "POST" && exportMatch) {
+    const body = JSON.parse(await readBody(req)) as { destination?: string };
+    if (!body.destination) {
+      json(res, 400, { error: "A destination folder is required for a local export." });
+      return;
+    }
+    try {
+      const written = exportRun(exportMatch[1], body.destination);
+      json(res, 200, { exported: written });
+    } catch (err) {
+      json(res, 400, { error: err instanceof Error ? err.message : "Export failed." });
+    }
+    return;
+  }
+
+  const deleteMatch = /^\/api\/run\/([^/]+)$/.exec(url);
+  if (req.method === "DELETE" && deleteMatch) {
+    const body = JSON.parse(await readBody(req) || "{}") as { confirm?: boolean };
+    if (body.confirm !== true) {
+      json(res, 400, {
+        error: "Deletion requires explicit confirmation.",
+        runId: deleteMatch[1],
+        willDelete: listRunFiles(deleteMatch[1]),
+      });
+      return;
+    }
+    const files = listRunFiles(deleteMatch[1]);
+    deleteRun(deleteMatch[1]);
+    runs.delete(deleteMatch[1]);
+    json(res, 200, { deleted: deleteMatch[1], files });
     return;
   }
 

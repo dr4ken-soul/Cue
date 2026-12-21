@@ -18,7 +18,7 @@ export interface RouteRow {
 }
 
 export interface CueState {
-  surface: "welcome" | "setup" | "nightshift" | "folio" | "recovery";
+  surface: "welcome" | "setup" | "nightshift" | "patch" | "folio" | "recovery";
   manifest: Manifest | null;
   manifestError: string | null;
   runId: string | null;

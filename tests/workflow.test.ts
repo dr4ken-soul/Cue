@@ -33,7 +33,7 @@ describe("Omega workflow", () => {
 
     const result = await scoutStep(run, "r2", fetchImpl);
     expect(result.visit).toBe("Observed");
-    const items = triageStep(run, result);
+    const items = await triageStep(run, result);
     expect(items).toHaveLength(1);
     expect(items[0].sourceObservationIds.length).toBeGreaterThan(0);
     verifierStep(run, "r2");
@@ -53,7 +53,7 @@ describe("Omega workflow", () => {
       "/good": { status: 200, body: '<html lang="en"><head><title>Good</title></head><body><h1>G</h1></body></html>' },
     });
     const result = await scoutStep(run, "r1", fetchImpl);
-    expect(triageStep(run, result)).toHaveLength(0);
+    expect(await triageStep(run, result)).toHaveLength(0);
   });
 
   it("blocks a route whose origin is not allowlisted instead of navigating", async () => {
