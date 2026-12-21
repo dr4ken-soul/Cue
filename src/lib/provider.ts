@@ -36,6 +36,72 @@ export interface TriageNote {
   model: string;
 }
 
+export interface ProviderCheck {
+  provider: ProviderConfig["provider"];
+  model: string;
+  keyPresent: boolean;
+  live: boolean;
+  status: number | null;
+  detail: string;
+}
+
+/**
+ * Ask the provider whether the configured key is accepted, without
+ * generating any content. Never returns or logs the key.
+ */
+export async function checkProvider(
+  config: ProviderConfig,
+  fetchImpl: typeof fetch = fetch,
+): Promise<ProviderCheck> {
+  if (config.provider !== "groq" || !config.apiKey) {
+    return {
+      provider: config.provider,
+      model: config.model,
+      keyPresent: false,
+      live: false,
+      status: null,
+      detail: "No GROQ_API_KEY is set in this environment. Deterministic local triage is used.",
+    };
+  }
+  try {
+    const res = await fetchImpl("https://api.groq.com/openai/v1/models", {
+      headers: { Authorization: `Bearer ${config.apiKey}` },
+    });
+    if (!res.ok) {
+      return {
+        provider: config.provider,
+        model: config.model,
+        keyPresent: true,
+        live: false,
+        status: res.status,
+        detail: `Provider rejected the key (HTTP ${res.status}). Deterministic local triage is used.`,
+      };
+    }
+    const data = (await res.json()) as { data?: Array<{ id?: string }> };
+    const ids = (data.data ?? []).map((m) => m.id ?? "");
+    const hasModel = ids.includes(config.model);
+    return {
+      provider: config.provider,
+      model: config.model,
+      keyPresent: true,
+      live: hasModel,
+      status: res.status,
+      detail: hasModel
+        ? `Key accepted; model ${config.model} is listed by the provider.`
+        : `Key accepted, but ${config.model} is not in the provider's current model list.`,
+    };
+  } catch {
+    return {
+      provider: config.provider,
+      model: config.model,
+      keyPresent: true,
+      live: false,
+      status: null,
+      detail: "Provider unreachable from this host. Deterministic local triage is used.",
+    };
+  }
+}
+
 const SYSTEM_PROMPT =
   "You summarize accessibility observations for a developer triage queue. " +
   "Reply with one plain sentence. No verdicts, no scores, no compliance claims, no markdown.";

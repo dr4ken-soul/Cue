@@ -8,11 +8,14 @@ import { join } from "node:path";
 import { createRun, newRunId, scoutStep, sonarIntake, triageStep, verifierStep, type OmegaRun } from "../src/omega/workflow.ts";
 import { validateManifest } from "../src/lib/manifest.ts";
 import { appendEvent, deleteRun, exportRun, listRunFiles, loadCheckpointRaw, runDir, saveCheckpoint, writeMorningReport } from "../src/lib/run-store.ts";
-import { providerConfigFromEnv } from "../src/lib/provider.ts";
+import { providerConfigFromEnv, checkProvider } from "../src/lib/provider.ts";
+import { omegaBin, omegaRun, omegaValidate, tirionBin } from "../src/omega/workers.ts";
+import { attemptPatch } from "../src/omega/tirion.ts";
 import { RUNTIME_VERSION, CHECKPOINT_SCHEMA_VERSION, parseCheckpoint } from "../src/lib/checkpoint.ts";
 import type { Checkpoint, Manifest } from "../src/lib/types.ts";
 
 const PORT = Number(process.env.PORT ?? 8787);
+const REPO_ROOT = process.cwd();
 
 type RunState = OmegaRun & { stopped: boolean; results: Map<string, Awaited<ReturnType<typeof scoutStep>>> };
 
@@ -160,6 +163,56 @@ async function handle(req: IncomingMessage, res: ServerResponse): Promise<void> 
   const filesMatch = /^\/api\/run\/([^/]+)\/files$/.exec(url);
   if (req.method === "GET" && filesMatch) {
     json(res, 200, { runId: filesMatch[1], files: listRunFiles(filesMatch[1]) });
+    return;
+  }
+
+  // Real worker status: which binaries are present on this host.
+  if (req.method === "GET" && url === "/api/workers") {
+    const omega = omegaBin(REPO_ROOT);
+    const tirion = tirionBin();
+    json(res, 200, {
+      omega: omega ? { installed: true, path: omega } : { installed: false },
+      tirion: tirion ? { installed: true, path: tirion } : { installed: false },
+      provider: providerConfigFromEnv(process.env).provider,
+    });
+    return;
+  }
+
+  // Live provider check: asks the configured provider whether the key works.
+  if (req.method === "GET" && url === "/api/workers/provider") {
+    const result = await checkProvider(providerConfigFromEnv(process.env));
+    json(res, 200, result);
+    return;
+  }
+
+  // Validate the Cue Omega agent spec with the real Omega CLI.
+  if (req.method === "POST" && url === "/api/workers/omega/validate") {
+    const result = await omegaValidate(REPO_ROOT);
+    json(res, result.ok ? 200 : 502, result);
+    return;
+  }
+
+  // Run the Cue Omega agent through the real Omega CLI.
+  if (req.method === "POST" && url === "/api/workers/omega/run") {
+    const body = JSON.parse(await readBody(req)) as { input?: string };
+    if (!body.input) {
+      json(res, 400, { error: "An input prompt is required." });
+      return;
+    }
+    const result = await omegaRun(REPO_ROOT, body.input);
+    json(res, result.ok ? 200 : 502, result);
+    return;
+  }
+
+  // Ask Tirion for a bounded repair attempt in this workspace.
+  if (req.method === "POST" && url === "/api/workers/tirion/repair") {
+    const body = JSON.parse(await readBody(req)) as { workItemId?: string; fileScope?: string[] };
+    if (!body.workItemId) {
+      json(res, 400, { error: "A workItemId is required." });
+      return;
+    }
+    const result = await attemptPatch(body.workItemId, body.fileScope ?? ["src/"], REPO_ROOT);
+    json(res, 200, result);
     return;
   }
 

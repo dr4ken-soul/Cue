@@ -1,5 +1,19 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import type { Manifest } from "../lib/types";
+
+interface WorkersStatus {
+  omega: { installed: boolean; path?: string };
+  tirion: { installed: boolean; path?: string };
+  provider: "groq" | "none";
+}
+
+interface ProviderStatus {
+  provider: string;
+  model: string;
+  keyPresent: boolean;
+  live: boolean;
+  detail: string;
+}
 
 export function Setup(props: {
   manifest: Manifest | null;
@@ -8,6 +22,39 @@ export function Setup(props: {
   onReview: () => void;
 }) {
   const [raw, setRaw] = useState("");
+  const [workers, setWorkers] = useState<WorkersStatus | null>(null);
+  const [provider, setProvider] = useState<ProviderStatus | null>(null);
+  const [checkNote, setCheckNote] = useState<string | null>(null);
+
+  useEffect(() => {
+    let cancelled = false;
+    fetch("/api/workers")
+      .then((r) => (r.ok ? (r.json() as Promise<WorkersStatus>) : null))
+      .then((data) => {
+        if (!cancelled) setWorkers(data);
+      })
+      .catch(() => undefined);
+    fetch("/api/workers/provider")
+      .then((r) => (r.ok ? (r.json() as Promise<ProviderStatus>) : null))
+      .then((data) => {
+        if (!cancelled) setProvider(data);
+      })
+      .catch(() => undefined);
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  async function validateWithOmega(): Promise<void> {
+    setCheckNote("Validating omega.agent.json with the real Omega CLI...");
+    try {
+      const res = await fetch("/api/workers/omega/validate", { method: "POST", headers: { "Content-Type": "application/json" }, body: "{}" });
+      const data = (await res.json()) as { ok?: boolean; stderr?: string };
+      setCheckNote(data.ok ? "Omega CLI validated omega.agent.json: ok." : `Omega validation failed: ${data.stderr ?? "unknown error"}`);
+    } catch {
+      setCheckNote("Omega CLI is not reachable from this session.");
+    }
+  }
 
   return (
     <section aria-labelledby="setup-title" className="surface">
@@ -16,6 +63,34 @@ export function Setup(props: {
         Load an explicit route-state manifest. Only exact origins listed in the
         manifest are patrolled. No route is discovered or followed automatically.
       </p>
+
+      <div className="pane" aria-labelledby="workers-title">
+        <h2 id="workers-title">Local workers (this host)</h2>
+        {workers ? (
+          <dl className="facts">
+            <dt>Omega runtime</dt>
+            <dd>{workers.omega.installed ? "Installed (@future-agi/omega)" : "Not installed"}</dd>
+            <dt>Tirion CLI</dt>
+            <dd>{workers.tirion.installed ? "Installed (tirion)" : "Not installed"}</dd>
+            <dt>Model provider</dt>
+            <dd>{workers.provider === "groq" ? "Groq (key present)" : "Not configured, local triage only"}</dd>
+            <dt>Provider check</dt>
+            <dd>{provider ? provider.detail : "Checking..."}</dd>
+          </dl>
+        ) : (
+          <p className="help">
+            The local worker API is not running in this session, so worker status is unavailable.
+          </p>
+        )}
+        <button type="button" className="button-secondary" onClick={() => void validateWithOmega()}>
+          Validate Omega agent spec
+        </button>
+        {checkNote && (
+          <p className="help" role="status">
+            {checkNote}
+          </p>
+        )}
+      </div>
 
       <div className="field">
         <label htmlFor="manifest-input">Manifest JSON</label>

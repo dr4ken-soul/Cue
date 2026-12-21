@@ -5,7 +5,9 @@
   "type": "module",
   "license": "MIT",
   "pnpm": {
-    "onlyBuiltDependencies": ["esbuild"]
+    "onlyBuiltDependencies": [
+      "esbuild"
+    ]
   },
   "description": "Cue: local-first route-state accessibility patrol and repair triage for web projects.",
   "scripts": {
@@ -16,14 +18,16 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "lint": "eslint .",
-    "omega": "node server/omega-cli.ts",
+    "omega": "node --env-file-if-exists=.env server/omega-cli.ts",
     "patrol": "node scripts/patrol.mjs"
   },
   "dependencies": {
+    "@future-agi/omega": "^1.8.3",
     "react": "^19.2.0",
     "react-dom": "^19.2.0"
   },
   "devDependencies": {
+    "@tauri-apps/cli": "^2.13.1",
     "@testing-library/jest-dom": "^6.9.1",
     "@testing-library/react": "^16.3.0",
     "@testing-library/user-event": "^14.6.1",
