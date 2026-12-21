@@ -30,7 +30,7 @@ pnpm test       # vitest
 pnpm build      # production web build
 ```
 
-Status: the core workflow is implemented and tested on Linux. The Tauri Windows shell is scaffolded but not built or run on Windows; the six-hour run, SonarQube gate and native capture remain open per `BUILD_GUIDE.md`.
+Status: the core workflow is implemented and tested on Linux. The Tauri Linux shell builds and launches; the Tauri Windows shell requires an authorized Windows host. Tirion and Omega are installed locally; the SonarQube project `dr4ken-soul_Cue` is public with gate status OK, and the deployed app verifies the Groq provider and Sonar gate live at `/api/provider` and `/api/sonar-status`. The six-hour unattended run, pull-the-plug recovery, native Windows capture and demo remain open per `BUILD_GUIDE.md`.
 
 
 ## Selected planning defaults

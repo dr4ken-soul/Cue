@@ -601,7 +601,7 @@ G9 records approval of the four core planning documents on 2026-12-17 (Africa/La
 4. Actual font packaging/license checks, palette contrast verification, native display-scaling/screen-reader evaluation, and real content-density tests.
 5. A real public Quickstart destination before the CTA appears.
 6. Use the three section-background JPGs at their mapped GitHub paths; place transparent `assets/cue-evidence-audit-foreground.png` at the §11 path and use `assets/cue-logo.png` / `assets/cue-favicon.png` for the header mark and favicon as specified.
-7. Implementation, native build, agent integration, Sonar gate, six-hour run, pull-the-plug recovery, authentic capture, and demo evidence. These cannot be completed by writing documentation.
+7. **Provider/Sonar status (resolved):** the deployed app now exposes live checks. `/api/provider` verifies the Groq key and model (`openai/gpt-oss-120b`) without exposing them; `/api/sonar-status` verifies the Sonar token and gate (`dr4ken-soul_Cue`, gate OK) server-side. The local `.env` holds `SONAR_ORG`, `SONAR_PROJECT_KEY`, and `GROQ_API_KEY` (secrets are never committed). Vercel masks secret values on read/pull, so the exact Groq token value cannot be re-exported from Vercel.
 
 ## 17. Approval and implementation handoff
 

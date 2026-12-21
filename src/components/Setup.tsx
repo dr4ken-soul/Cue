@@ -15,6 +15,14 @@ interface ProviderStatus {
   detail: string;
 }
 
+interface SonarStatus {
+  configured: boolean;
+  tokenValid?: boolean;
+  gate?: string;
+  project?: string;
+  detail?: string;
+}
+
 export function Setup(props: {
   manifest: Manifest | null;
   error: string | null;
@@ -24,6 +32,7 @@ export function Setup(props: {
   const [raw, setRaw] = useState("");
   const [workers, setWorkers] = useState<WorkersStatus | null>(null);
   const [provider, setProvider] = useState<ProviderStatus | null>(null);
+  const [sonar, setSonar] = useState<SonarStatus | null>(null);
   const [checkNote, setCheckNote] = useState<string | null>(null);
 
   useEffect(() => {
@@ -38,6 +47,12 @@ export function Setup(props: {
       .then((r) => (r.ok ? (r.json() as Promise<ProviderStatus>) : null))
       .then((data) => {
         if (!cancelled) setProvider(data);
+      })
+      .catch(() => undefined);
+    fetch("/api/sonar-status")
+      .then((r) => (r.ok ? (r.json() as Promise<SonarStatus>) : null))
+      .then((data) => {
+        if (!cancelled) setSonar(data);
       })
       .catch(() => undefined);
     return () => {
@@ -76,6 +91,14 @@ export function Setup(props: {
             <dd>{workers.provider === "groq" ? "Groq (key present)" : "Not configured, local triage only"}</dd>
             <dt>Provider check</dt>
             <dd>{provider ? provider.detail : "Checking..."}</dd>
+            <dt>SonarQube gate</dt>
+            <dd>
+              {sonar
+                ? sonar.configured
+                  ? `${sonar.tokenValid === true ? "Token valid" : "Token rejected"}, gate ${sonar.gate ?? "unknown"} (${sonar.project ?? "no project"})`
+                  : sonar.detail ?? "Not fully configured"
+                : "Checking..."}
+            </dd>
           </dl>
         ) : (
           <p className="help">
