@@ -70,13 +70,16 @@ export async function scoutStep(run: OmegaRun, routeId: string, fetchImpl?: type
   return result;
 }
 
+const LOCAL_PROVIDER: ProviderConfig = { provider: "none", model: "none", apiKey: null };
+
 /** Triage: turn failed observations into bounded work items, never invent fixes. */
 export async function triageStep(
   run: OmegaRun,
   result: PatrolResult,
-  config: ProviderConfig = { provider: "none", model: "none", apiKey: null },
+  config?: ProviderConfig,
   fetchImpl: typeof fetch = fetch,
 ): Promise<WorkItem[]> {
+  const providerConfig = config ?? LOCAL_PROVIDER;
   const failed = result.observations.filter((o) => o.result === "fail");
   const note = await interpretTriage(
     {
@@ -84,7 +87,7 @@ export async function triageStep(
       checks: failed.map((o) => o.check),
       details: failed.map((o) => o.detail),
     },
-    config,
+    providerConfig,
     fetchImpl,
   );
   run.triageNotes.set(result.routeId, note);

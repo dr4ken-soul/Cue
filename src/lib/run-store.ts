@@ -11,8 +11,55 @@ export function cueDataDir(): string {
   return process.env.CUE_DATA_DIR ?? join(homedir(), ".cue");
 }
 
+/** Strict run identifier. Run IDs are created by Cue (never typed free-form),
+ * so only a narrow safe character set is accepted. This prevents path
+ * traversal and filesystem-oracle access through runId user input.
+ * Used as the ONLY way to derive a run directory. */
+export function assertSafeRunId(runId: string): string {
+  if (typeof runId !== "string" || !/^[A-Za-z0-9._-]{1,64}$/.test(runId)) {
+    throw new Error(`Invalid run id: ${JSON.stringify(runId)}. Run ids are chosen by Cue, not imported from input.`);
+  }
+  // Rebuild the id from an explicit sanitizer so no path separator can survive
+  // into any filesystem call, even if the checks above are later refactored.
+  const safe = String(runId).replace(/[^A-Za-z0-9._-]/g, "").replace(/\.+/g, ".");
+  if (safe !== runId || safe === "." || safe === ".." || safe.startsWith(".")) {
+    throw new Error(`Invalid run id: ${JSON.stringify(runId)}. Run ids are chosen by Cue, not imported from input.`);
+  }
+  return safe;
+}
+
+/** Strict evidence artifact identifier, used only to build file names inside
+ * a run's evidence folder. Rejects separators, dot segments and spaces, so
+ * artifact.id can never escape the run directory. */
+export function assertSafeArtifactId(id: string): void {
+  if (typeof id !== "string" || !/^[A-Za-z0-9._-]{1,128}$/.test(id) || id.includes("..") || id.startsWith(".")) {
+    throw new Error(`Invalid evidence artifact id: ${JSON.stringify(id)}. Artifact ids are chosen by Cue.`);
+  }
+}
+
+/** Root folder that holds every run directory. Absolute and resolved once. */
+export function runsRoot(): string {
+  return resolve(cueDataDir(), "runs");
+}
+
 export function runDir(runId: string): string {
-  return join(cueDataDir(), "runs", runId);
+  const safeId = assertSafeRunId(runId);
+  const base = runsRoot();
+  const dir = resolve(base, safeId);
+  if (!dir.startsWith(base + sep)) {
+    throw new Error("Run id resolves outside the run store.");
+  }
+  return dir;
+}
+
+/** Resolve a fixed file name inside a run directory, refusing any escape. */
+export function runFile(runId: string, name: string): string {
+  const dir = runDir(runId);
+  const file = resolve(dir, name);
+  if (!file.startsWith(dir + sep)) {
+    throw new Error("Run file resolves outside the run directory.");
+  }
+  return file;
 }
 
 export function ensureRunDir(runId: string): string {
@@ -36,7 +83,7 @@ export function appendEvent(runId: string, event: Omit<TraceEvent, "seq">): Trac
 }
 
 export function readEvents(runId: string): TraceEvent[] {
-  const path = join(runDir(runId), "events.jsonl");
+  const path = runFile(runId, "events.jsonl");
   if (!existsSync(path)) return [];
   return readFileSync(path, "utf8")
     .trim()
@@ -46,8 +93,8 @@ export function readEvents(runId: string): TraceEvent[] {
 }
 
 export function saveCheckpoint(runId: string, json: string): string {
-  const dir = ensureRunDir(runId);
-  const path = join(dir, "checkpoint.json");
+  ensureRunDir(runId);
+  const path = runFile(runId, "checkpoint.json");
   const tmp = `${path}.tmp`;
   writeFileSync(tmp, json);
   // Atomic rename: the durable record is either old or new, never half-written.
@@ -56,20 +103,22 @@ export function saveCheckpoint(runId: string, json: string): string {
 }
 
 export function loadCheckpointRaw(runId: string): string | null {
-  const path = join(runDir(runId), "checkpoint.json");
+  const path = runFile(runId, "checkpoint.json");
   return existsSync(path) ? readFileSync(path, "utf8") : null;
 }
 
 export function writeMorningReport(runId: string, markdown: string): string {
-  const dir = ensureRunDir(runId);
-  const path = join(dir, "morning-report.md");
+  ensureRunDir(runId);
+  const path = runFile(runId, "morning-report.md");
   writeFileSync(path, markdown);
   return path;
 }
 
 export function saveEvidence(runId: string, artifact: EvidenceArtifact, content: string): string {
-  const dir = ensureRunDir(runId);
-  const path = join(dir, "evidence", `${artifact.id}.${artifact.kind === "json" ? "json" : "txt"}`);
+  assertSafeRunId(runId);
+  assertSafeArtifactId(artifact.id);
+  ensureRunDir(runId);
+  const path = runFile(runId, join("evidence", `${artifact.id}.${artifact.kind === "json" ? "json" : "txt"}`));
   writeFileSync(path, content);
   return path;
 }
@@ -92,7 +141,7 @@ export function listRunFiles(runId: string): string[] {
     }
   };
   walk(dir, "");
-  return out.sort();
+  return out.sort((a, b) => a.localeCompare(b));
 }
 
 /**

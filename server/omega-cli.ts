@@ -4,10 +4,9 @@
  */
 import { createServer, type IncomingMessage, type ServerResponse } from "node:http";
 import { readFileSync, existsSync } from "node:fs";
-import { join } from "node:path";
 import { createRun, newRunId, scoutStep, sonarIntake, triageStep, verifierStep, type OmegaRun } from "../src/omega/workflow.ts";
 import { validateManifest } from "../src/lib/manifest.ts";
-import { appendEvent, deleteRun, exportRun, listRunFiles, loadCheckpointRaw, runDir, saveCheckpoint, writeMorningReport } from "../src/lib/run-store.ts";
+import { appendEvent, deleteRun, exportRun, listRunFiles, loadCheckpointRaw, runFile, assertSafeRunId, saveCheckpoint, writeMorningReport } from "../src/lib/run-store.ts";
 import { providerConfigFromEnv, checkProvider } from "../src/lib/provider.ts";
 import { omegaBin, omegaRun, omegaValidate, tirionBin } from "../src/omega/workers.ts";
 import { attemptPatch } from "../src/omega/tirion.ts";
@@ -143,7 +142,8 @@ async function handle(req: IncomingMessage, res: ServerResponse): Promise<void> 
 
   const reportMatch = /^\/api\/run\/([^/]+)\/report$/.exec(url);
   if (req.method === "GET" && reportMatch) {
-    const path = join(runDir(reportMatch[1]), "morning-report.md");
+    const safeRunId = assertSafeRunId(reportMatch[1]);
+    const path = runFile(safeRunId, "morning-report.md");
     if (!existsSync(path)) {
       json(res, 404, { error: "No report for this run." });
       return;
@@ -155,14 +155,16 @@ async function handle(req: IncomingMessage, res: ServerResponse): Promise<void> 
 
   const cpMatch = /^\/api\/run\/([^/]+)\/checkpoint$/.exec(url);
   if (req.method === "GET" && cpMatch) {
-    const raw = loadCheckpointRaw(cpMatch[1]);
+    const safeRunId = assertSafeRunId(cpMatch[1]);
+    const raw = loadCheckpointRaw(safeRunId);
     json(res, raw ? 200 : 404, raw ? parseCheckpoint(raw) : { error: "No checkpoint." });
     return;
   }
 
   const filesMatch = /^\/api\/run\/([^/]+)\/files$/.exec(url);
   if (req.method === "GET" && filesMatch) {
-    json(res, 200, { runId: filesMatch[1], files: listRunFiles(filesMatch[1]) });
+    const safeRunId = assertSafeRunId(filesMatch[1]);
+    json(res, 200, { runId: safeRunId, files: listRunFiles(safeRunId) });
     return;
   }
 

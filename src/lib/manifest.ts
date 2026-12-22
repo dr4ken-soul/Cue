@@ -89,7 +89,7 @@ export function validateManifest(value: unknown): Manifest {
 
 /** Stable hash of the manifest as consumed. Recorded with every run and checkpoint. */
 export function manifestHash(manifest: Manifest): string {
-  const canonical = JSON.stringify(manifest, Object.keys(manifest).sort());
+  const canonical = JSON.stringify(manifest, Object.keys(manifest).sort((a, b) => a.localeCompare(b)));
   return `sha256:${sha256Hex(canonical)}`;
 }
 
