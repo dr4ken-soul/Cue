@@ -8,7 +8,10 @@ import type { EvidenceArtifact, TraceEvent } from "../lib/types";
  * OS per-user Cue data directory (APP_BLUEPRINT.md section 9).
  */
 export function cueDataDir(): string {
-  return process.env.CUE_DATA_DIR ?? join(homedir(), ".cue");
+  // An empty value (common in .env templates like CUE_DATA_DIR=) must not
+  // resolve to the current working directory. Treat blank as unset.
+  const configured = process.env.CUE_DATA_DIR?.trim();
+  return configured ? configured : join(homedir(), ".cue");
 }
 
 /** Strict run identifier. Run IDs are created by Cue (never typed free-form),

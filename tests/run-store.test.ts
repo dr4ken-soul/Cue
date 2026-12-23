@@ -5,6 +5,16 @@ import { describe, expect, it } from "vitest";
 import { exportRun, listRunFiles, deleteRun, saveCheckpoint, appendEvent, ensureRunDir } from "../src/lib/run-store";
 
 describe("run store export and delete", () => {
+  it("treats an empty CUE_DATA_DIR as unset and falls back to ~/.cue", async () => {
+    const { cueDataDir } = await import("../src/lib/run-store");
+    const before = process.env.CUE_DATA_DIR;
+    process.env.CUE_DATA_DIR = "";
+    expect(cueDataDir()).toBe(join(process.env.HOME ?? "", ".cue"));
+    process.env.CUE_DATA_DIR = "   ";
+    expect(cueDataDir()).toBe(join(process.env.HOME ?? "", ".cue"));
+    process.env.CUE_DATA_DIR = before;
+  });
+
   it("lists, exports to a chosen folder, and deletes only the run", () => {
     process.env.CUE_DATA_DIR = mkdtempSync(join(tmpdir(), "cue-store-"));
     ensureRunDir("run-x");
