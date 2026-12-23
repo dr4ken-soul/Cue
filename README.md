@@ -38,6 +38,33 @@ Windows: the `Windows build` GitHub Actions workflow builds the native x64 MSI a
 Outstanding: a Windows 11 launch and capture, a Tirion candidate that passes tests and the Sonar gate, the demo video and the feedback form.
 
 
+## What the agents do
+
+Cue runs an overnight accessibility patrol on an approved list of web routes.
+
+- **Scout** visits each route in the manifest (only allowlisted origins) and records what it observes.
+- **Triage** turns failing checks into small, file-scoped work items and writes a short note with the Groq model (or a local note when the model is unavailable). It also imports open SonarQube issues.
+- **Verifier-Reporter** checks each result, saves a durable checkpoint after every route and writes the Morning Report.
+- **Omega** coordinates this team (`omega.agent.json`). It hands each work item to **Tirion**, which proposes the repair in a scoped temporary workspace. A change counts as verified only after tests and the SonarQube quality gate pass, and nothing is merged automatically.
+- **Pull the plug:** after a restart, Cue checks that the run ID and manifest hash match the last checkpoint, then continues from the next unfinished route without repeating completed work (`tests/recovery.test.ts`).
+
+## How to run the agents
+
+```bash
+pnpm install
+cp .env.example .env   # add GROQ_API_KEY, SONAR_TOKEN, SONAR_ORG, SONAR_PROJECT_KEY
+pnpm build             # the patrol target is Cue's own built app on loopback
+pnpm nightshift        # six-hour unattended night shift; logs go to runs/<run-id>/
+```
+
+The six-hour run's log is in [`runs/run-20261223023604-faa7/`](runs/run-20261223023604-faa7/).
+
+## AI tools used besides Tirion
+
+- **Omega** (`@future-agi/omega`): agent runtime for the Scout, Triage and Verifier-Reporter team.
+- **Groq** `openai/gpt-oss-120b`: model behind triage notes, Omega runs and Tirion repairs.
+- **Claude Code** (Anthropic): documentation updates, the Windows CI workflow, Sonar fixes, the scoped Tirion workspace and the demo video assembly.
+
 ## Selected planning defaults
 
 - Local-first Tauri 2 Windows desktop app with React/TypeScript and a local Node.js Omega worker.
