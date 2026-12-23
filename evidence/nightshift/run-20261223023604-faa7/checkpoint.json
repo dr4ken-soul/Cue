@@ -1,0 +1,18 @@
+{
+  "runId": "run-20261223023604-faa7",
+  "manifestHash": "sha256:d77cccea7f0b4d0ad65555946240d1927e79e83c95d09ecdb7afb5e936c7a1a1",
+  "targetAlias": "Cue app (built preview, loopback)",
+  "completedRouteIds": [
+    "r-overview",
+    "r-setup",
+    "r-nightshift",
+    "r-folio",
+    "r-recovery"
+  ],
+  "pendingRouteIds": [],
+  "activeTaskId": "task-r-recovery-360",
+  "attemptCount": 24,
+  "schemaVersion": 1,
+  "runtimeVersion": "cue-0.1.0",
+  "savedAt": "2026-12-23T08:38:34.861Z"
+}
