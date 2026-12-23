@@ -55,13 +55,13 @@ async function main(): Promise<void> {
   const checks: Array<{ check: string; ok: boolean }> = [];
   try {
     await pause(3000);
-    // Read the start of the Overview screen in browse mode.
+    // Read the start of whichever screen is open, in browse mode.
     await nvda.press("Control+Home");
     for (let i = 0; i < 20; i += 1) await nvda.next();
-    const overview = (await nvda.spokenPhraseLog()).join(" | ").toLowerCase();
-    checks.push({ check: "Primary navigation landmark announced", ok: overview.includes("primary") && overview.includes("navigation") });
-    checks.push({ check: "Navigation buttons announced by name", ok: ["overview", "setup", "night shift", "evidence folio"].every((n) => overview.includes(n)) && overview.includes("button") });
-    checks.push({ check: "Overview heading announced as level 1", ok: overview.includes("follow the route states") && overview.includes("heading") });
+    const opening = (await nvda.spokenPhraseLog()).join(" | ").toLowerCase();
+    checks.push({ check: "Primary navigation landmark announced", ok: opening.includes("primary") && opening.includes("navigation") });
+    checks.push({ check: "Navigation buttons announced by name", ok: ["overview", "setup", "night shift", "evidence folio"].every((n) => opening.includes(n)) && opening.includes("button") });
+    checks.push({ check: "The open screen's main heading announced as heading level 1", ok: opening.includes("heading, level 1") });
 
     // Keyboard and screen reader together: Tab to each button, Enter, jump to the level-1 heading.
     await nvda.press("Control+Home");
