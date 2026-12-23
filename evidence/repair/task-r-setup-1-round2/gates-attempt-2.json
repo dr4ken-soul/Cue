@@ -1,0 +1,7 @@
+{
+  "typecheck": {
+    "ok": false,
+    "code": 2,
+    "tail": "> cue@0.1.0 typecheck /tmp/cue-candidate-cY2c5r\n> tsc --noEmit\nsrc/App.tsx(12,6): error TS6196: 'Surface' is declared but never used.\nsrc/App.tsx(12,42): error TS2339: Property 'surfaceMap' does not exist on type 'CueState'.\nsrc/App.tsx(58,30): error TS2322: Type 'string' is not assignable to type '\"welcome\" | \"setup\" | \"nightshift\" | \"patch\" | \"folio\" | \"recovery\"'.\nsrc/App.tsx(64,30): error TS2322: Type 'string' is not assignable to type '\"welcome\" | \"setup\" | \"nightshift\" | \"patch\" | \"folio\" | \"recovery\"'.\nsrc/App.tsx(92,28): error TS2322: Type 'string' is not assignable to type '\"welcome\" | \"setup\" | \"nightshift\" | \"patch\" | \"folio\" | \"recovery\"'.\n ELIFECYCLE  Command failed with exit code 2.\n(node:9117) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.\n(Use `node --trace-warnings ...` to show where the warning was created)"
+  }
+}

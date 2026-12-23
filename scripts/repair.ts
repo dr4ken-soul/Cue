@@ -50,7 +50,7 @@ function arg(name: string, fallback: string): string {
 
 const REPO_ROOT = process.cwd();
 const MANIFEST = validateManifest(JSON.parse(readFileSync(resolve(arg("manifest", "scripts/manifest.live.json")), "utf8")));
-const MAX_ATTEMPTS = 2;
+const MAX_ATTEMPTS = 3;
 /** Markers of content hidden from users or assistive technology; a candidate may not add them. */
 const HIDING = ["display:none", "visibility:hidden", "aria-hidden", "sr-only", "visually-hidden", "clip:rect"];
 
@@ -242,14 +242,18 @@ async function repair(): Promise<void> {
   writeFileSync(join(dir, "prompt.txt"), prompt + "\n");
 
   // 2-4. Tirion attempt, review policy, isolated candidate gates.
+  let feedback = "";
   for (let attempt = 1; attempt <= MAX_ATTEMPTS; attempt += 1) {
-    note(log, `tirion attempt ${attempt}/${MAX_ATTEMPTS}`);
-    const t = await tirionRepair(prompt, REPO_ROOT, item.fileScope);
+    note(log, `tirion attempt ${attempt}/${MAX_ATTEMPTS}${feedback ? " (with the previous attempt's gate failure)" : ""}`);
+    const attemptPrompt = feedback ? `${prompt}\n\nYour previous attempt was rejected:\n${feedback}\nFix that and reply with the whole file again.` : prompt;
+    if (feedback) writeFileSync(join(dir, `prompt-attempt-${attempt}.txt`), attemptPrompt + "\n");
+    const t = await tirionRepair(attemptPrompt, REPO_ROOT, item.fileScope);
     writeFileSync(join(dir, `tirion-attempt-${attempt}.jsonl`), redact(t.stdout));
     note(log, `tirion exit=${t.exitCode} ok=${t.ok}${t.ok ? "" : ` stderr=${t.stderr.split("\n").find((l) => l.startsWith("error")) ?? ""}`}`);
     const file = t.ok ? extractFile(t.stdout) : null;
     if (!file) {
       note(log, "no file came back; attempt rejected");
+      feedback = "No code block came back. Reply with the complete file in one ```tsx block.";
       continue;
     }
 
@@ -259,6 +263,7 @@ async function repair(): Promise<void> {
     const hiding = added.filter((l) => hidesContent(l));
     if (hiding.length > 0) {
       note(log, `review policy: rejected, adds hiding markup: ${hiding[0].trim()}`);
+      feedback = `Review policy: the change hides content (${hiding[0].trim()}). Fix the cause instead.`;
       continue;
     }
     note(log, `review policy: only ${scopePath} changes; no hidden content added`);
@@ -281,7 +286,11 @@ async function repair(): Promise<void> {
         if (!gates[name].ok) break;
       }
       writeFileSync(join(dir, `gates-attempt-${attempt}.json`), JSON.stringify(gates, null, 2) + "\n");
-      if (Object.values(gates).some((g) => !g.ok) || Object.keys(gates).length < 4) continue;
+      const failedGate = Object.entries(gates).find(([, g]) => !g.ok);
+      if (failedGate) {
+        feedback = `pnpm ${failedGate[0]} failed:\n${failedGate[1].tail.split("\n").filter((l) => !/warning|trace-warnings|ELIFECYCLE|^>/i.test(l)).join("\n")}`;
+        continue;
+      }
 
       const after = snapshot((await patrolBuild(join(wt, "dist"), 4181)).results);
       writeFileSync(join(dir, "patrol-after.json"), JSON.stringify(after, null, 2) + "\n");
@@ -290,6 +299,7 @@ async function repair(): Promise<void> {
       const newFailures = after.filter((a) => a.failing.length > (before.find((b) => b.routeId === a.routeId)?.failing.length ?? 0));
       if (stillFailing.length > 0 || newFailures.length > 0) {
         note(log, `re-patrol: rejected (${stillFailing.length} route(s) still failing, ${newFailures.length} with new failures)`);
+        feedback = `The rendered re-patrol still fails: ${[...stillFailing, ...newFailures].map((a) => `${a.routeId}: ${a.failing.join("; ")}`).join(" | ")}`;
         continue;
       }
       note(log, `re-patrol: ${targetChecks.join(", ")} passes on every route, no new failures`);

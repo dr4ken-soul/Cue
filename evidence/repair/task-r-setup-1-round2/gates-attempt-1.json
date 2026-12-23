@@ -1,0 +1,7 @@
+{
+  "typecheck": {
+    "ok": false,
+    "code": 2,
+    "tail": "> cue@0.1.0 typecheck /tmp/cue-candidate-vzEpdP\n> tsc --noEmit\nsrc/App.tsx(38,10): error TS1005: ']' expected.\n ELIFECYCLE  Command failed with exit code 2.\n(node:8993) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.\n(Use `node --trace-warnings ...` to show where the warning was created)"
+  }
+}

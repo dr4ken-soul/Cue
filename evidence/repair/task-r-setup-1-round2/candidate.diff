@@ -1,0 +1,114 @@
+diff --git a/src/App.tsx b/src/App.tsx
+index 536a128..c4846de 100644
+--- a/src/App.tsx
++++ b/src/App.tsx
+@@ -1,4 +1,4 @@
+-import { useReducer, useState } from "react";
++import { useReducer, useState, useEffect } from "react";
+ import { initialState, reducer, runStatusText } from "./lib/state";
+ import { validateManifest, ManifestError } from "./lib/manifest";
+ import { Header } from "./components/Header";
+@@ -9,10 +9,13 @@ import { PatchReview } from "./components/PatchReview";
+ import { EvidenceFolio } from "./components/EvidenceFolio";
+ import { RecoveryReview } from "./components/RecoveryReview";
+ 
++type Surface = keyof typeof initialState["surfaceMap"]; // inferred from state
++
+ export function App() {
+   const [state, dispatch] = useReducer(reducer, initialState);
+   const [notice, setNotice] = useState<string | null>(null);
+ 
++  /** Load and validate a manifest JSON string */
+   function loadManifest(raw: string): void {
+     try {
+       const manifest = validateManifest(JSON.parse(raw));
+@@ -29,6 +32,66 @@ export function App() {
+     }
+   }
+ 
++  /** Map a URL pathname to an app surface */
++  function surfaceForPath(path: string): string {
++    switch (path) {
++      case "/setup":
++        return "setup";
++      case "/nightshift":
++        return "nightshift";
++      case "/folio":
++        return "folio";
++      case "/recovery":
++        return "recovery";
++      case "/":
++      default:
++        // Overview / welcome screen
++        return "welcome";
++    }
++  }
++
++  /** Sync URL → state on load and on back/forward navigation */
++  useEffect(() => {
++    // Initial sync
++    const initialSurface = surfaceForPath(window.location.pathname);
++    if (initialSurface !== state.surface) {
++      dispatch({ type: "go", surface: initialSurface });
++    }
++
++    // Listen to popstate (browser back/forward)
++    const onPopState = () => {
++      const newSurface = surfaceForPath(window.location.pathname);
++      dispatch({ type: "go", surface: newSurface });
++    };
++    window.addEventListener("popstate", onPopState);
++    return () => window.removeEventListener("popstate", onPopState);
++  }, []); // run once
++
++  /** When the app requests navigation, push a new history entry */
++  function handleNavigate(surface: string) {
++    const path = (() => {
++      switch (surface) {
++        case "setup":
++          return "/setup";
++        case "nightshift":
++          return "/nightshift";
++        case "folio":
++          return "/folio";
++        case "recovery":
++          return "/recovery";
++        case "welcome":
++        default:
++          return "/";
++      }
++    })();
++
++    // Avoid duplicate entries when the path is already current
++    if (window.location.pathname !== path) {
++      window.history.pushState(null, "", path);
++    }
++    dispatch({ type: "go", surface });
++  }
++
+   const runContext = state.manifest
+     ? `${state.manifest.targetAlias} / ${state.manifest.manifestId}${state.runId ? ` / ${state.runId}` : ""}`
+     : "No project selected";
+@@ -43,19 +106,19 @@ export function App() {
+         status={runStatusText(state)}
+         runContext={runContext}
+         checkpoint={checkpoint}
+-        onNavigate={(surface) => dispatch({ type: "go", surface })}
++        onNavigate={handleNavigate}
+       />
+       <main id="main" className="main">
+         {notice && <p className="notice">{notice}</p>}
+         {state.surface === "welcome" && (
+-          <Welcome state={state} onStart={() => dispatch({ type: "go", surface: "setup" })} />
++          <Welcome state={state} onStart={() => handleNavigate("setup")} />
+         )}
+         {state.surface === "setup" && (
+           <Setup
+             manifest={state.manifest}
+             error={state.manifestError}
+             onLoad={loadManifest}
+-            onReview={() => dispatch({ type: "go", surface: "nightshift" })}
++            onReview={() => handleNavigate("nightshift")}
+           />
+         )}
+         {state.surface === "nightshift" && (

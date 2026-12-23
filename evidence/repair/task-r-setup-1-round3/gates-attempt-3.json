@@ -1,0 +1,22 @@
+{
+  "typecheck": {
+    "ok": true,
+    "code": 0,
+    "tail": "> cue@0.1.0 typecheck /tmp/cue-candidate-qiPffU\n> tsc --noEmit\n(node:9861) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.\n(Use `node --trace-warnings ...` to show where the warning was created)"
+  },
+  "lint": {
+    "ok": true,
+    "code": 0,
+    "tail": "> cue@0.1.0 lint /tmp/cue-candidate-qiPffU\n> eslint .\n(node:9885) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.\n(Use `node --trace-warnings ...` to show where the warning was created)\n(node:9897) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.\n(Use `node --trace-warnings ...` to show where the warning was created)"
+  },
+  "test": {
+    "ok": true,
+    "code": 0,
+    "tail": "(node:9978) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.\n(Use `node --trace-warnings ...` to show where the warning was created)\n(node:9976) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.\n(Use `node --trace-warnings ...` to show where the warning was created)\n(node:9997) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.\n(Use `node --trace-warnings ...` to show where the warning was created)\n(node:10005) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.\n(Use `node --trace-warnings ...` to show where the warning was created)\n(node:10004) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.\n(Use `node --trace-warnings ...` to show where the warning was created)\n(node:10018) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.\n(Use `node --trace-warnings ...` to show where the warning was created)"
+  },
+  "build": {
+    "ok": true,
+    "code": 0,
+    "tail": "computing gzip size...\n\u001b[2mdist/\u001b[22m\u001b[32mindex.html                                  \u001b[39m\u001b[1m\u001b[2m  0.46 kB\u001b[22m\u001b[1m\u001b[22m\u001b[2m │ gzip:  0.29 kB\u001b[22m\n\u001b[2mdist/\u001b[22m\u001b[2massets/\u001b[22m\u001b[32mcue-hero-bg-CvSjuoHW.jpg             \u001b[39m\u001b[1m\u001b[2m321.49 kB\u001b[22m\u001b[1m\u001b[22m\n\u001b[2mdist/\u001b[22m\u001b[2massets/\u001b[22m\u001b[32mcue-evidence-audit-bg-O5irGJDi.jpg   \u001b[39m\u001b[1m\u001b[2m569.60 kB\u001b[22m\u001b[1m\u001b[22m\n\u001b[2mdist/\u001b[22m\u001b[2massets/\u001b[22m\u001b[32mcue-route-patrol-story-2mNGeWTs.jpg  \u001b[39m\u001b[1m\u001b[2m776.89 kB\u001b[22m\u001b[1m\u001b[22m\n\u001b[2mdist/\u001b[22m\u001b[2massets/\u001b[22m\u001b[35mindex-apKiU_1M.css                   \u001b[39m\u001b[1m\u001b[2m  7.64 kB\u001b[22m\u001b[1m\u001b[22m\u001b[2m │ gzip:  2.23 kB\u001b[22m\n\u001b[2mdist/\u001b[22m\u001b[2massets/\u001b[22m\u001b[36mindex-D4xxwbHu.js                    \u001b[39m\u001b[1m\u001b[2m250.53 kB\u001b[22m\u001b[1m\u001b[22m\u001b[2m │ gzip: 77.20 kB\u001b[22m\n\u001b[32m✓ built in 786ms\u001b[39m\n(node:10025) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.\n(Use `node --trace-warnings ...` to show where the warning was created)\n(node:10049) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.\n(Use `node --trace-warnings ...` to show where the warning was created)"
+  }
+}

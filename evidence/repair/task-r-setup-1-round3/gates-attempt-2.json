@@ -1,0 +1,7 @@
+{
+  "typecheck": {
+    "ok": false,
+    "code": 2,
+    "tail": "> cue@0.1.0 typecheck /tmp/cue-candidate-NfJaE2\n> tsc --noEmit\nsrc/App.tsx(57,30): error TS2322: Type 'string' is not assignable to type '\"welcome\" | \"setup\" | \"nightshift\" | \"patch\" | \"folio\" | \"recovery\"'.\nsrc/App.tsx(73,25): error TS6133: 'e' is declared but its value is never read.\nsrc/App.tsx(77,32): error TS2322: Type 'string' is not assignable to type '\"welcome\" | \"setup\" | \"nightshift\" | \"patch\" | \"folio\" | \"recovery\"'.\n ELIFECYCLE  Command failed with exit code 2.\n(node:9734) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.\n(Use `node --trace-warnings ...` to show where the warning was created)"
+  }
+}

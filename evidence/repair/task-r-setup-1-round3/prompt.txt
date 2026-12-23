@@ -1,0 +1,16 @@
+Bounded repair task task-r-setup-1 from Cue's route-state accessibility patrol.
+Failing checks observed on the rendered pages:
+- /setup: distinct-state: Renders the same main heading as r-overview ("Follow the route states, not just the first page."), so this URL may not select its own state.
+- /nightshift: distinct-state: Renders the same main heading as r-overview ("Follow the route states, not just the first page."), so this URL may not select its own state.
+- /folio: distinct-state: Renders the same main heading as r-overview ("Follow the route states, not just the first page."), so this URL may not select its own state.
+- /recovery: distinct-state: Renders the same main heading as r-overview ("Follow the route states, not just the first page."), so this URL may not select its own state.
+Approved route states in the manifest (path and the screen it must show):
+- / (Overview)
+- /setup (Setup)
+- /nightshift (Night Shift)
+- /folio (Evidence Folio)
+- /recovery (Recovery Review)
+Fix the cause in src/App.tsx only. Each URL path must open its own screen on first load, in-app navigation must update the URL with history.pushState, and the browser back button (popstate) must restore the matching screen. Map "/" to the default first screen and unknown paths to it too.
+Keep every existing behaviour, import and export. Do not hide content, add hidden headings or change tests.
+You have no tools in this session: do not call any tool or function. The current file is included below.
+Reply with the complete new src/App.tsx in one ```tsx code block and nothing else.
