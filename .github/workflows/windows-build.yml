@@ -134,7 +134,7 @@ jobs:
 
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
-          node-version: 22.18
+          node-version: 24
           cache: pnpm
 
       - name: Install test dependencies
@@ -158,7 +158,7 @@ jobs:
           "CUE_EXE=$($exe.FullName)" >> $env:GITHUB_ENV
 
       - name: Install the NVDA screen reader for automation
-        run: npx --yes @guidepup/setup@0.30.0 --ci
+        run: npx --yes @guidepup/setup@0.30.0 setup --ci
 
       - name: Launch Cue, run the UI Automation check on x64 and listen with NVDA
         shell: pwsh
