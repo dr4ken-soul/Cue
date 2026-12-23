@@ -1,6 +1,6 @@
 # Cue — Frontend & UX Specification
 
-> **G9 PLANNING BASELINE APPROVED; FRONTEND IMPLEMENTED.** The Cue frontend now lives in `src/` and follows the UX contracts, delegated copy defaults and visual system recorded here. Event acceptance status is tracked in `CLAUDE.md`; a Windows 11 launch, the demo and submission remain outstanding.
+> **G9 PLANNING BASELINE APPROVED; FRONTEND IMPLEMENTED.** The Cue frontend now lives in `src/` and follows the UX contracts, delegated copy defaults and visual system recorded here. Event acceptance status is tracked in `CLAUDE.md`; a Windows 11 launch and authentic Windows capture remain outstanding.
 
 ## 1. Document purpose and status
 
@@ -608,6 +608,6 @@ G9 records approval of the four core planning documents on 2026-12-17 (Africa/La
 - [x] User approved `CLAUDE.md`, `APP_BLUEPRINT.md`, `BUILD_GUIDE.md`, and this file as the planning baseline (G9). Delegated defaults were not separately re-opened.
 - [x] The four core documents were cross-checked for scope and gate-status consistency in this requested documentation revision.
 - [x] This revision records the confirmed section-background JPGs, transparent Evidence/Audit foreground PNG, logo PNG, and favicon PNG with their roles; it is documentation-only and does not claim a new G9 re-review or authorize implementation.
-- [x] User separately authorised the implementation and its activities; Windows host/session, submission and publication permissions remain action-specific.
+- [x] User separately authorised the implementation and its activities; the submission was made on 2026-12-23 and any further publication remains action-specific.
 
 The frontend is implemented against this specification; remaining work is a Windows 11 launch and capture and a verified public Quickstart.

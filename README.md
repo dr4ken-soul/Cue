@@ -35,7 +35,7 @@ Status: the core workflow is implemented and `pnpm test` passes 30 tests in 8 fi
 
 Windows: the `Windows build` GitHub Actions workflow builds the native x64 MSI and NSIS installers and passes all 30 tests on Windows Server 2025; download them from the run's `cue-windows-x64` artifact. Tirion: the six-hour run's 24 repair attempts failed because Tirion was launched from the repository root and exceeded Groq's free-tier token cap. Repairs now run in a scoped workspace and complete, though no Tirion candidate has passed review yet.
 
-Outstanding: a Windows 11 launch and capture, a Tirion candidate that passes tests and the Sonar gate, the demo video and the feedback form.
+Outstanding: a Windows 11 launch and capture, a Tirion candidate that passes tests and the Sonar gate, and a live pull-the-plug capture of the running app. The demo video and submission were completed on 2026-12-23.
 
 
 ## What the agents do
@@ -54,7 +54,7 @@ Cue runs an overnight accessibility patrol on an approved list of web routes.
 pnpm install
 cp .env.example .env   # add GROQ_API_KEY, SONAR_TOKEN, SONAR_ORG, SONAR_PROJECT_KEY
 pnpm build             # the patrol target is Cue's own built app on loopback
-pnpm nightshift        # six-hour unattended night shift; logs go to runs/<run-id>/
+pnpm nightshift        # six-hour unattended night shift; logs go to ~/.cue/runs/<run-id>/ (or $CUE_DATA_DIR/runs/)
 ```
 
 The six-hour run's log is in [`runs/run-20261223023604-faa7/`](runs/run-20261223023604-faa7/).
@@ -85,6 +85,6 @@ The official Night Shift rules and schedule were rechecked on **2026-12-17 (Afri
 
 ## Authorization boundary
 
-Implementation, the Groq provider, the Sonar project, the Vercel deployment and pushes to `main` are authorised. The Windows CI build is authorised. The demo video, the feedback form, submission and public posts each still need separate authorisation.
+Implementation, the Groq provider, the Sonar project, the Vercel deployment and pushes to `main` are authorised. The Windows CI build is authorised. The demo video and submission were authorised and completed on 2026-12-23. Public posts still need separate authorisation.
 
 A temporary prototype was removed and must not be reused as contest code, test evidence, or a screenshot source. See `CLAUDE.md` for the full historical and privacy record.

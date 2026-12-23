@@ -1,6 +1,6 @@
 # Cue — Build, Verification, and Night Shift Submission Guide
 
-> **G9 PLANNING BASELINE APPROVED; IMPLEMENTATION BUILT.** The user later authorised implementation, the Groq provider, the Sonar project and pushes to `main`. This guide now tracks real evidence; event acceptance items are not passed merely because they are documented, and the demo video and submission still need separate authorisation.
+> **G9 PLANNING BASELINE APPROVED; IMPLEMENTATION BUILT.** The user later authorised implementation, the Groq provider, the Sonar project and pushes to `main`. This guide now tracks real evidence; event acceptance items are not passed merely because they are documented, and the demo video and submission were completed on 2026-12-23.
 
 ## 1. Purpose and evidence rules
 
@@ -25,7 +25,7 @@ A research result, draft, static mock, test from a deleted prototype, empty/idle
 ### Current authorization
 
 - Authorised: app code, installs, Tirion and Omega execution, the Groq provider, builds, tests, local preview, the Sonar project and scans, the Vercel deployment, the Windows CI build, commits and pushes to `origin/main`.
-- Not authorised: the demo video, the feedback form, submissions and public posts.
+- Done with authorisation on 2026-12-23: the demo video, feedback form and submission. Not authorised: public posts.
 - Observed 2026-12-23: the Cue app, Omega workflow, Night Shift driver and test suite exist in this repository; `pnpm test` passes 30 tests in 8 files and `pnpm build` succeeds. The GitHub `assets/` directory contains three section-background JPGs, a transparent Evidence/Audit foreground PNG, a transparent black-symbol logo PNG, and a symbol-only favicon PNG; exact paths and use are mapped in `FRONTEND_SPEC.md`.
 - A temporary unauthorized prototype was created and removed. It is not contest evidence and must not be reused. Any pre-event code would raise an eligibility concern under the published no-recycled-project rule; if uncertain, ask the event organizers before submission.
 - `pnpm dev` serves the UI on port 1420 for local development.
@@ -60,12 +60,12 @@ These seven IDs are the event/completion taxonomy, **not** the G0–G9 design/sp
 | ID | Event/submission requirement | Current status | Evidence needed to pass |
 |---|---|---|---|
 | AC-01 | Public repository with README, open-source license, and no committed secrets; project code, agents, and SonarQube project created during the event. | **Passed (Observed)** | Public repository with README, MIT `LICENSE`, `.env.example` only and `runs/` gitignored; code, agents and the Sonar project were created during the event. |
-| AC-02 | Build Cue with Tirion and run the agent team on Omega. | **Partly passed** | Omega validates `omega.agent.json` and ran the agent team during the six-hour run, in which all 24 Tirion attempts failed: launched from the repository root, Groq rejected them (per-minute token cap, then the daily request cap after about cycle 16; launched from the repository root each request was 10207 tokens against an 8000 cap). Since 2026-12-23 Tirion 0.5.0.983 runs each repair in a scoped workspace (about 4.5K tokens) and completed a real repair for `index.html`; that candidate was rejected at review because its hidden heading games the check. No Tirion candidate has yet passed tests and the Sonar gate. |
+| AC-02 | Build Cue with Tirion and run the agent team on Omega. | **Partly passed** | Omega validates `omega.agent.json` and ran the agent team during the six-hour run, in which all 24 Tirion attempts failed because Groq rejected them (per-minute token cap, then the daily request cap after about cycle 16; launched from the repository root, each request was 10207 tokens against an 8000 cap). Since 2026-12-23 Tirion 0.5.0.983 runs each repair in a scoped workspace (about 4.5K tokens) and completed a real repair for `index.html`; that candidate was rejected at review because its hidden heading games the check. No Tirion candidate has yet passed tests and the Sonar gate. |
 | AC-03 | Public SonarQube Cloud project linked to repo; unchanged event quality gate passes on main. | **Live: project exists, gate OK, token verified via deployed endpoint** | `dr4ken-soul_Cue` is public; the SonarCloud quality gate returns OK (`tokenValid: true, gate: OK` at `/api/sonar-status`). Retain the main-branch scan evidence for submission and never weaken the gate. |
 | AC-04 | Omega agents run unattended for at least six consecutive hours during the event, with a readable log. | **Passed (Observed from committed evidence)** | Run `run-20261223023604-faa7` in `evidence/nightshift/run-20261223023604-faa7/`: 2205 contiguous events from 2026-12-23T02:36:05Z to 08:38:34Z (6 h 02 min, no gap above the 303 s cycle pause), 72 cycles, 360 route patrols, 76 model triage notes, clean driver exit. It logged 39 error events: 15 of 19 Omega runs and all 24 Tirion attempts failed once Groq's free-tier limits were hit (about cycle 16). The run started from code committed mid-run (`876ca44`, `888c3c9`). Its 550-line `nightshift.log` is committed there and matches `SHA256SUMS`. |
 | AC-05 | Pull-the-plug test: stop mid-job, restart, and continue from the last saved step without repeating completed work. | **Automated test passes; live capture outstanding** | `tests/recovery.test.ts` SIGKILLs a real worker mid-run and resumes from the durable checkpoint with no repeated route. A live interruption still needs to be captured for the demo. |
-| AC-06 | Authentic demo video of at most three minutes showing Tirion building Cue, Omega agents working, and pull-the-plug recovery. | **Not started** | Truthful, timed, un-staged recording after verification; show real code/workflow and recovery, disclose limitations. Any still/native capture is supporting evidence only and must be authentic. |
-| AC-07 | Complete submission by the official cutoff: public repo, SonarQube project link, six-hour log, demo, and required Tirion/Omega feedback form. | **Not started** | Verify every artifact/link and form; submit before **2026-12-23 7:29 PM WAT (Africa/Lagos)**; recheck the official countdown first. Optional social posts/starring remain separate actions. |
+| AC-06 | Authentic demo video of at most three minutes showing Tirion building Cue, Omega agents working, and pull-the-plug recovery. | **Submitted (partly meets the brief)** | `evidence/demo/cue-demo.mp4` (1 min 45 s, uploaded to YouTube for the submission) is built only from real captures: the live app, a live run of `tests/recovery.test.ts`, the six-hour run evidence, a real Tirion repair and the live Sonar gate. It does not show Tirion building Cue or a live interruption of the running app. |
+| AC-07 | Complete submission by the official cutoff: public repo, SonarQube project link, six-hour log, demo, and required Tirion/Omega feedback form. | **Submitted 2026-12-23 before the cutoff (user-reported)** | Submitted with the public repository, the SonarQube project, the run log at `runs/run-20261223023604-faa7/nightshift.log`, the demo video, the feedback form and the optional Morning Report link. |
 
 ### Event eligibility and deadline risk
 
@@ -249,8 +249,8 @@ Every row is **not run** unless real evidence is later reviewed.
 | T23 | Windows 10 compatibility | Exact supported scope/failures recorded; no security-support claim. | Blocked: no Windows session |
 | T24 | Tauri + Omega/Tirion feasibility spike | Local process handoff, checkpoint, and child-process cleanup work on Win11. | Partly: tests including pull-the-plug recovery pass on Windows Server 2025; Tauri plus worker handoff on Windows 11 not run |
 | T25 | Authentic native still (supporting evidence, not a separate event rule) | Actual app on Windows; private data redacted. If no screenshot is needed, mark not collected rather than fabricate one. | Blocked: no app/host |
-| T26 | ≤3-minute demo | Shows Tirion build, Omega agents, Sonar gate, pull-the-plug, honest report. | Not started (user-owned) |
-| T27 | Submission | Repo, Sonar link, log, demo, and feedback form all accepted before cutoff. | Not started (user-owned) |
+| T26 | ≤3-minute demo | Shows Tirion build, Omega agents, Sonar gate, pull-the-plug, honest report. | Done: `evidence/demo/cue-demo.mp4`; shows the Omega run evidence, Sonar gate and recovery test, not Tirion building Cue |
+| T27 | Submission | Repo, Sonar link, log, demo, and feedback form all accepted before cutoff. | Submitted before the cutoff (user-reported) |
 
 ## 8. Evidence record and stop conditions
 

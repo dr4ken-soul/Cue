@@ -9,7 +9,7 @@
 - **Selected planning architecture:** Tauri 2 Windows desktop app; React/TypeScript UI; local Node.js 22.18+ Omega worker; Tirion coding agent/repair worker; SonarQube Cloud quality gate.
 - **Status:** Decisions below were selected under the user's explicit “you choose” delegation and approved as the current planning baseline through G9. Implementation and tests were authorised separately and now exist in this repository.
 - **Observed worktree (2026-12-23):** the React/TypeScript UI, Omega workflow and workers (`src/omega/`), local API worker (`server/`), serverless status endpoints (`api/`), Tauri 2 host (`src-tauri/`), Night Shift driver (`scripts/nightshift.ts`) and 30 passing tests exist here, and SonarQube project `dr4ken-soul_Cue` is public with gate OK. The GitHub `assets/` directory contains the three section-background JPGs, the transparent Evidence/Audit foreground PNG, and the logo/favicon PNGs; their exact paths and use are mapped in `FRONTEND_SPEC.md`.
-- **Current authorisation:** implementation, installs, builds, tests, the Groq provider, the Sonar project and analysis, the Vercel deployment and pushes to `origin/main` are authorised. A Windows session, the demo video, the feedback form and submission are not.
+- **Current authorisation:** implementation, installs, builds, tests, the Groq provider, the Sonar project and analysis, the Vercel deployment and pushes to `origin/main` are authorised. The Windows CI build, demo video, feedback form and submission were also done with authorisation on 2026-12-23.
 - **Event constraint (official rules/schedule rechecked 2026-12-17 Africa/Lagos):** planning may happen beforehand, but project code, agents, and the SonarQube project must be created during the Dec 17–23, 2026 IST event. The submission cutoff is Dec 23, 11:59 PM IST = **7:29 PM WAT (Africa/Lagos)**. No code from the deleted prototype may be reused. Recheck the official countdown before submission; see links in §14.
 
 ### Decision/evidence labels
@@ -290,7 +290,7 @@ The G9 baseline approval is recorded on 2026-12-17 (Africa/Lagos). The following
 4. **Model/provider (resolved):** Groq is the approved provider with a deterministic local fallback. Its free-tier per-minute token cap blocked all 24 Tirion attempts in the six-hour run because Tirion was launched from the repository root (10207 tokens per request). Tirion now runs in a scoped workspace (about 4.5K tokens) and completes.
 5. **Sonar (resolved):** public project `dr4ken-soul_Cue` exists and its gate returns OK through `/api/sonar-status`.
 6. **Implementation authorisation (resolved):** the user authorised the implementation now in this repository.
-7. **Real tests/evidence:** the Sonar gate, the six-hour run and the automated pull-the-plug test exist. A Windows 11 launch, native E2E, a live pull-the-plug capture, the authentic ≤3-minute demo and the feedback form remain outstanding. A native still is supporting evidence only, not a separate event requirement.
+7. **Real tests/evidence:** the Sonar gate, the six-hour run and the automated pull-the-plug test exist. The demo and submission are done. A Windows 11 launch, native E2E and a live pull-the-plug capture of the running app remain outstanding. A native still is supporting evidence only, not a separate event requirement.
 
 ## 14. Research references (current planning basis, not Cue test results)
 
@@ -313,5 +313,5 @@ The G9 baseline approval is recorded on 2026-12-17 (Africa/Lagos). The following
 - [ ] First Tirion/Omega checkpoint-and-worker spike succeeds before the full app is built.
 - [x] Manifest, findings, patch, evidence, checkpoint, and retention contracts are implemented and tested.
 - [ ] No code, claim, score, security guarantee, or test result is fabricated.
-- [x] User separately authorises implementation, service actions and remote changes (submission actions remain separate).
+- [x] User separately authorises implementation, service actions and remote changes (submission was authorised and done on 2026-12-23).
 - [x] Implement the section backgrounds, transparent foreground cutout, logo, and favicon at the exact paths in `FRONTEND_SPEC.md`; verify responsive composition, text legibility, and image loading.
