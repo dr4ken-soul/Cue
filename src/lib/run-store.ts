@@ -163,7 +163,10 @@ export function listRunFiles(runId: string): string[] {
 
 /**
  * Explicit local export of a run's report/evidence to a user-chosen folder.
- * Refuses to write into the run directory itself. Returns the written paths.
+ * Refuses to write into the run directory itself.
+ * @param {string} runId Run to export.
+ * @param {string} destination User-chosen folder outside the run directory.
+ * @returns {string[]} Written paths relative to the destination, "/"-separated.
  */
 export function exportRun(runId: string, destination: string): string[] {
   const src = runDir(runId);
@@ -177,7 +180,8 @@ export function exportRun(runId: string, destination: string): string[] {
     const target = join(dest, runId, rel);
     mkdirSync(dirname(target), { recursive: true });
     copyFileSync(join(src, rel), target);
-    written.push(join(runId, rel));
+    // Report paths use "/" on every platform, matching listRunFiles().
+    written.push(`${runId}/${rel}`);
   }
   return written;
 }
