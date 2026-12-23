@@ -1,0 +1,45 @@
+[
+  {
+    "routeId": "r-overview",
+    "visit": "Observed",
+    "source": "rendered",
+    "mainHeading": "Follow the route states, not just the first page.",
+    "failing": []
+  },
+  {
+    "routeId": "r-setup",
+    "visit": "Observed",
+    "source": "rendered",
+    "mainHeading": "Follow the route states, not just the first page.",
+    "failing": [
+      "distinct-state: Renders the same main heading as r-overview (\"Follow the route states, not just the first page.\"), so this URL may not select its own state."
+    ]
+  },
+  {
+    "routeId": "r-nightshift",
+    "visit": "Observed",
+    "source": "rendered",
+    "mainHeading": "Follow the route states, not just the first page.",
+    "failing": [
+      "distinct-state: Renders the same main heading as r-overview (\"Follow the route states, not just the first page.\"), so this URL may not select its own state."
+    ]
+  },
+  {
+    "routeId": "r-folio",
+    "visit": "Observed",
+    "source": "rendered",
+    "mainHeading": "Follow the route states, not just the first page.",
+    "failing": [
+      "distinct-state: Renders the same main heading as r-overview (\"Follow the route states, not just the first page.\"), so this URL may not select its own state."
+    ]
+  },
+  {
+    "routeId": "r-recovery",
+    "visit": "Observed",
+    "source": "rendered",
+    "mainHeading": "Follow the route states, not just the first page.",
+    "failing": [
+      "distinct-state: Renders the same main heading as r-overview (\"Follow the route states, not just the first page.\"), so this URL may not select its own state."
+    ]
+  }
+]

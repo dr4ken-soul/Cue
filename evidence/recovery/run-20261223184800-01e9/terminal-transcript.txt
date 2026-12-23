@@ -1,0 +1,51 @@
+18:48:00 $ pnpm nightshift --hours 0.03   # start the real night shift
+2026-12-23T18:48:01.292Z driver start runId=run-20261223184800-01e9 hours=0.03 target=http://127.0.0.1:4173 served_by_driver=true provider=groq/openai/gpt-oss-120b patrol=rendered
+2026-12-23T18:48:01.991Z omega validate ok=true exit=0
+2026-12-23T18:48:01.992Z cycle 1 start
+2026-12-23T18:48:02.695Z route r-overview visit=Observed fails=0 note=local
+2026-12-23T18:48:04.874Z route r-setup visit=Observed fails=1 note=local
+2026-12-23T18:48:07.066Z route r-nightshift visit=Observed fails=1 note=local
+18:48:07 $ kill -9 3709   # pull the plug mid-cycle
+18:48:08 driver process 3709 alive: no
+18:48:08 $ cat ~/.cue/runs/run-20261223184800-01e9/checkpoint.json   # what survived on disk
+{
+ "runId": "run-20261223184800-01e9",
+ "completedRouteIds": [
+  "r-overview",
+  "r-setup",
+  "r-nightshift"
+ ],
+ "pendingRouteIds": [
+  "r-folio",
+  "r-recovery"
+ ],
+ "savedAt": "2026-12-23T18:48:07.063Z"
+}
+18:48:08 $ pnpm nightshift --resume run-20261223184800-01e9   # restart from the checkpoint
+2026-12-23T18:48:08.864Z driver resume runId=run-20261223184800-01e9 cycle=1 completed=[r-overview,r-setup,r-nightshift] pending=[r-folio,r-recovery] patrol=rendered
+2026-12-23T18:48:09.469Z omega validate ok=true exit=0
+2026-12-23T18:48:09.470Z cycle 1 continue after restart
+2026-12-23T18:48:09.494Z route r-overview already completed before restart; skipped
+2026-12-23T18:48:09.495Z route r-setup already completed before restart; skipped
+2026-12-23T18:48:09.495Z route r-nightshift already completed before restart; skipped
+2026-12-23T18:48:10.206Z route r-folio visit=Observed fails=1 note=local
+2026-12-23T18:48:12.378Z route r-recovery visit=Observed fails=1 note=local
+2026-12-23T18:48:14.593Z omega run ok=false exit=1
+2026-12-23T18:48:14.595Z cycle 1 done items=2 model_notes=0 elapsed_s=5 remaining_s=215
+2026-12-23T18:49:14.600Z cycle 2 start
+2026-12-23T18:49:15.286Z route r-overview visit=Observed fails=1 note=local
+2026-12-23T18:49:17.549Z route r-setup visit=Observed fails=1 note=local
+2026-12-23T18:49:19.747Z route r-nightshift visit=Observed fails=1 note=local
+2026-12-23T18:49:21.956Z route r-folio visit=Observed fails=1 note=local
+2026-12-23T18:49:24.155Z route r-recovery visit=Observed fails=1 note=local
+2026-12-23T18:49:25.659Z cycle 2 done items=7 model_notes=0 elapsed_s=11 remaining_s=144
+2026-12-23T18:51:44.994Z cycle 3 start
+2026-12-23T18:51:45.727Z route r-overview visit=Observed fails=1 note=local
+2026-12-23T18:51:48.036Z route r-setup visit=Observed fails=1 note=local
+2026-12-23T18:51:50.242Z route r-nightshift visit=Observed fails=1 note=local
+2026-12-23T18:51:52.463Z route r-folio visit=Observed fails=1 note=local
+2026-12-23T18:51:54.735Z route r-recovery visit=Observed fails=1 note=local
+2026-12-23T18:52:12.275Z tirion attempt task-r-folio-1 ok=true exit=0
+2026-12-23T18:52:12.276Z cycle 3 done items=12 model_notes=0 elapsed_s=27 remaining_s=-22
+2026-12-23T18:52:12.276Z driver done runId=run-20261223184800-01e9 cycles=3 patrols=15
+18:52:12 exit 0

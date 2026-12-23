@@ -1,0 +1,94 @@
+{"seq":1,"at":"2026-12-23T18:48:01.991Z","actor":"system","summary":"Startup: Omega spec validate ok=true (exit 0).","result":"ok"}
+{"seq":2,"at":"2026-12-23T18:48:02.008Z","actor":"scout","summary":"Patrolling Overview.","result":"info","routeStateId":"r-overview"}
+{"seq":3,"at":"2026-12-23T18:48:02.689Z","actor":"scout","summary":"Visit observed for Overview.","result":"ok","routeStateId":"r-overview"}
+{"seq":4,"at":"2026-12-23T18:48:02.694Z","actor":"triage","summary":"Triage note (local): No failing check was recorded for Overview. Model unreachable; deterministic triage kept.","result":"info","routeStateId":"r-overview"}
+{"seq":5,"at":"2026-12-23T18:48:02.694Z","actor":"triage","summary":"No actionable issue for r-overview.","result":"info","routeStateId":"r-overview"}
+{"seq":6,"at":"2026-12-23T18:48:02.694Z","actor":"verifier","summary":"Checkpoint: r-overview completed durably.","result":"ok","routeStateId":"r-overview"}
+{"seq":7,"at":"2026-12-23T18:48:04.874Z","actor":"triage","taskId":"task-r-setup-1","routeStateId":"r-setup","summary":"Queued bounded task task-r-setup-1 for 1 failing check(s).","result":"ok"}
+{"seq":8,"at":"2026-12-23T18:48:04.197Z","actor":"scout","summary":"Patrolling Setup.","result":"info","routeStateId":"r-setup"}
+{"seq":9,"at":"2026-12-23T18:48:04.871Z","actor":"scout","summary":"Visit observed for Setup.","result":"ok","routeStateId":"r-setup"}
+{"seq":10,"at":"2026-12-23T18:48:04.874Z","actor":"triage","summary":"Triage note (local): 1 check(s) need review on Setup: distinct-state. Model unreachable; deterministic triage kept.","result":"info","routeStateId":"r-setup"}
+{"seq":11,"at":"2026-12-23T18:48:04.874Z","actor":"triage","summary":"Queued bounded task task-r-setup-1 with 1 evidence link(s).","result":"ok","routeStateId":"r-setup"}
+{"seq":12,"at":"2026-12-23T18:48:04.874Z","actor":"verifier","summary":"Checkpoint: r-setup completed durably.","result":"ok","routeStateId":"r-setup"}
+{"seq":13,"at":"2026-12-23T18:48:07.063Z","actor":"triage","taskId":"task-r-nightshift-2","routeStateId":"r-nightshift","summary":"Queued bounded task task-r-nightshift-2 for 1 failing check(s).","result":"ok"}
+{"seq":14,"at":"2026-12-23T18:48:06.376Z","actor":"scout","summary":"Patrolling Night Shift.","result":"info","routeStateId":"r-nightshift"}
+{"seq":15,"at":"2026-12-23T18:48:07.060Z","actor":"scout","summary":"Visit observed for Night Shift.","result":"ok","routeStateId":"r-nightshift"}
+{"seq":16,"at":"2026-12-23T18:48:07.063Z","actor":"triage","summary":"Triage note (local): 1 check(s) need review on Night Shift: distinct-state. Model unreachable; deterministic triage kept.","result":"info","routeStateId":"r-nightshift"}
+{"seq":17,"at":"2026-12-23T18:48:07.063Z","actor":"triage","summary":"Queued bounded task task-r-nightshift-2 with 1 evidence link(s).","result":"ok","routeStateId":"r-nightshift"}
+{"seq":18,"at":"2026-12-23T18:48:07.063Z","actor":"verifier","summary":"Checkpoint: r-nightshift completed durably.","result":"ok","routeStateId":"r-nightshift"}
+{"seq":19,"at":"2026-12-23T18:48:09.469Z","actor":"system","summary":"Startup: Omega spec validate ok=true (exit 0).","result":"ok"}
+{"seq":20,"at":"2026-12-23T18:48:10.205Z","actor":"triage","taskId":"task-r-folio-1","routeStateId":"r-folio","summary":"Queued bounded task task-r-folio-1 for 1 failing check(s).","result":"ok"}
+{"seq":21,"at":"2026-12-23T18:48:09.495Z","actor":"scout","summary":"Patrolling Evidence Folio.","result":"info","routeStateId":"r-folio"}
+{"seq":22,"at":"2026-12-23T18:48:10.201Z","actor":"scout","summary":"Visit observed for Evidence Folio.","result":"ok","routeStateId":"r-folio"}
+{"seq":23,"at":"2026-12-23T18:48:10.204Z","actor":"triage","summary":"Triage note (local): 1 check(s) need review on Evidence Folio: distinct-state. Model unreachable; deterministic triage kept.","result":"info","routeStateId":"r-folio"}
+{"seq":24,"at":"2026-12-23T18:48:10.205Z","actor":"triage","summary":"Queued bounded task task-r-folio-1 with 1 evidence link(s).","result":"ok","routeStateId":"r-folio"}
+{"seq":25,"at":"2026-12-23T18:48:10.205Z","actor":"verifier","summary":"Checkpoint: r-folio completed durably.","result":"ok","routeStateId":"r-folio"}
+{"seq":26,"at":"2026-12-23T18:48:12.377Z","actor":"triage","taskId":"task-r-recovery-2","routeStateId":"r-recovery","summary":"Queued bounded task task-r-recovery-2 for 1 failing check(s).","result":"ok"}
+{"seq":27,"at":"2026-12-23T18:48:11.708Z","actor":"scout","summary":"Patrolling Recovery Review.","result":"info","routeStateId":"r-recovery"}
+{"seq":28,"at":"2026-12-23T18:48:12.373Z","actor":"scout","summary":"Visit observed for Recovery Review.","result":"ok","routeStateId":"r-recovery"}
+{"seq":29,"at":"2026-12-23T18:48:12.377Z","actor":"triage","summary":"Triage note (local): 1 check(s) need review on Recovery Review: distinct-state. Model unreachable; deterministic triage kept.","result":"info","routeStateId":"r-recovery"}
+{"seq":30,"at":"2026-12-23T18:48:12.377Z","actor":"triage","summary":"Queued bounded task task-r-recovery-2 with 1 evidence link(s).","result":"ok","routeStateId":"r-recovery"}
+{"seq":31,"at":"2026-12-23T18:48:12.377Z","actor":"verifier","summary":"Checkpoint: r-recovery completed durably.","result":"ok","routeStateId":"r-recovery"}
+{"seq":32,"at":"2026-12-23T18:48:14.593Z","actor":"triage","summary":"Omega CLI run cycle 1: ok=false exit=1 output=omega run: Stored skills: none loaded. this directory runs reduced (or its trust log does not verify), so no stored skill, runbook or project skill file is loaded. Skill files: 1 loaded for load_skill (startup-hook-skill). (node:4122) [OMEG","result":"error"}
+{"seq":33,"at":"2026-12-23T18:49:15.285Z","actor":"triage","taskId":"task-r-overview-3","routeStateId":"r-overview","summary":"Queued bounded task task-r-overview-3 for 1 failing check(s).","result":"ok"}
+{"seq":34,"at":"2026-12-23T18:49:14.604Z","actor":"scout","summary":"Patrolling Overview.","result":"info","routeStateId":"r-overview"}
+{"seq":35,"at":"2026-12-23T18:49:15.281Z","actor":"scout","summary":"Visit observed for Overview.","result":"ok","routeStateId":"r-overview"}
+{"seq":36,"at":"2026-12-23T18:49:15.285Z","actor":"triage","summary":"Triage note (local): 1 check(s) need review on Overview: distinct-state. Model unreachable; deterministic triage kept.","result":"info","routeStateId":"r-overview"}
+{"seq":37,"at":"2026-12-23T18:49:15.285Z","actor":"triage","summary":"Queued bounded task task-r-overview-3 with 1 evidence link(s).","result":"ok","routeStateId":"r-overview"}
+{"seq":38,"at":"2026-12-23T18:49:15.285Z","actor":"verifier","summary":"Checkpoint: r-overview completed durably.","result":"ok","routeStateId":"r-overview"}
+{"seq":39,"at":"2026-12-23T18:49:17.548Z","actor":"triage","taskId":"task-r-setup-4","routeStateId":"r-setup","summary":"Queued bounded task task-r-setup-4 for 1 failing check(s).","result":"ok"}
+{"seq":40,"at":"2026-12-23T18:49:16.787Z","actor":"scout","summary":"Patrolling Setup.","result":"info","routeStateId":"r-setup"}
+{"seq":41,"at":"2026-12-23T18:49:17.541Z","actor":"scout","summary":"Visit observed for Setup.","result":"ok","routeStateId":"r-setup"}
+{"seq":42,"at":"2026-12-23T18:49:17.548Z","actor":"triage","summary":"Triage note (local): 1 check(s) need review on Setup: distinct-state. Model unreachable; deterministic triage kept.","result":"info","routeStateId":"r-setup"}
+{"seq":43,"at":"2026-12-23T18:49:17.548Z","actor":"triage","summary":"Queued bounded task task-r-setup-4 with 1 evidence link(s).","result":"ok","routeStateId":"r-setup"}
+{"seq":44,"at":"2026-12-23T18:49:17.549Z","actor":"verifier","summary":"Checkpoint: r-setup completed durably.","result":"ok","routeStateId":"r-setup"}
+{"seq":45,"at":"2026-12-23T18:49:19.746Z","actor":"triage","taskId":"task-r-nightshift-5","routeStateId":"r-nightshift","summary":"Queued bounded task task-r-nightshift-5 for 1 failing check(s).","result":"ok"}
+{"seq":46,"at":"2026-12-23T18:49:19.051Z","actor":"scout","summary":"Patrolling Night Shift.","result":"info","routeStateId":"r-nightshift"}
+{"seq":47,"at":"2026-12-23T18:49:19.742Z","actor":"scout","summary":"Visit observed for Night Shift.","result":"ok","routeStateId":"r-nightshift"}
+{"seq":48,"at":"2026-12-23T18:49:19.746Z","actor":"triage","summary":"Triage note (local): 1 check(s) need review on Night Shift: distinct-state. Model unreachable; deterministic triage kept.","result":"info","routeStateId":"r-nightshift"}
+{"seq":49,"at":"2026-12-23T18:49:19.746Z","actor":"triage","summary":"Queued bounded task task-r-nightshift-5 with 1 evidence link(s).","result":"ok","routeStateId":"r-nightshift"}
+{"seq":50,"at":"2026-12-23T18:49:19.747Z","actor":"verifier","summary":"Checkpoint: r-nightshift completed durably.","result":"ok","routeStateId":"r-nightshift"}
+{"seq":51,"at":"2026-12-23T18:49:21.954Z","actor":"triage","taskId":"task-r-folio-6","routeStateId":"r-folio","summary":"Queued bounded task task-r-folio-6 for 1 failing check(s).","result":"ok"}
+{"seq":52,"at":"2026-12-23T18:49:21.248Z","actor":"scout","summary":"Patrolling Evidence Folio.","result":"info","routeStateId":"r-folio"}
+{"seq":53,"at":"2026-12-23T18:49:21.947Z","actor":"scout","summary":"Visit observed for Evidence Folio.","result":"ok","routeStateId":"r-folio"}
+{"seq":54,"at":"2026-12-23T18:49:21.954Z","actor":"triage","summary":"Triage note (local): 1 check(s) need review on Evidence Folio: distinct-state. Model unreachable; deterministic triage kept.","result":"info","routeStateId":"r-folio"}
+{"seq":55,"at":"2026-12-23T18:49:21.954Z","actor":"triage","summary":"Queued bounded task task-r-folio-6 with 1 evidence link(s).","result":"ok","routeStateId":"r-folio"}
+{"seq":56,"at":"2026-12-23T18:49:21.954Z","actor":"verifier","summary":"Checkpoint: r-folio completed durably.","result":"ok","routeStateId":"r-folio"}
+{"seq":57,"at":"2026-12-23T18:49:24.152Z","actor":"triage","taskId":"task-r-recovery-7","routeStateId":"r-recovery","summary":"Queued bounded task task-r-recovery-7 for 1 failing check(s).","result":"ok"}
+{"seq":58,"at":"2026-12-23T18:49:23.457Z","actor":"scout","summary":"Patrolling Recovery Review.","result":"info","routeStateId":"r-recovery"}
+{"seq":59,"at":"2026-12-23T18:49:24.148Z","actor":"scout","summary":"Visit observed for Recovery Review.","result":"ok","routeStateId":"r-recovery"}
+{"seq":60,"at":"2026-12-23T18:49:24.152Z","actor":"triage","summary":"Triage note (local): 1 check(s) need review on Recovery Review: distinct-state. Model unreachable; deterministic triage kept.","result":"info","routeStateId":"r-recovery"}
+{"seq":61,"at":"2026-12-23T18:49:24.152Z","actor":"triage","summary":"Queued bounded task task-r-recovery-7 with 1 evidence link(s).","result":"ok","routeStateId":"r-recovery"}
+{"seq":62,"at":"2026-12-23T18:49:24.152Z","actor":"verifier","summary":"Checkpoint: r-recovery completed durably.","result":"ok","routeStateId":"r-recovery"}
+{"seq":63,"at":"2026-12-23T18:51:45.726Z","actor":"triage","taskId":"task-r-overview-8","routeStateId":"r-overview","summary":"Queued bounded task task-r-overview-8 for 1 failing check(s).","result":"ok"}
+{"seq":64,"at":"2026-12-23T18:51:44.997Z","actor":"scout","summary":"Patrolling Overview.","result":"info","routeStateId":"r-overview"}
+{"seq":65,"at":"2026-12-23T18:51:45.721Z","actor":"scout","summary":"Visit observed for Overview.","result":"ok","routeStateId":"r-overview"}
+{"seq":66,"at":"2026-12-23T18:51:45.726Z","actor":"triage","summary":"Triage note (local): 1 check(s) need review on Overview: distinct-state. Model unreachable; deterministic triage kept.","result":"info","routeStateId":"r-overview"}
+{"seq":67,"at":"2026-12-23T18:51:45.726Z","actor":"triage","summary":"Queued bounded task task-r-overview-8 with 1 evidence link(s).","result":"ok","routeStateId":"r-overview"}
+{"seq":68,"at":"2026-12-23T18:51:45.726Z","actor":"verifier","summary":"Checkpoint: r-overview completed durably.","result":"ok","routeStateId":"r-overview"}
+{"seq":69,"at":"2026-12-23T18:51:48.033Z","actor":"triage","taskId":"task-r-setup-9","routeStateId":"r-setup","summary":"Queued bounded task task-r-setup-9 for 1 failing check(s).","result":"ok"}
+{"seq":70,"at":"2026-12-23T18:51:47.228Z","actor":"scout","summary":"Patrolling Setup.","result":"info","routeStateId":"r-setup"}
+{"seq":71,"at":"2026-12-23T18:51:48.025Z","actor":"scout","summary":"Visit observed for Setup.","result":"ok","routeStateId":"r-setup"}
+{"seq":72,"at":"2026-12-23T18:51:48.033Z","actor":"triage","summary":"Triage note (local): 1 check(s) need review on Setup: distinct-state. Model unreachable; deterministic triage kept.","result":"info","routeStateId":"r-setup"}
+{"seq":73,"at":"2026-12-23T18:51:48.033Z","actor":"triage","summary":"Queued bounded task task-r-setup-9 with 1 evidence link(s).","result":"ok","routeStateId":"r-setup"}
+{"seq":74,"at":"2026-12-23T18:51:48.033Z","actor":"verifier","summary":"Checkpoint: r-setup completed durably.","result":"ok","routeStateId":"r-setup"}
+{"seq":75,"at":"2026-12-23T18:51:50.240Z","actor":"triage","taskId":"task-r-nightshift-10","routeStateId":"r-nightshift","summary":"Queued bounded task task-r-nightshift-10 for 1 failing check(s).","result":"ok"}
+{"seq":76,"at":"2026-12-23T18:51:49.537Z","actor":"scout","summary":"Patrolling Night Shift.","result":"info","routeStateId":"r-nightshift"}
+{"seq":77,"at":"2026-12-23T18:51:50.237Z","actor":"scout","summary":"Visit observed for Night Shift.","result":"ok","routeStateId":"r-nightshift"}
+{"seq":78,"at":"2026-12-23T18:51:50.240Z","actor":"triage","summary":"Triage note (local): 1 check(s) need review on Night Shift: distinct-state. Model unreachable; deterministic triage kept.","result":"info","routeStateId":"r-nightshift"}
+{"seq":79,"at":"2026-12-23T18:51:50.240Z","actor":"triage","summary":"Queued bounded task task-r-nightshift-10 with 1 evidence link(s).","result":"ok","routeStateId":"r-nightshift"}
+{"seq":80,"at":"2026-12-23T18:51:50.241Z","actor":"verifier","summary":"Checkpoint: r-nightshift completed durably.","result":"ok","routeStateId":"r-nightshift"}
+{"seq":81,"at":"2026-12-23T18:51:52.459Z","actor":"triage","taskId":"task-r-folio-11","routeStateId":"r-folio","summary":"Queued bounded task task-r-folio-11 for 1 failing check(s).","result":"ok"}
+{"seq":82,"at":"2026-12-23T18:51:51.742Z","actor":"scout","summary":"Patrolling Evidence Folio.","result":"info","routeStateId":"r-folio"}
+{"seq":83,"at":"2026-12-23T18:51:52.453Z","actor":"scout","summary":"Visit observed for Evidence Folio.","result":"ok","routeStateId":"r-folio"}
+{"seq":84,"at":"2026-12-23T18:51:52.459Z","actor":"triage","summary":"Triage note (local): 1 check(s) need review on Evidence Folio: distinct-state. Model unreachable; deterministic triage kept.","result":"info","routeStateId":"r-folio"}
+{"seq":85,"at":"2026-12-23T18:51:52.459Z","actor":"triage","summary":"Queued bounded task task-r-folio-11 with 1 evidence link(s).","result":"ok","routeStateId":"r-folio"}
+{"seq":86,"at":"2026-12-23T18:51:52.459Z","actor":"verifier","summary":"Checkpoint: r-folio completed durably.","result":"ok","routeStateId":"r-folio"}
+{"seq":87,"at":"2026-12-23T18:51:54.734Z","actor":"triage","taskId":"task-r-recovery-12","routeStateId":"r-recovery","summary":"Queued bounded task task-r-recovery-12 for 1 failing check(s).","result":"ok"}
+{"seq":88,"at":"2026-12-23T18:51:53.964Z","actor":"scout","summary":"Patrolling Recovery Review.","result":"info","routeStateId":"r-recovery"}
+{"seq":89,"at":"2026-12-23T18:51:54.728Z","actor":"scout","summary":"Visit observed for Recovery Review.","result":"ok","routeStateId":"r-recovery"}
+{"seq":90,"at":"2026-12-23T18:51:54.734Z","actor":"triage","summary":"Triage note (local): 1 check(s) need review on Recovery Review: distinct-state. Model unreachable; deterministic triage kept.","result":"info","routeStateId":"r-recovery"}
+{"seq":91,"at":"2026-12-23T18:51:54.734Z","actor":"triage","summary":"Queued bounded task task-r-recovery-12 with 1 evidence link(s).","result":"ok","routeStateId":"r-recovery"}
+{"seq":92,"at":"2026-12-23T18:51:54.735Z","actor":"verifier","summary":"Checkpoint: r-recovery completed durably.","result":"ok","routeStateId":"r-recovery"}
+{"seq":93,"at":"2026-12-23T18:52:12.275Z","actor":"tirion","taskId":"task-r-folio-1","summary":"Tirion attempt on task-r-folio-1: ok=true exit=0 {\"type\":\"stream_header\",\"data\":{\"schema_version\":1,\"session_id\":\"sess_6a5fe7abf8ef8984\",\"provider\":\"groq\",\"model\":\"openai/gpt-oss-120b\",\"permission_mode\":\"allow-and-record\",\"session_mode\":\"ask\",\"effec","result":"ok"}
+{"seq":94,"at":"2026-12-23T18:52:12.276Z","actor":"system","summary":"Night shift finished after 3 cycles, 15 real patrols, 0/1 Omega runs, 1/1 Tirion attempts.","result":"ok"}

@@ -1,0 +1,22 @@
+{
+  "typecheck": {
+    "ok": true,
+    "code": 0,
+    "tail": "> cue@0.1.0 typecheck /tmp/cue-candidate-qc4a6e\n> tsc --noEmit"
+  },
+  "lint": {
+    "ok": true,
+    "code": 0,
+    "tail": "> cue@0.1.0 lint /tmp/cue-candidate-qc4a6e\n> eslint ."
+  },
+  "test": {
+    "ok": true,
+    "code": 0,
+    "tail": "> cue@0.1.0 test /tmp/cue-candidate-qc4a6e\n> vitest run\n RUN  v4.1.12 /tmp/cue-candidate-qc4a6e\n Test Files  9 passed (9)\n      Tests  33 passed (33)\n   Start at  18:52:40\n   Duration  1.99s (transform 329ms, setup 397ms, import 385ms, tests 338ms, environment 3.63s)"
+  },
+  "build": {
+    "ok": true,
+    "code": 0,
+    "tail": "\u001b[36mvite v7.3.8 \u001b[32mbuilding client environment for production...\u001b[36m\u001b[39m\ntransforming...\n\u001b[32m✓\u001b[39m 40 modules transformed.\nrendering chunks...\ncomputing gzip size...\n\u001b[2mdist/\u001b[22m\u001b[32mindex.html                                  \u001b[39m\u001b[1m\u001b[2m  0.46 kB\u001b[22m\u001b[1m\u001b[22m\u001b[2m │ gzip:  0.29 kB\u001b[22m\n\u001b[2mdist/\u001b[22m\u001b[2massets/\u001b[22m\u001b[32mcue-hero-bg-CvSjuoHW.jpg             \u001b[39m\u001b[1m\u001b[2m321.49 kB\u001b[22m\u001b[1m\u001b[22m\n\u001b[2mdist/\u001b[22m\u001b[2massets/\u001b[22m\u001b[32mcue-evidence-audit-bg-O5irGJDi.jpg   \u001b[39m\u001b[1m\u001b[2m569.60 kB\u001b[22m\u001b[1m\u001b[22m\n\u001b[2mdist/\u001b[22m\u001b[2massets/\u001b[22m\u001b[32mcue-route-patrol-story-2mNGeWTs.jpg  \u001b[39m\u001b[1m\u001b[2m776.89 kB\u001b[22m\u001b[1m\u001b[22m\n\u001b[2mdist/\u001b[22m\u001b[2massets/\u001b[22m\u001b[35mindex-apKiU_1M.css                   \u001b[39m\u001b[1m\u001b[2m  7.64 kB\u001b[22m\u001b[1m\u001b[22m\u001b[2m │ gzip:  2.23 kB\u001b[22m\n\u001b[2mdist/\u001b[22m\u001b[2massets/\u001b[22m\u001b[36mindex-Cqtmruag.js                    \u001b[39m\u001b[1m\u001b[2m250.38 kB\u001b[22m\u001b[1m\u001b[22m\u001b[2m │ gzip: 77.20 kB\u001b[22m\n\u001b[32m✓ built in 945ms\u001b[39m"
+  }
+}
