@@ -28,7 +28,7 @@ export function Welcome(props: { state: CueState; onStart: () => void }) {
           </div>
           {props.state.rows.length === 0 ? (
             <p className="hero-empty">
-              Planning only: no patrol run is available. Load a manifest in Setup to begin.
+              No patrol run is selected. Load a manifest in Setup to begin.
             </p>
           ) : (
             <ul className="hero-routes">
@@ -105,9 +105,9 @@ export function Welcome(props: { state: CueState; onStart: () => void }) {
             Implemented: manifest validation, allowlisted HTTP observations, a durable
             checkpointed Omega workflow with three role-scoped agents, Recovery Review,
             an Evidence Folio with local export and scoped deletion, and a Patch Review
-            surface for candidates. Not implemented: the Windows Tauri build, a real
-            six-hour unattended run, the SonarQube gate connection, and any Tirion patch
-            generation. Those require a Windows host and separate service approvals.
+            surface for candidates. Verified: a six-hour unattended run and the
+            SonarQube gate. Not yet available: the Windows Tauri build, which needs a
+            Windows host, and Tirion patch generation, which needs provider quota.
           </p>
         )}
       </section>

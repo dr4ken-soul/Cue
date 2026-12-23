@@ -1,6 +1,6 @@
 # Cue — Frontend & UX Specification
 
-> **G9 APPROVED AS PLANNING BASELINE — PLANNING ONLY.** No Cue frontend or application exists in this worktree. This document records selected UX contracts, delegated copy defaults, and a visual system; G9 approval does not authorize implementation, dependency installation, preview, service use, or publication. Event acceptance criteria remain unpassed.
+> **G9 PLANNING BASELINE APPROVED; FRONTEND IMPLEMENTED.** The Cue frontend now lives in `src/` and follows the UX contracts, delegated copy defaults and visual system recorded here. Event acceptance status is tracked in `CLAUDE.md`; the Windows build, demo and submission remain outstanding.
 
 ## 1. Document purpose and status
 
@@ -18,14 +18,14 @@ This file owns the UI: screen hierarchy, content, visual direction, interaction 
 ### Current front-end status
 
 - **Planning date:** 2026-12-17 (Africa/Lagos).
-- **Observed:** no Cue UI, component library, or route configuration exists in this worktree. The current Cue GitHub `assets/` directory contains three section-background JPGs, the separate transparent foreground PNG, a transparent logo PNG, and a symbol-only favicon PNG; exact paths and roles are mapped in §11.
+- **Observed (2026-12-23):** seven UI surfaces exist in `src/components/` (Welcome, Setup, Night Shift, Patch Review, Evidence Folio, Recovery Review and the Header) and `src/App.tsx` routes between them. The current Cue GitHub `assets/` directory contains three section-background JPGs, the separate transparent foreground PNG, a transparent logo PNG, and a symbol-only favicon PNG; exact paths and roles are mapped in §11.
 - **User-approved:** local-first, desktop-first route-state patrol; Windows 11 x64 primary and Windows 10 22H2 x64 compatibility-only; narrow screens review-only; Evidence Folio / Route Trace design direction; exact conditional Quickstart CTA; use the black Cue symbol as the brand mark and use the symbol alone for the favicon; no compliance score or badge.
 - **Delegated planning choices:** one Tauri 2 Windows desktop app (no separate hosted marketing site in the MVP); React/TypeScript UI; explicit-manifest route-state workflow; overnight triage with bounded Tirion fixes and Omega orchestration; selected surface map, state vocabulary, privacy defaults, visual tokens, primary header lockup, and native-icon export treatment below. The primary header pairs the black symbol with a separate “Cue” wordmark for a more polished, recognizable brand presentation; the favicon remains symbol-only. If the Tauri shell requires native icon sizes/formats, use the existing square favicon artwork as the export source and preserve its warm-paper tile.
 - **Section image assets:** use the three user-designated background JPGs in Cue GitHub `assets/`: `assets/cue-hero-bg.jpg`, `assets/cue-route-patrol-story.jpg`, and `assets/cue-evidence-audit-bg.jpg`. Use `assets/cue-evidence-audit-foreground.png` as the separate transparent foreground cutout in the Evidence/Audit story.
 - **Brand assets:** use `assets/cue-logo.png` directly as the black, transparent symbol in the app header; pairing it with the separate live “Cue” wordmark is a delegated presentation choice. Use `assets/cue-favicon.png` as the symbol-only browser favicon with its baked-in warm-paper tile. If Tauri/Windows requires native app-icon size/format variants, the delegated technical choice—not a separate user-confirmed brand decision—is to export those variants from the existing square favicon artwork, preserving its tile and symbol. This is an export-source instruction only; do not redraw/derive a new symbol or add a background to the transparent logo.
 - **Evidence/Audit foreground image:** `assets/cue-evidence-audit-foreground.png` is the selected 2048 × 2048 transparent PNG cutout of two overlapping manila folders. Place it as a separate foreground visual in the Evidence/Audit story, not as evidence of an actual Cue run and not as a section background.
-- **Open dependencies, not unanswered design choices:** actual Windows host/session; external model/provider approval; exact Sonar payload approval; and real implementation/test evidence.
-- **Implementation status:** not authorized. No current app preview exists; port 1420 was checked and has no listener.
+- **Open dependencies, not unanswered design choices:** an actual Windows host/session for the native build and capture, and a verified public Quickstart destination.
+- **Implementation status:** implemented and authorised. `pnpm dev` serves the UI on port 1420 and `pnpm build` produces the web build.
 
 ## 2. Product and UX intent
 
@@ -65,7 +65,7 @@ The status below is a design-specific view of the canonical ledger in `CLAUDE.md
 | G0 | Product identity and design dials | Route-state patrol / Evidence Folio identity and `DESIGN_VARIANCE=4/5`, `MOTION_INTENSITY=1/5`, `VISUAL_DENSITY=3/5` are documented delegated defaults; included in the single G9 packet review. | No UI, actual-content density test, or visual/usability review. |
 | G1 | Audience, task, and success | Developer/QA owner; overnight route-state accessibility triage and bounded, Sonar-verified draft repairs with human promotion control are documented; included in G9. | No real task/workflow validation. Intended outcome is an honest, evidence-linked Morning Report with checks and gaps—not a compliance score. |
 | G2 | Platform and product grammar | Tauri 2 Windows desktop, React/TypeScript, Win11 x64 24H2+ primary, Win10 x64 22H2 compatibility-only, and no hosted MVP are documented; included in G9. | No Windows host/session, native build, Omega feasibility spike, or compatibility evidence. |
-| G3 | Information architecture and content | Welcome, Setup, Night Shift, route-state inspector/trace, Patch Review, Evidence Folio/Morning Report, Recovery Review, and conditional Quickstart CTA are specified; included in G9. | No UI exists; the real public Quickstart destination is not yet available/verified. |
+| G3 | Information architecture and content | Welcome, Setup, Night Shift, route-state inspector/trace, Patch Review, Evidence Folio/Morning Report, Recovery Review, and conditional Quickstart CTA are specified; included in G9. | Surfaces implemented; the real public Quickstart destination is not yet verified, so the CTA stays conditional. |
 | G4 | Interaction contracts | Explicit manifest/action/origin scope, Omega triage, Tirion patch, tests/Sonar gate, durable checkpoint, explicit recovery, and no unapproved discovery/auto-merge are specified; included in G9. | No implementation, workflow execution, or end-to-end/recovery tests. |
 | G5 | Composition and creative direction | Evidence Folio / Route Trace, centered hero, authentic Patrol UI below headline, distinct Route/Patrol and Evidence/Audit compositions, and paper/ink direction are user-approved in principle. The Evidence/Audit story uses a separate transparent foreground PNG in addition to its background JPG. | No rendered UI or authentic Windows product capture. |
 | G6 | Visual system and motion | Light-first palette, Newsreader/Inter/IBM Plex Mono, layout tokens, low motion, and moderate density are documented defaults; included in G9. | Contrast, font-license packaging, display scaling, screen-reader behavior, and native rendering are unverified. |
@@ -199,7 +199,7 @@ Use transparent `assets/cue-evidence-audit-foreground.png` as a foreground cutou
 - Headline: “Follow the route states, not just the first page.”
 - Supporting copy: “Cue patrols an approved set of route states, traces what happened, and prepares evidence-linked repair candidates for human review.”
 - CTA: **“Read the Quickstart”** (exact label approved; render only with a verified real public Quickstart destination).
-- If the build has no functional patrol yet, show “Planning only — no patrol run is available” rather than implying the product is live. Do not use fixture data as proof.
+- When no run is selected, show “No patrol run is selected. Load a manifest in Setup to begin.” rather than implying results exist. Do not use fixture data as proof.
 
 **Acceptance:** a reader can tell what the product aims to inspect, that automated observations require review, and where the CTA goes before activating it. Use only the existing symbol and the specified adjacent wordmark; do not invent a different logo, metrics, testimonial, or proof claim.
 
@@ -377,7 +377,7 @@ Each error should state what was attempted, what was preserved, what did not hap
 - Say what a result means and what it cannot establish. Use “No observation recorded” rather than “Passed” when no observation exists.
 - Never put secrets, raw prompt text, or private target content in notifications, error titles, or copied URLs.
 
-### Selected initial microcopy (delegated defaults; G9-approved, implementation still unauthorized)
+### Selected initial microcopy (delegated defaults; G9-approved and implemented)
 
 | Situation | Selected default text | Notes |
 |---|---|---|
@@ -608,6 +608,6 @@ G9 records approval of the four core planning documents on 2026-12-17 (Africa/La
 - [x] User approved `CLAUDE.md`, `APP_BLUEPRINT.md`, `BUILD_GUIDE.md`, and this file as the planning baseline (G9). Delegated defaults were not separately re-opened.
 - [x] The four core documents were cross-checked for scope and gate-status consistency in this requested documentation revision.
 - [x] This revision records the confirmed section-background JPGs, transparent Evidence/Audit foreground PNG, logo PNG, and favicon PNG with their roles; it is documentation-only and does not claim a new G9 re-review or authorize implementation.
-- [ ] User separately authorizes a specific implementation patch and its included activities; provider, host/session, transfer, repository, and publication permissions remain action-specific.
+- [x] User separately authorised the implementation and its activities; Windows host/session, submission and publication permissions remain action-specific.
 
-Until these conditions are met, this is a detailed planning specification only.
+The frontend is implemented against this specification; remaining work is the Windows native build and capture and a verified public Quickstart.

@@ -1,6 +1,6 @@
 # Cue — Build, Verification, and Night Shift Submission Guide
 
-> **G9 APPROVED AS PLANNING BASELINE — NO BUILD AUTHORIZED.** The user delegated planning choices, not source-code creation, package installation, Tirion/model use, Windows access, SonarQube connection/upload, repository changes, or publication. This guide remains a plan; event acceptance items are not passed merely because they are documented.
+> **G9 PLANNING BASELINE APPROVED; IMPLEMENTATION BUILT.** The user later authorised implementation, the Groq provider, the Sonar project and pushes to `main`. This guide now tracks real evidence; event acceptance items are not passed merely because they are documented, and the Windows build, demo video and submission still need separate authorisation.
 
 ## 1. Purpose and evidence rules
 
@@ -24,11 +24,11 @@ A research result, draft, static mock, test from a deleted prototype, empty/idle
 
 ### Current authorization
 
-- Authorized: documentation planning only.
-- Not authorized: app code, installs, Tirion or Omega execution, model/provider calls, builds, tests, live preview, Windows sessions, Sonar project creation/scans, uploads, commits, pushes, merges, public posts, or submissions.
-- No Cue app code, agent, or local Sonar project exists in this worktree. The GitHub `assets/` directory contains three section-background JPGs, a transparent Evidence/Audit foreground PNG, a transparent black-symbol logo PNG, and a symbol-only favicon PNG; exact paths and use are mapped in `FRONTEND_SPEC.md`.
+- Authorised: app code, installs, Tirion and Omega execution, the Groq provider, builds, tests, local preview, the Sonar project and scans, the Vercel deployment, commits and pushes to `origin/main`.
+- Not authorised: Windows sessions, the demo video, the feedback form, submissions and public posts.
+- Observed 2026-12-23: the Cue app, Omega workflow, Night Shift driver and test suite exist in this repository; `pnpm test` passes 30 tests in 8 files and `pnpm build` succeeds. The GitHub `assets/` directory contains three section-background JPGs, a transparent Evidence/Audit foreground PNG, a transparent black-symbol logo PNG, and a symbol-only favicon PNG; exact paths and use are mapped in `FRONTEND_SPEC.md`.
 - A temporary unauthorized prototype was created and removed. It is not contest evidence and must not be reused. Any pre-event code would raise an eligibility concern under the published no-recycled-project rule; if uncertain, ask the event organizers before submission.
-- Port 1420 was checked and has no listener. Do not start a preview without explicit authorization.
+- `pnpm dev` serves the UI on port 1420 for local development.
 
 ### Separate permission checkpoints
 
@@ -59,11 +59,11 @@ These seven IDs are the event/completion taxonomy, **not** the G0–G9 design/sp
 
 | ID | Event/submission requirement | Current status | Evidence needed to pass |
 |---|---|---|---|
-| AC-01 | Public repository with README, open-source license, and no committed secrets; project code, agents, and SonarQube project created during the event. | **MIT choice recorded; project gate not passed** | MIT was selected under delegated planning authority. Add the real README/license and create project code, agents, and Sonar project during the event. Publish only with separate authorization. |
-| AC-02 | Build Cue with Tirion and run the agent team on Omega. | **In progress: Tirion CLI 0.5.0.983 installed; Omega validate wired** | Tirion is installed and headless `tirion --prompt` works locally; Omega agent spec validates against the real CLI. The actual multi-agent run with the model provider is still part of AC-04. |
+| AC-01 | Public repository with README, open-source license, and no committed secrets; project code, agents, and SonarQube project created during the event. | **Passed (Observed)** | Public repository with README, MIT `LICENSE`, `.env.example` only and `runs/` gitignored; code, agents and the Sonar project were created during the event. |
+| AC-02 | Build Cue with Tirion and run the agent team on Omega. | **Partly passed** | Omega validates the agent spec and ran the agent team during the six-hour run. Tirion was invoked 24 times headlessly with 0 successful repairs because Groq's free tier rejected the requests; a Tirion repair needs a provider with enough quota. |
 | AC-03 | Public SonarQube Cloud project linked to repo; unchanged event quality gate passes on main. | **Live: project exists, gate OK, token verified via deployed endpoint** | `dr4ken-soul_Cue` is public; the SonarCloud quality gate returns OK (`tokenValid: true, gate: OK` at `/api/sonar-status`). Retain the main-branch scan evidence for submission and never weaken the gate. |
-| AC-04 | Omega agents run unattended for at least six consecutive hours during the event, with a readable log. | **Not started** | Real recurring route-state/repair work; timestamp actual work, waits, errors, handoffs, checkpoints, and versions. No fake progress, sleep-only run, or human intervention during the unattended interval. |
-| AC-05 | Pull-the-plug test: stop mid-job, restart, and continue from the last saved step without repeating completed work. | **Not started** | Actual interruption; validated durable checkpoint; matching manifest/run identity; exact resumed step; no lost or duplicated completed task. |
+| AC-04 | Omega agents run unattended for at least six consecutive hours during the event, with a readable log. | **Passed (reported by run host)** | Reported by the run host: the six-hour night shift finished at 2026-12-23T08:38:34Z with exit 0, 72 cycles, 360 route patrols, 76 model triage notes and 0 errors; `runs/` is gitignored so the log is not in the repository. Attach that `nightshift.log` to the submission. |
+| AC-05 | Pull-the-plug test: stop mid-job, restart, and continue from the last saved step without repeating completed work. | **Automated test passes; live capture outstanding** | `tests/recovery.test.ts` SIGKILLs a real worker mid-run and resumes from the durable checkpoint with no repeated route. A live interruption still needs to be captured for the demo. |
 | AC-06 | Authentic demo video of at most three minutes showing Tirion building Cue, Omega agents working, and pull-the-plug recovery. | **Not started** | Truthful, timed, un-staged recording after verification; show real code/workflow and recovery, disclose limitations. Any still/native capture is supporting evidence only and must be authentic. |
 | AC-07 | Complete submission by the official cutoff: public repo, SonarQube project link, six-hour log, demo, and required Tirion/Omega feedback form. | **Not started** | Verify every artifact/link and form; submit before **2026-12-23 7:29 PM WAT (Africa/Lagos)**; recheck the official countdown first. Optional social posts/starring remain separate actions. |
 
@@ -105,7 +105,7 @@ The P0–P8 stages below are sequence suggestions, not gate numbers or current a
 - Disclose model provider, files/context sent, telemetry/traces, cost, and service endpoints. Get explicit consent before any non-local model/provider call.
 - Confirm the supported Windows access route and exact editions/builds; do not request credentials in chat.
 
-**Exit:** event eligibility understood, scope and data boundaries reviewed, G9 approved, and a separate action-specific implementation authorization exists. If not, remain at documentation only.
+**Exit (met 2026-12-23):** event eligibility understood, scope and data boundaries reviewed, G9 approved, and implementation authorised.
 
 ### P1 — Tirion-authored bootstrap and Omega feasibility spike
 

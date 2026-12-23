@@ -1,6 +1,6 @@
-# Cue — planning workspace
+# Cue
 
-**Status: G9 planning baseline approved on 2026-12-17 (Africa/Lagos). Latest edits are documentation-only. Implementation remains unauthorized.** This worktree contains five root Markdown files: this index and four core planning specifications. It contains no Cue app, implementation test suite, native build, accepted demo, or event evidence. No app-source/planning-doc commit, push, merge, local Sonar project, or publication has been made from this worktree. The three section-background JPGs, transparent foreground PNG, transparent black-symbol logo, and symbol-only favicon are all in Cue GitHub `assets/`; their exact paths and roles are recorded in `FRONTEND_SPEC.md`.
+**Status: implemented.** Cue is a local-first route-state accessibility patrol built for Night Shift. The G9 planning baseline was approved on 2026-12-17 (Africa/Lagos) and the app, Omega workflow, Night Shift driver and test suite now live in this repository alongside the four core specifications. The three section-background JPGs, transparent foreground PNG, transparent black-symbol logo, and symbol-only favicon are all in Cue GitHub `assets/`; their exact paths and roles are recorded in `FRONTEND_SPEC.md`.
 
 ## Core planning documents
 
@@ -28,9 +28,12 @@ pnpm dev        # UI on http://localhost:1420
 pnpm omega      # local API on http://127.0.0.1:8787
 pnpm test       # vitest
 pnpm build      # production web build
+pnpm nightshift # six-hour unattended night shift on loopback
 ```
 
-Status: the core workflow is implemented and tested on Linux. The Tauri Linux shell builds and launches; the Tauri Windows shell requires an authorized Windows host. Tirion and Omega are installed locally; the SonarQube project `dr4ken-soul_Cue` is public with gate status OK, and the deployed app verifies the Groq provider and Sonar gate live at `/api/provider` and `/api/sonar-status`. The six-hour unattended run, pull-the-plug recovery, native Windows capture and demo remain open per `BUILD_GUIDE.md`.
+Status: the core workflow is implemented and `pnpm test` passes 30 tests in 8 files, including a real pull-the-plug recovery test. The Tauri Linux shell builds and launches. The SonarQube project `dr4ken-soul_Cue` is public with gate OK, and the deployed app at https://cautio-nine.vercel.app verifies the Groq provider and Sonar gate at `/api/provider` and `/api/sonar-status`. The six-hour unattended night shift (`pnpm nightshift`) finished at 2026-12-23T08:38:34Z with exit 0, 72 cycles, 360 route patrols and 0 errors; run logs stay in `~/.cue` and are not committed.
+
+Outstanding: the Tauri Windows build needs a Windows host, Tirion repairs returned 0/24 because Groq's free tier rejected the requests, and the demo video and feedback form are still to be done.
 
 
 ## Selected planning defaults
@@ -44,7 +47,7 @@ Status: the core workflow is implemented and tested on Linux. The Tauri Linux sh
 
 ## Gates and event timing
 
-G0–G9 are **design/specification review gates**. AC-01–AC-07 are **event/project acceptance requirements**. Neither set is evidence that the app, integration, run, recovery test, or submission exists. G9 records the user's explicit approval, dated **2026-12-17 (Africa/Lagos)**, of `CLAUDE.md`, `APP_BLUEPRINT.md`, `BUILD_GUIDE.md`, and `FRONTEND_SPEC.md` as the planning baseline; `README.md` is only an index. Approval does not reopen delegated choices or authorize implementation or external actions. The current asset and design updates are documentation-only changes requested by the user, not implementation authorization. AC-06 covers the required ≤3-minute demo; AC-07 includes the complete submission and mandatory feedback form. A native still, if used, is supporting evidence—not a separate official rule.
+G0–G9 are **design/specification review gates**. AC-01–AC-07 are **event/project acceptance requirements**, and their current status is in `CLAUDE.md`. G9 records the user's explicit approval, dated **2026-12-17 (Africa/Lagos)**, of `CLAUDE.md`, `APP_BLUEPRINT.md`, `BUILD_GUIDE.md`, and `FRONTEND_SPEC.md` as the planning baseline; `README.md` is only an index. Approval does not reopen delegated choices; implementation was authorised separately. AC-06 covers the required ≤3-minute demo; AC-07 includes the complete submission and mandatory feedback form. A native still, if used, is supporting evidence, not a separate official rule.
 
 The official Night Shift rules and schedule were rechecked on **2026-12-17 (Africa/Lagos)**. Hacking runs Dec 17–23, 2026 (IST); the submission close is **Wed Dec 23, 11:59 PM IST = 7:29 PM WAT (Africa/Lagos)**. Recheck the official countdown before submission:
 
@@ -53,6 +56,6 @@ The official Night Shift rules and schedule were rechecked on **2026-12-17 (Afri
 
 ## Authorization boundary
 
-The current authorization remains **planning Markdown only**. No code, package installation, build/test/preview, Tirion/Omega/model call, Windows session, service connection, Sonar analysis, data transfer, repository mutation, commit, push, merge, public post, or submission is authorized. Review and explicit G9 approval do not by themselves grant implementation, provider, upload, repository, or publication permission.
+Implementation, the Groq provider, the Sonar project, the Vercel deployment and pushes to `main` are authorised. A Windows session, the demo video, the feedback form, submission and public posts each still need separate authorisation.
 
 A temporary prototype was removed and must not be reused as contest code, test evidence, or a screenshot source. See `CLAUDE.md` for the full historical and privacy record.

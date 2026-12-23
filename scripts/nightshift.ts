@@ -17,7 +17,7 @@
  */
 import { createServer, type Server } from "node:http";
 import { existsSync, openSync, readFileSync, writeSync, closeSync, statSync } from "node:fs";
-import { extname, join, resolve } from "node:path";
+import { extname, join, resolve, sep } from "node:path";
 import { validateManifest } from "../src/lib/manifest.ts";
 import { createRun, newRunId, scoutStep, sonarIntake, triageStep, verifierStep, type OmegaRun } from "../src/omega/workflow.ts";
 import { providerConfigFromEnv } from "../src/lib/provider.ts";
@@ -54,10 +54,14 @@ function ensureTarget(): Promise<Server | null> {
   return new Promise((resolvePromise) => {
     const server = createServer((req, res) => {
       const url = new URL(req.url ?? "/", TARGET);
-      let file = join(DIST, decodeURIComponent(url.pathname));
-      if (!existsSync(file) || statSync(file).isDirectory()) file = join(DIST, "index.html");
+      let file = resolve(DIST, `.${decodeURIComponent(url.pathname)}`);
+      // Never serve anything outside dist/, even for encoded "../" segments.
+      if (!file.startsWith(DIST + sep) || !existsSync(file) || statSync(file).isDirectory()) {
+        file = join(DIST, "index.html");
+      }
       if (!existsSync(file)) {
-        res.writeHead(404).end("not built");
+        res.writeHead(404, { "Content-Type": "text/plain; charset=utf-8" });
+        res.end("Cue web build not found: run `pnpm build` before the night shift.");
         return;
       }
       res.writeHead(200, { "Content-Type": MIME[extname(file)] ?? "application/octet-stream" });

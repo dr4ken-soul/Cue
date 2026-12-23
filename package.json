@@ -19,7 +19,7 @@
     "test:watch": "vitest",
     "lint": "eslint .",
     "omega": "node --env-file-if-exists=.env server/omega-cli.ts",
-    "patrol": "node scripts/patrol.mjs"
+    "nightshift": "node --env-file-if-exists=.env scripts/nightshift.ts --hours 6"
   },
   "dependencies": {
     "@future-agi/omega": "^1.8.3",
