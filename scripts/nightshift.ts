@@ -16,8 +16,8 @@
  *   node --env-file-if-exists=.env scripts/nightshift.ts --hours 6
  */
 import { createServer, type Server } from "node:http";
-import { existsSync, openSync, readFileSync, writeSync, closeSync, statSync } from "node:fs";
-import { extname, join, resolve, sep } from "node:path";
+import { existsSync, openSync, readFileSync, readdirSync, writeSync, closeSync } from "node:fs";
+import { extname, join, relative, resolve, sep } from "node:path";
 import { validateManifest } from "../src/lib/manifest.ts";
 import { createRun, newRunId, scoutStep, sonarIntake, triageStep, verifierStep, type OmegaRun } from "../src/omega/workflow.ts";
 import { providerConfigFromEnv } from "../src/lib/provider.ts";
@@ -49,17 +49,36 @@ const MIME: Record<string, string> = {
   ".ico": "image/x-icon",
 };
 
-/** Serve Cue's own built app on loopback when the port is free. */
+/**
+ * Index every file in the built app once, keyed by its URL path.
+ * Requests are matched against this index, so request input never
+ * reaches a filesystem call.
+ * @param {string} root Absolute path of the build output folder.
+ * @returns {Map<string, string>} URL path to absolute file path.
+ */
+function indexBuild(root: string): Map<string, string> {
+  const files = new Map<string, string>();
+  if (!existsSync(root)) return files;
+  for (const entry of readdirSync(root, { recursive: true, withFileTypes: true })) {
+    if (!entry.isFile()) continue;
+    const abs = join(entry.parentPath, entry.name);
+    files.set(`/${relative(root, abs).split(sep).join("/")}`, abs);
+  }
+  return files;
+}
+
+/**
+ * Serve Cue's own built app on loopback when the port is free.
+ * @returns {Promise<Server | null>} The server, or null when the port is taken.
+ */
 function ensureTarget(): Promise<Server | null> {
+  const files = indexBuild(DIST);
+  const fallback = files.get("/index.html");
   return new Promise((resolvePromise) => {
     const server = createServer((req, res) => {
-      const url = new URL(req.url ?? "/", TARGET);
-      let file = resolve(DIST, `.${decodeURIComponent(url.pathname)}`);
-      // Never serve anything outside dist/, even for encoded "../" segments.
-      if (!file.startsWith(DIST + sep) || !existsSync(file) || statSync(file).isDirectory()) {
-        file = join(DIST, "index.html");
-      }
-      if (!existsSync(file)) {
+      const { pathname } = new URL(req.url ?? "/", TARGET);
+      const file = files.get(pathname) ?? fallback;
+      if (!file) {
         res.writeHead(404, { "Content-Type": "text/plain; charset=utf-8" });
         res.end("Cue web build not found: run `pnpm build` before the night shift.");
         return;
