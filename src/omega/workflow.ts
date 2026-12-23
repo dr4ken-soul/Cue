@@ -5,6 +5,7 @@
  * The workflow persists a checkpoint after every route state so a restart
  * resumes at the next unfinished step and never repeats completed work.
  */
+import type { Renderer } from "../patrol/render.ts";
 import { manifestHash } from "../lib/manifest.ts";
 import { patrolRoute, type PatrolResult } from "../patrol/patrol.ts";
 import { interpretTriage, type ProviderConfig, type TriageNote } from "../lib/provider.ts";
@@ -21,6 +22,10 @@ export interface OmegaRun {
   events: Omit<TraceEvent, "seq">[];
   triageNotes: Map<string, TriageNote>;
   sonarIssues: SonarIssue[];
+  /** Shared headless browser for rendered patrols; null or absent means raw HTTP. */
+  renderer?: Renderer | null;
+  /** Latest rendered main heading per route state, to detect states that collapse into one. */
+  headings?: Map<string, string>;
 }
 
 export function newRunId(): string {
@@ -81,12 +86,33 @@ function event(run: OmegaRun, actor: TraceEvent["actor"], summary: string, resul
   });
 }
 
+/**
+ * Route-state check: a manifest route that renders the same main heading as a
+ * different route probably is not reaching its own state (for example a
+ * single-page app that ignores the URL path).
+ * @param {OmegaRun} run Current run; keeps the latest heading per route.
+ * @param {PatrolResult} result The route's patrol result, extended in place.
+ * @returns {void}
+ */
+export function addDistinctStateCheck(run: OmegaRun, result: PatrolResult): void {
+  if (result.visit !== "Observed" || !result.mainHeading) return;
+  run.headings ??= new Map();
+  run.headings.set(result.routeId, result.mainHeading);
+  const twin = [...run.headings].find(([id, h]) => id !== result.routeId && h === result.mainHeading);
+  result.observations.push(
+    twin
+      ? { check: "distinct-state", result: "fail", detail: `Renders the same main heading as ${twin[0]} ("${result.mainHeading}"), so this URL may not select its own state.` }
+      : { check: "distinct-state", result: "pass", detail: `Main heading: "${result.mainHeading}".` },
+  );
+}
+
 /** Scout: read-only patrol of one route state. */
 export async function scoutStep(run: OmegaRun, routeId: string, fetchImpl?: typeof fetch): Promise<PatrolResult> {
   const route = run.manifest.routeStates.find((r) => r.id === routeId);
   if (!route) throw new Error(`Unknown route state ${routeId}`);
   event(run, "scout", `Patrolling ${route.label}.`, "info", routeId);
-  const result = await patrolRoute(run.manifest, route, { fetchImpl });
+  const result = await patrolRoute(run.manifest, route, { fetchImpl, renderer: run.renderer });
+  addDistinctStateCheck(run, result);
   event(
     run,
     "scout",
@@ -134,8 +160,8 @@ export async function triageStep(
     id: `task-${result.routeId}-${run.workItems.length + 1}`,
     sourceObservationIds: failed.map((o) => `${result.routeId}:${o.check}`),
     sourceSonarKeys: [],
-    // Patrol observes the served HTML document, so its shell is the repair scope.
-    fileScope: ["index.html"],
+    // Route-state selection lives in the app shell; page-level checks in the HTML shell.
+    fileScope: failed.some((o) => o.check === "distinct-state") ? ["src/App.tsx"] : ["index.html"],
     assignedAgent: "tirion",
     status: "queued",
     attempts: 0,

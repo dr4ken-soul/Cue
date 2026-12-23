@@ -7,17 +7,50 @@
 import { resolveRouteUrl } from "../lib/manifest.ts";
 import { observePage, type RuleObservation } from "../lib/observations.ts";
 import type { Manifest, RouteStateRecord } from "../lib/types.ts";
+import type { Renderer } from "./render.ts";
 
 export interface PatrolResult {
   routeId: string;
   visit: "Observed" | "Blocked" | "Error" | "Unavailable";
   reason?: string;
   observations: RuleObservation[];
+  /** "rendered" when checks ran on the browser-rendered DOM, "http" for the raw body. */
+  source?: "rendered" | "http";
+  /** Text of the first <h1>, used to tell route states apart. */
+  mainHeading?: string;
 }
 
 export interface PatrolOptions {
   fetchImpl?: typeof fetch;
   timeoutMs?: number;
+  /** When given, checks run on the rendered DOM instead of the raw HTTP body. */
+  renderer?: Renderer | null;
+}
+
+/**
+ * Run the deterministic checks on one page and package the result.
+ * @param {string} routeId Route state id.
+ * @param {number} status HTTP status.
+ * @param {string} html Page HTML (rendered or raw).
+ * @param {"rendered" | "http"} source Which HTML the checks saw.
+ * @returns {PatrolResult} Observations for the route.
+ */
+function observe(routeId: string, status: number, html: string, source: "rendered" | "http"): PatrolResult {
+  const ok = status >= 200 && status < 400;
+  const heading = /<h1\b[^>]*>([\s\S]*?)<\/h1>/i.exec(html)?.[1]?.replace(/<[^>]+>/g, "").trim();
+  return {
+    routeId,
+    visit: ok ? "Observed" : "Error",
+    reason: ok ? undefined : `HTTP ${status}`,
+    source,
+    mainHeading: heading || undefined,
+    observations: observePage({
+      html,
+      status,
+      title: /<title[^>]*>([\s\S]*?)<\/title>/i.exec(html)?.[1] ?? null,
+      lang: /<html\b[^>]*\blang\s*=\s*"([^"]*)"/i.exec(html)?.[1] ?? null,
+    }),
+  };
 }
 
 export async function patrolRoute(
@@ -38,6 +71,15 @@ export async function patrolRoute(
     };
   }
 
+  if (options.renderer) {
+    try {
+      const page = await options.renderer.render(url, options.timeoutMs ?? 15_000);
+      return observe(route.id, page.status, page.html, "rendered");
+    } catch {
+      return { routeId: route.id, visit: "Unavailable", reason: "Target did not render in time.", observations: [], source: "rendered" };
+    }
+  }
+
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), options.timeoutMs ?? 15_000);
   try {
@@ -47,19 +89,7 @@ export async function patrolRoute(
       signal: controller.signal,
       headers: { "User-Agent": "Cue-Patrol/0.1 (local accessibility triage)" },
     });
-    const body = await res.text();
-    const observations = observePage({
-      html: body,
-      status: res.status,
-      title: /<title[^>]*>([\s\S]*?)<\/title>/i.exec(body)?.[1] ?? null,
-      lang: /<html\b[^>]*\blang\s*=\s*"([^"]*)"/i.exec(body)?.[1] ?? null,
-    });
-    return {
-      routeId: route.id,
-      visit: res.status >= 200 && res.status < 400 ? "Observed" : "Error",
-      reason: res.status >= 200 && res.status < 400 ? undefined : `HTTP ${res.status}`,
-      observations,
-    };
+    return observe(route.id, res.status, await res.text(), "http");
   } catch (err) {
     const aborted = err instanceof Error && err.name === "AbortError";
     return {

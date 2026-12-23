@@ -3,7 +3,7 @@
  * route-state patrol, triage, honest repair attempts and durable checkpoints.
  *
  * What is real here:
- *  - HTTP GET patrols of the built Cue app on http://127.0.0.1:4173 (served by
+ *  - Rendered (headless Chromium) or HTTP GET patrols of the built Cue app on http://127.0.0.1:4173 (served by
  *    this process from dist/ when nothing else is listening on that port).
  *  - Deterministic accessibility observations from src/lib/observations.ts.
  *  - Groq triage notes through src/lib/provider.ts (real API calls).
@@ -15,14 +15,16 @@
  * Usage:
  *   node --env-file-if-exists=.env scripts/nightshift.ts --hours 6
  */
-import { createServer, type Server } from "node:http";
-import { existsSync, openSync, readFileSync, readdirSync, writeSync, closeSync } from "node:fs";
-import { extname, join, relative, resolve, sep } from "node:path";
+import type { Server } from "node:http";
+import { serveBuild } from "../src/patrol/static-server.ts";
+import { openSync, readFileSync, writeSync, closeSync } from "node:fs";
+import { join, resolve } from "node:path";
 import { validateManifest } from "../src/lib/manifest.ts";
-import { createRun, newRunId, scoutStep, sonarIntake, triageStep, verifierStep, type OmegaRun } from "../src/omega/workflow.ts";
+import { createRun, newRunId, resumeRun, scoutStep, sonarIntake, triageStep, verifierStep, type OmegaRun } from "../src/omega/workflow.ts";
 import { providerConfigFromEnv } from "../src/lib/provider.ts";
-import { appendEvent, ensureRunDir, runDir, saveCheckpoint, writeMorningReport } from "../src/lib/run-store.ts";
-import { CHECKPOINT_SCHEMA_VERSION, RUNTIME_VERSION } from "../src/lib/checkpoint.ts";
+import { appendEvent, assertSafeRunId, ensureRunDir, loadCheckpointRaw, loadRouteResults, runDir, saveCheckpoint, saveRouteResults, writeMorningReport } from "../src/lib/run-store.ts";
+import { createRenderer } from "../src/patrol/render.ts";
+import { CHECKPOINT_SCHEMA_VERSION, RUNTIME_VERSION, parseCheckpoint, validateCheckpoint } from "../src/lib/checkpoint.ts";
 import { omegaRun, omegaValidate, tirionRepair } from "../src/omega/workers.ts";
 import type { Checkpoint, Manifest, TraceEvent } from "../src/lib/types.ts";
 
@@ -38,64 +40,52 @@ const DIST = join(REPO_ROOT, "dist");
 const PORT = Number(arg("port", "4173"));
 const TARGET = `http://127.0.0.1:${PORT}`;
 
-const MIME: Record<string, string> = {
-  ".html": "text/html; charset=utf-8",
-  ".js": "text/javascript; charset=utf-8",
-  ".css": "text/css; charset=utf-8",
-  ".png": "image/png",
-  ".jpg": "image/jpeg",
-  ".svg": "image/svg+xml",
-  ".json": "application/json",
-  ".ico": "image/x-icon",
-};
-
-/**
- * Index every file in the built app once, keyed by its URL path.
- * Requests are matched against this index, so request input never
- * reaches a filesystem call.
- * @param {string} root Absolute path of the build output folder.
- * @returns {Map<string, string>} URL path to absolute file path.
- */
-function indexBuild(root: string): Map<string, string> {
-  const files = new Map<string, string>();
-  if (!existsSync(root)) return files;
-  for (const entry of readdirSync(root, { recursive: true, withFileTypes: true })) {
-    if (!entry.isFile()) continue;
-    const abs = join(entry.parentPath, entry.name);
-    files.set(`/${relative(root, abs).split(sep).join("/")}`, abs);
-  }
-  return files;
-}
-
 /**
  * Serve Cue's own built app on loopback when the port is free.
  * @returns {Promise<Server | null>} The server, or null when the port is taken.
  */
 function ensureTarget(): Promise<Server | null> {
-  const files = indexBuild(DIST);
-  const fallback = files.get("/index.html");
-  return new Promise((resolvePromise) => {
-    const server = createServer((req, res) => {
-      const { pathname } = new URL(req.url ?? "/", TARGET);
-      const file = files.get(pathname) ?? fallback;
-      if (!file) {
-        res.writeHead(404, { "Content-Type": "text/plain; charset=utf-8" });
-        res.end("Cue web build not found: run `pnpm build` before the night shift.");
-        return;
-      }
-      res.writeHead(200, { "Content-Type": MIME[extname(file)] ?? "application/octet-stream" });
-      res.end(readFileSync(file));
-    });
-    server.on("error", () => resolvePromise(null));
-    server.listen(PORT, "127.0.0.1", () => resolvePromise(server));
-  });
+  return serveBuild(DIST, PORT);
 }
 
 const sleep = (ms: number): Promise<void> => new Promise((r) => setTimeout(r, ms));
 
 const manifest: Manifest = validateManifest(JSON.parse(readFileSync(MANIFEST_PATH, "utf8")));
-const runId = newRunId();
-const run: OmegaRun = createRun(manifest, runId);
+/** Counters saved beside the checkpoint so a restarted driver continues the same run. */
+interface Progress {
+  cycles: number;
+  patrols: number;
+  modelNotes: number;
+  omegaCalls: number;
+  omegaOk: number;
+  tirionCalls: number;
+  tirionOk: number;
+  endAt: number;
+}
+
+const RESUME_ID = arg("resume", "");
+const runId = RESUME_ID ? assertSafeRunId(RESUME_ID) : newRunId();
+let resumed: Progress | null = null;
+
+/**
+ * Build the run: fresh, or rebuilt from a validated checkpoint after a crash.
+ * Resume refuses a checkpoint from another run, manifest revision or target.
+ * @returns {OmegaRun} The run to continue.
+ */
+function openRun(): OmegaRun {
+  if (!RESUME_ID) return createRun(manifest, runId);
+  const raw = loadCheckpointRaw(runId);
+  if (!raw) throw new Error(`No checkpoint found for ${runId}; refusing to start over silently.`);
+  const cp = parseCheckpoint(raw);
+  const fresh = createRun(manifest, runId);
+  const verdict = validateCheckpoint(cp, { runId, manifestHash: fresh.manifestHash, targetAlias: manifest.targetAlias });
+  if (!verdict.ok) throw new Error(`Resume blocked: ${verdict.reason}`);
+  resumed = loadRouteResults(runId) as Progress | null;
+  if (!resumed) throw new Error(`No saved progress for ${runId}; refusing to start over silently.`);
+  return resumeRun(manifest, cp);
+}
+
+const run: OmegaRun = openRun();
 const provider = providerConfigFromEnv(process.env);
 
 ensureRunDir(runId);
@@ -126,6 +116,8 @@ function checkpoint(): void {
     savedAt: new Date().toISOString(),
   };
   saveCheckpoint(runId, JSON.stringify(cp, null, 2) + "\n");
+  const progress: Progress = { cycles, patrols, modelNotes, omegaCalls, omegaOk, tirionCalls, tirionOk, endAt };
+  saveRouteResults(runId, progress as unknown as Record<string, unknown>);
 }
 
 function report(): void {
@@ -163,23 +155,38 @@ let omegaCalls = 0;
 let omegaOk = 0;
 let tirionCalls = 0;
 let tirionOk = 0;
+let endAt = 0;
 
 async function main(): Promise<void> {
   const server = await ensureTarget();
-  log(`driver start runId=${runId} hours=${HOURS} target=${TARGET} served_by_driver=${server !== null} provider=${provider.provider}/${provider.model}`);
+  run.renderer = await createRenderer();
+  const mode = run.renderer ? "rendered" : "http";
+  if (resumed) {
+    ({ cycles, patrols, modelNotes, omegaCalls, omegaOk, tirionCalls, tirionOk, endAt } = resumed);
+    log(`driver resume runId=${runId} cycle=${cycles} completed=[${run.completedRouteIds.join(",")}] pending=[${run.pendingRouteIds.join(",")}] patrol=${mode}`);
+  } else {
+    log(`driver start runId=${runId} hours=${HOURS} target=${TARGET} served_by_driver=${server !== null} provider=${provider.provider}/${provider.model} patrol=${mode}`);
+  }
 
   // One real verification of the Omega spec before the long run.
   const v = await omegaValidate(REPO_ROOT);
   log(`omega validate ok=${v.ok} exit=${v.exitCode}`);
   record({ at: new Date().toISOString(), actor: "system", summary: `Startup: Omega spec validate ok=${v.ok} (exit ${v.exitCode}).`, result: v.ok ? "ok" : "error" });
 
-  const endAt = Date.now() + HOURS * 3600_000 + 120_000;
+  if (!resumed) endAt = Date.now() + HOURS * 3600_000 + 120_000;
   let first = true;
+  let continuing = resumed !== null && run.pendingRouteIds.length > 0;
 
   while (Date.now() < endAt) {
     const cycleStart = Date.now();
-    cycles += 1;
-    log(`cycle ${cycles} start`);
+    if (continuing) {
+      log(`cycle ${cycles} continue after restart`);
+    } else {
+      cycles += 1;
+      run.completedRouteIds = [];
+      run.pendingRouteIds = manifest.routeStates.map((r) => r.id);
+      log(`cycle ${cycles} start`);
+    }
 
     // Read-only Sonar intake, every cycle (cheap, one HTTP call).
     await sonarIntake(run, process.env);
@@ -191,6 +198,11 @@ async function main(): Promise<void> {
     run.events.length = 0;
 
     for (const route of manifest.routeStates) {
+      // A route finished before a crash is never patrolled again in that cycle.
+      if (continuing && run.completedRouteIds.includes(route.id)) {
+        log(`route ${route.id} already completed before restart; skipped`);
+        continue;
+      }
       const result = await scoutStep(run, route.id);
       patrols += 1;
       lastByRoute.set(route.id, {
@@ -217,6 +229,8 @@ async function main(): Promise<void> {
       log(`route ${route.id} visit=${result.visit} fails=${result.observations.filter((o) => o.result === "fail").length} note=${note?.source ?? "none"}`);
       await sleep(1500);
     }
+
+    continuing = false;
 
     // Real Omega CLI run once per cycle (paced: one call per cycle).
     if (cycles === 1 || cycles % 4 === 0) {
@@ -278,6 +292,7 @@ async function main(): Promise<void> {
   record({ at: new Date().toISOString(), actor: "system", summary: `Night shift finished after ${cycles} cycles, ${patrols} real patrols, ${omegaOk}/${omegaCalls} Omega runs, ${tirionOk}/${tirionCalls} Tirion attempts.`, result: "ok" });
   log(`driver done runId=${runId} cycles=${cycles} patrols=${patrols}`);
   closeSync(logFd);
+  await run.renderer?.close();
   if (server) server.close();
 }
 
