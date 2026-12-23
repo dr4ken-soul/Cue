@@ -102,12 +102,13 @@ export function Welcome(props: { state: CueState; onStart: () => void }) {
         </button>
         {showLimits && (
           <p className="help">
-            Implemented: manifest validation, allowlisted HTTP observations, a durable
-            checkpointed Omega workflow with three role-scoped agents, Recovery Review,
-            an Evidence Folio with local export and scoped deletion, and a Patch Review
-            surface for candidates. Verified: a six-hour unattended run, the SonarQube
-            gate and a native Windows x64 build in CI. Not yet verified: a Windows 11
-            launch, and a Tirion patch that passes review, tests and the Sonar gate.
+            Implemented: manifest validation, rendered-page observations of allowlisted
+            routes, a durable checkpointed Omega workflow with three role-scoped agents,
+            Recovery Review, an Evidence Folio with local export and scoped deletion, and a
+            Patch Review surface for candidates. Verified: a six-hour unattended run, a live
+            pull-the-plug resume, a Tirion repair that passed review, tests and the SonarQube
+            gate, and a native check on Windows 11. Not yet verified: Windows 10, x64
+            Windows 11 hardware, and screen reader listening tests.
           </p>
         )}
       </section>

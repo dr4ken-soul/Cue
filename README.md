@@ -31,11 +31,17 @@ pnpm build      # production web build
 pnpm nightshift # six-hour unattended night shift on loopback
 ```
 
-Status: the core workflow is implemented and `pnpm test` passes 30 tests in 8 files, including a real pull-the-plug recovery test. The Tauri Linux shell builds and launches. The SonarQube project `dr4ken-soul_Cue` is public with gate OK, and the deployed app at https://cue-nightshift.vercel.app verifies the Groq provider and Sonar gate at `/api/provider` and `/api/sonar-status`. The six-hour unattended night shift (`pnpm nightshift`) ran for 6 h 02 min (02:36:05Z to 08:38:34Z) with 72 cycles and 360 route patrols; 15 of 19 Omega runs and all 24 Tirion attempts failed on Groq free-tier limits. The run's evidence is in `evidence/nightshift/run-20261223023604-faa7/`.
+Status: the core workflow is implemented and `pnpm test` passes 35 tests in 10 files, including a real pull-the-plug recovery test; `pnpm lint` and `pnpm typecheck` are clean. The SonarQube project `dr4ken-soul_Cue` is public with gate OK, and the deployed app at https://cue-nightshift.vercel.app verifies the Groq provider and Sonar gate at `/api/provider` and `/api/sonar-status`.
 
-Windows: the `Windows build` GitHub Actions workflow builds the native x64 MSI and NSIS installers and passes all 30 tests on Windows Server 2025; download them from the run's `cue-windows-x64` artifact. Tirion: the six-hour run's 24 repair attempts failed because Tirion was launched from the repository root and exceeded Groq's free-tier token cap. Repairs now run in a scoped workspace and complete, though no Tirion candidate has passed review yet.
+Evidence, all from 2026-12-23:
 
-Outstanding: a Windows 11 launch and capture, a Tirion candidate that passes tests and the Sonar gate, and a live pull-the-plug capture of the running app. The demo video and submission were completed on 2026-12-23.
+- **Six-hour run** (`evidence/nightshift/run-20261223023604-faa7/`): 6 h 02 min unattended, 72 cycles, 360 route patrols; 15 of 19 Omega runs and all 24 Tirion attempts failed once Groq's free-tier limits were hit. This run predates the fixes below.
+- **Tirion repair verified by SonarQube** (`evidence/repair/`): the patrol, which now checks the page as rendered in a browser, found that four route URLs showed the Overview screen. Omega's triage handed the task to Tirion, whose change passed the review policy, typecheck, lint, tests, build and a rendered re-patrol. Round 1 was promoted and then reverted when the Sonar gate failed on that commit; round 3 was promoted as `5f40915` and passed the gate.
+- **Live pull-the-plug** (`evidence/recovery/run-20261223184800-01e9/`): the night shift was killed with `kill -9` mid-cycle and resumed from its checkpoint without repeating a route.
+- **Windows**: the `Windows build` workflow builds the x64 MSI and NSIS installers on Windows Server 2025, then installs the NSIS build on a Windows 11 runner (build 26200, ARM64, x64 emulation) and drives it through Windows UI Automation; 4 of 4 surfaces pass (`evidence/windows11/`).
+- **Demo**: `evidence/demo/cue-demo.mp4` was submitted; `evidence/demo/cue-demo-v2.mp4` was made after the submission and adds the repair loop, the live pull-the-plug and Windows 11.
+
+Not yet verified: Windows 10, x64 Windows 11 hardware, and keyboard-only and screen reader listening tests.
 
 
 ## What the agents do
@@ -46,7 +52,8 @@ Cue runs an overnight accessibility patrol on an approved list of web routes.
 - **Triage** turns failing checks into small, file-scoped work items and writes a short note with the Groq model (or a local note when the model is unavailable). It also imports open SonarQube issues.
 - **Verifier-Reporter** checks each result, saves a durable checkpoint after every route and writes the Morning Report.
 - **Omega** coordinates this team (`omega.agent.json`). It hands each work item to **Tirion**, which proposes the repair in a scoped temporary workspace. A change counts as verified only after tests and the SonarQube quality gate pass, and nothing is merged automatically.
-- **Pull the plug:** after a restart, Cue checks that the run ID and manifest hash match the last checkpoint, then continues from the next unfinished route without repeating completed work (`tests/recovery.test.ts`).
+- **Pull the plug:** after a restart, Cue checks that the run ID and manifest hash match the last checkpoint, then continues from the next unfinished route without repeating completed work (`tests/recovery.test.ts`, and `--resume` on the night shift driver).
+- **Repair loop** (`scripts/repair.ts`): Omega's patrol and triage pick a bounded task, Tirion writes the change, a review policy refuses hidden content, and the candidate must pass typecheck, lint, tests, build and a rendered re-patrol in its own git worktree. Promotion waits for SonarQube Cloud to analyse that exact commit and reverts it if the gate fails.
 
 ## How to run the agents
 
@@ -57,13 +64,22 @@ pnpm build             # the patrol target is Cue's own built app on loopback
 pnpm nightshift        # six-hour unattended night shift; logs go to ~/.cue/runs/<run-id>/ (or $CUE_DATA_DIR/runs/)
 ```
 
+```bash
+node --env-file-if-exists=.env scripts/nightshift.ts --hours 0.05 --resume <run-id>   # continue a killed run
+node --env-file-if-exists=.env scripts/repair.ts                                      # Omega task -> Tirion -> gates
+node --env-file-if-exists=.env scripts/repair.ts --promote evidence/repair/<task> --reviewer "<name>"
+```
+
+Behind an HTTPS proxy, run these with `NODE_USE_ENV_PROXY=1` (Node 22.21+) so Node's `fetch` uses it. The patrol renders pages with Playwright's Chromium (`CUE_CHROMIUM` can point at another build) and falls back to plain HTTP when no browser starts.
+
 The six-hour run's log is in [`runs/run-20261223023604-faa7/`](runs/run-20261223023604-faa7/).
 
 ## AI tools used besides Tirion
 
 - **Omega** (`@future-agi/omega`): agent runtime for the Scout, Triage and Verifier-Reporter team.
 - **Groq** `openai/gpt-oss-120b`: model behind triage notes, Omega runs and Tirion repairs.
-- **Claude Code** (Anthropic): documentation updates, the Windows CI workflow, Sonar fixes, the scoped Tirion workspace and the demo video assembly.
+- **Hermes Agent**: used by the project owner while building Cue.
+- **Claude Code** (Anthropic): documentation, the Windows CI and Windows 11 native check, Sonar fixes, the rendered patrol and repair loop scripts, the scoped Tirion workspace and the demo video assembly.
 
 ## Selected planning defaults
 

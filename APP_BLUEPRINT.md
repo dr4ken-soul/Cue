@@ -275,7 +275,7 @@ Accessibility verification targets WCAG 2.2 AA-oriented practice where applicabl
 | Node.js >=22.18.0 | Omega runtime. | Current Omega docs list this runtime minimum. | Selected floor; exact runtime pin at implementation. |
 | Omega TypeScript libraries (`@future-agi/omega-core`, `@future-agi/omega-sdk`, `@future-agi/omega-memory`) | Durable agent team. | Official Night Shift quickstart lists these packages; do not install packages under the `@omega` scope. | Role selected; no install/run. Windows support partial. |
 | Tirion CLI/Desktop | Coding agent and delegated repair worker. | Event docs describe Tirion and headless `tirion --prompt`; current privacy/sandbox docs reviewed. | Required by event; no install/use/model selected. |
-| WebdriverIO Tauri service | Native app E2E. | Official service supports Windows, Linux, macOS; test plugins are optional and require review. | Selected for native E2E planning; not installed or run. |
+| WebdriverIO Tauri service | Native app E2E. | Official service supports Windows, Linux, macOS; test plugins are optional and require review. | Not used: the native check uses Windows UI Automation instead (`scripts/native-e2e.ps1`). |
 | Playwright + axe-core | Web-target route-state patrol and automated checks. | Automation is partial evidence; manual checks required. | Selected for planning; not installed or tested. |
 | SonarQube Cloud | Required public repo quality gate and issue intake. | Event requires a public SonarQube Cloud project link and a passing main-branch gate. | Selected event integration; no project, scan, or upload approval. |
 | MIT License | Project license. | OSI-approved; permissive and low-friction. | Selected under user delegation; confirm ownership and notices before publishing. |
@@ -286,11 +286,11 @@ The G9 baseline approval is recorded on 2026-12-17 (Africa/Lagos). The following
 
 1. **UI assets:** use the three background JPGs, separate transparent foreground PNG, transparent logo PNG, and favicon PNG at the exact paths and roles in `FRONTEND_SPEC.md` §11; apply the specified foreground/background placement in the UI.
 2. **Event-window work:** project code, agents, and the SonarQube project must be created during the event. Never reuse the deleted prototype or its artifacts.
-3. **Windows (partly resolved):** GitHub's Windows Server 2025 runner builds the native x64 MSI and NSIS installers and passes all 30 tests (`.github/workflows/windows-build.yml`). A Windows 11 24H2+ launch and Windows 10 22H2 compatibility remain unverified.
+3. **Windows (mostly resolved):** GitHub's Windows Server 2025 runner builds the native x64 MSI and NSIS installers and passes the test suite, and a Windows 11 runner (build 26200, ARM64) installs the x64 build and passes a native UI Automation check (`.github/workflows/windows-build.yml`, `evidence/windows11/`). x64 Windows 11 hardware and Windows 10 22H2 remain unverified.
 4. **Model/provider (resolved):** Groq is the approved provider with a deterministic local fallback. Its free-tier per-minute token cap blocked all 24 Tirion attempts in the six-hour run because Tirion was launched from the repository root (10207 tokens per request). Tirion now runs in a scoped workspace (about 4.5K tokens) and completes.
 5. **Sonar (resolved):** public project `dr4ken-soul_Cue` exists and its gate returns OK through `/api/sonar-status`.
 6. **Implementation authorisation (resolved):** the user authorised the implementation now in this repository.
-7. **Real tests/evidence:** the Sonar gate, the six-hour run and the automated pull-the-plug test exist. The demo and submission are done. A Windows 11 launch, native E2E and a live pull-the-plug capture of the running app remain outstanding. A native still is supporting evidence only, not a separate event requirement.
+7. **Real tests/evidence:** the Sonar gate, the six-hour run and the automated pull-the-plug test exist. The demo and submission are done. A Windows 11 native check, a live pull-the-plug capture and a Tirion repair that passed tests and the Sonar gate were added after the submission. Windows 10 and x64 Windows 11 hardware remain outstanding. A native still is supporting evidence only, not a separate event requirement.
 
 ## 14. Research references (current planning basis, not Cue test results)
 
