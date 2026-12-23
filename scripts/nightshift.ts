@@ -249,7 +249,7 @@ async function main(): Promise<void> {
         `Cue repair task ${pendingItem.id}. Scope: only files under ${pendingItem.fileScope.join(", ")}. ` +
         `Failing checks: ${pendingItem.sourceObservationIds.join(", ")}. ` +
         "In one short sentence, name the file and the change you would make for these checks. Do not run git push.";
-      const t = await tirionRepair(prompt, REPO_ROOT);
+      const t = await tirionRepair(prompt, REPO_ROOT, pendingItem.fileScope);
       if (t.ok) tirionOk += 1;
       pendingItem.status = t.ok ? "changes-returned" : "failed";
       log(`tirion attempt ${pendingItem.id} ok=${t.ok} exit=${t.exitCode}`);

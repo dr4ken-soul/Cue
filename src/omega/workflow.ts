@@ -134,7 +134,8 @@ export async function triageStep(
     id: `task-${result.routeId}-${run.workItems.length + 1}`,
     sourceObservationIds: failed.map((o) => `${result.routeId}:${o.check}`),
     sourceSonarKeys: [],
-    fileScope: ["src/"],
+    // Patrol observes the served HTML document, so its shell is the repair scope.
+    fileScope: ["index.html"],
     assignedAgent: "tirion",
     status: "queued",
     attempts: 0,

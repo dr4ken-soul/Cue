@@ -11,8 +11,9 @@
  * fabricates agent output.
  */
 import { spawn } from "node:child_process";
-import { existsSync } from "node:fs";
-import { join } from "node:path";
+import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { dirname, join, relative, resolve, sep } from "node:path";
 
 export interface WorkerResult {
   ok: boolean;
@@ -22,9 +23,26 @@ export interface WorkerResult {
   command: string;
 }
 
-function run(command: string, args: string[], timeoutMs: number): Promise<WorkerResult> {
+/**
+ * Run a subprocess and collect its output without throwing.
+ * @param {string} command Executable to run.
+ * @param {string[]} args Arguments.
+ * @param {number} timeoutMs Hard kill after this many milliseconds.
+ * @param {object} [options] Optional working directory and extra environment.
+ * @returns {Promise<WorkerResult>} Exit status and captured output.
+ */
+function run(
+  command: string,
+  args: string[],
+  timeoutMs: number,
+  options: { cwd?: string; env?: Record<string, string> } = {},
+): Promise<WorkerResult> {
   return new Promise((resolve) => {
-    const child = spawn(command, args, { stdio: ["ignore", "pipe", "pipe"] });
+    const child = spawn(command, args, {
+      stdio: ["ignore", "pipe", "pipe"],
+      cwd: options.cwd,
+      env: { ...process.env, ...options.env },
+    });
     let stdout = "";
     let stderr = "";
     const timer = setTimeout(() => child.kill("SIGKILL"), timeoutMs);
@@ -69,44 +87,101 @@ export async function omegaRun(repoRoot: string, input: string): Promise<WorkerR
   return run(process.execPath, [bin, "run", "--spec", join(repoRoot, "omega.agent.json"), "--input", input], 120_000);
 }
 
+/** Upper bound on scoped source copied into a repair workspace (bytes). */
+export const REPAIR_SCOPE_BYTES = 4_000;
+
 /**
- * Ask Tirion for a bounded repair in an isolated worktree (headless).
- *
- * Groq's free tier caps tokens per minute, and Tirion's tool catalogue pushes
- * a request over that cap (observed: 8451 requested against an 8000 limit).
- * The call therefore runs in `ask` mode with tools denied and a small output
- * budget so the request fits. If the provider still refuses, the failure is
- * reported verbatim and no patch is invented.
+ * Copy only a work item's scoped files into a fresh temporary workspace.
+ * Tirion then sees just those files, not the whole repository and its long
+ * instruction documents, which keeps each request inside Groq's free-tier
+ * per-minute token cap (observed: 10207 tokens requested from the repository
+ * root against an 8000 limit). Scope entries outside the repository are
+ * skipped, and copying stops at REPAIR_SCOPE_BYTES.
+ * @param {string} repoRoot Absolute repository root.
+ * @param {string[]} fileScope Repository-relative files or folders.
+ * @returns {{ dir: string, files: string[] }} The workspace and the copied files.
  */
-export async function tirionRepair(prompt: string, cwd: string): Promise<WorkerResult> {
+export function prepareRepairWorkspace(repoRoot: string, fileScope: string[]): { dir: string; files: string[] } {
+  const root = resolve(repoRoot);
+  const dir = mkdtempSync(join(tmpdir(), "cue-tirion-"));
+  const files: string[] = [];
+  let budget = REPAIR_SCOPE_BYTES;
+  const take = (abs: string): void => {
+    if (budget <= 0 || !existsSync(abs)) return;
+    const info = statSync(abs);
+    if (info.isDirectory()) {
+      for (const name of readdirSync(abs).sort((a, b) => a.localeCompare(b))) take(join(abs, name));
+      return;
+    }
+    if (info.size > budget) return;
+    const rel = relative(root, abs);
+    const target = join(dir, rel);
+    mkdirSync(dirname(target), { recursive: true });
+    copyFileSync(abs, target);
+    files.push(rel.split(sep).join("/"));
+    budget -= info.size;
+  };
+  for (const entry of fileScope) {
+    const abs = resolve(root, entry);
+    if (abs.startsWith(root + sep)) take(abs);
+  }
+  return { dir, files };
+}
+
+/**
+ * Ask Tirion for a bounded repair in an isolated workspace (headless).
+ *
+ * The workspace holds only the scoped files (see prepareRepairWorkspace) and
+ * is deleted afterwards, so the repository is never edited by this call.
+ * Tirion runs in `ask` mode with tools denied and returns its proposed change
+ * as text; applying, testing and Sonar-gating that change is a separate step.
+ * If the provider refuses, the failure is reported verbatim and no patch is
+ * invented.
+ * @param {string} prompt Repair instruction.
+ * @param {string} repoRoot Absolute repository root.
+ * @param {string[]} [fileScope] Repository-relative files Tirion may see.
+ * @returns {Promise<WorkerResult>} Tirion's exit status and output.
+ */
+export async function tirionRepair(prompt: string, repoRoot: string, fileScope: string[] = []): Promise<WorkerResult> {
   const bin = tirionBin();
   if (!bin) {
     return { ok: false, stdout: "", stderr: "Tirion CLI is not installed on this host.", exitCode: null, command: "tirion --prompt" };
   }
-  const providerArgs = process.env.GROQ_MODEL ? ["--build-provider-profile", "groq", "--build-base-model", process.env.GROQ_MODEL] : [];
-  return run(
-    bin,
-    [
-      "--prompt",
-      prompt,
-      "--format",
-      "jsonl",
-      "-C",
-      cwd,
-      "--access",
-      "manual",
-      ...providerArgs,
-      "--mode",
-      "ask",
-      "--no-subagents",
-      "--no-memory-auto-save",
-      "--reasoning-effort",
-      "off",
-      "--max-output-tokens",
-      "128",
-      "--deny-tool",
-      "*",
-    ],
-    300_000,
-  );
+  const workspace = prepareRepairWorkspace(repoRoot, fileScope);
+  const model = process.env.GROQ_MODEL ? ["--build-base-model", process.env.GROQ_MODEL] : [];
+  // Tools are denied to stay under the token cap, so Tirion cannot open files:
+  // the scoped files (already capped at REPAIR_SCOPE_BYTES) go in the prompt.
+  const scoped = workspace.files
+    .map((f) => `\n\n--- ${f} ---\n${readFileSync(join(workspace.dir, f), "utf8")}`)
+    .join("");
+  try {
+    return await run(
+      bin,
+      [
+        "--prompt",
+        `${prompt}${scoped}`,
+        "--format",
+        "jsonl",
+        "-C",
+        workspace.dir,
+        "--access",
+        "manual",
+        ...model,
+        "--mode",
+        "ask",
+        "--no-subagents",
+        "--no-memory-auto-save",
+        "--reasoning-effort",
+        "off",
+        "--max-output-tokens",
+        "1024",
+        "--deny-tool",
+        "*",
+      ],
+      300_000,
+      { cwd: workspace.dir, env: process.env.GROQ_MODEL ? { TIRION_BUILD_PROVIDER_PROFILE: "groq" } : {} },
+    );
+  } finally {
+    rmSync(workspace.dir, { recursive: true, force: true });
+  }
 }

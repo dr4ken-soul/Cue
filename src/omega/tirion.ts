@@ -29,7 +29,7 @@ export async function attemptPatch(workItemId: string, fileScope: string[], cwd:
     "Fix the failing accessibility checks recorded in the Cue evidence.",
     "Do not run git push. Do not edit outside scope.",
   ].join(" ");
-  const result = await tirionRepair(prompt, cwd);
+  const result = await tirionRepair(prompt, cwd, fileScope);
   return {
     ok: result.ok,
     attempted: true,
