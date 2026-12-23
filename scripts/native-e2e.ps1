@@ -58,27 +58,43 @@ function Get-Level1Headings($window) {
   $level1 = @(); $anyHeading = @()
   foreach ($el in $all) {
     $info = $el.Current
-    if ($info.LocalizedControlType -ne 'heading') { continue }
+    if ($info.LocalizedControlType -notlike 'heading*') { continue }
     $name = $info.Name.Trim()
     $anyHeading += $name
     $level = if ($headingLevelProperty) { $el.GetCurrentPropertyValue($headingLevelProperty) } else { $null }
     if ($level -eq 80051 -or $info.AriaProperties -match 'level=1') { $level1 += $name }
   }
-  if ($level1.Count -gt 0 -or -not $headingLevelProperty) { return ,$level1 }
-  # Level not exposed: report the first heading in reading order.
+  if ($level1.Count -gt 0) { return ,$level1 }
+  # Level not exposed by this WebView2 build: report the first heading in reading order.
   return ,@($anyHeading | Select-Object -First 1)
 }
 
+Add-Type @"
+using System;
+using System.Runtime.InteropServices;
+public static class CueWindowCapture {
+  [StructLayout(LayoutKind.Sequential)] public struct RECT { public int Left, Top, Right, Bottom; }
+  [DllImport("user32.dll")] public static extern bool GetWindowRect(IntPtr hWnd, out RECT rect);
+  [DllImport("user32.dll")] public static extern bool PrintWindow(IntPtr hWnd, IntPtr hdc, uint flags);
+}
+"@
+
 <#
 .SYNOPSIS
-  Save a full-screen capture and print a small JPEG copy to the log.
+  Capture the Cue window itself with PrintWindow (works when other windows
+  cover it), save it, and print a small JPEG copy to the log.
 #>
 function Save-Capture([string]$name) {
-  $b = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds
-  $bmp = New-Object System.Drawing.Bitmap $b.Width, $b.Height
-  [System.Drawing.Graphics]::FromImage($bmp).CopyFromScreen($b.Location, [System.Drawing.Point]::Empty, $b.Size)
+  $hwnd = [IntPtr]$window.Current.NativeWindowHandle
+  $r = New-Object CueWindowCapture+RECT
+  [CueWindowCapture]::GetWindowRect($hwnd, [ref]$r) | Out-Null
+  $bmp = New-Object System.Drawing.Bitmap ([Math]::Max(1, $r.Right - $r.Left)), ([Math]::Max(1, $r.Bottom - $r.Top))
+  $g = [System.Drawing.Graphics]::FromImage($bmp)
+  $hdc = $g.GetHdc()
+  [CueWindowCapture]::PrintWindow($hwnd, $hdc, 2) | Out-Null
+  $g.ReleaseHdc($hdc)
   $bmp.Save((Join-Path $out "$name.png"))
-  $w = [Math]::Min(1280, $b.Width); $h = [int]($b.Height * $w / $b.Width)
+  $w = [Math]::Min(1280, $bmp.Width); $h = [int]($bmp.Height * $w / $bmp.Width)
   $small = New-Object System.Drawing.Bitmap $bmp, $w, $h
   $jpeg = [System.Drawing.Imaging.ImageCodecInfo]::GetImageEncoders() | Where-Object MimeType -eq 'image/jpeg'
   $params = New-Object System.Drawing.Imaging.EncoderParameters 1
@@ -103,6 +119,14 @@ if (-not $nav) {
   $nav = Wait-Element $window (New-Object System.Windows.Automation.PropertyCondition($ae::NameProperty, 'Primary')) 10
 }
 if (-not $nav) { throw 'The Primary navigation landmark is not in the accessibility tree.' }
+
+# One-time diagnostic: what the accessibility tree exposes for headings and landmarks.
+$seen = @{}
+foreach ($el in $window.FindAll($scope::Descendants, [System.Windows.Automation.Condition]::TrueCondition)) {
+  $c = $el.Current
+  $key = "$($c.LocalizedControlType)|$($c.Name)"
+  if ($c.Name -and -not $seen.ContainsKey($key) -and $seen.Count -lt 60) { $seen[$key] = 1; "tree: [$($c.LocalizedControlType)] $($c.Name.Substring(0, [Math]::Min(70, $c.Name.Length)))" }
+}
 
 $results = @()
 $failed = 0
