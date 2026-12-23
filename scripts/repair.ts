@@ -20,11 +20,13 @@
  * Usage:
  *   node --env-file-if-exists=.env scripts/repair.ts
  *   node --env-file-if-exists=.env scripts/repair.ts --promote evidence/repair/<task> --reviewer "<name>"
+ *
+ * Behind an HTTPS proxy, run with NODE_USE_ENV_PROXY=1 (Node 22.21+) so fetch uses it.
  */
 import { execFileSync, spawnSync } from "node:child_process";
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join, resolve } from "node:path";
+import { delimiter, isAbsolute, join, resolve } from "node:path";
 import { validateManifest } from "../src/lib/manifest.ts";
 import { createRun, scoutStep, triageStep, type OmegaRun } from "../src/omega/workflow.ts";
 import { tirionRepair } from "../src/omega/workers.ts";
@@ -49,7 +51,38 @@ function arg(name: string, fallback: string): string {
 const REPO_ROOT = process.cwd();
 const MANIFEST = validateManifest(JSON.parse(readFileSync(resolve(arg("manifest", "scripts/manifest.live.json")), "utf8")));
 const MAX_ATTEMPTS = 2;
-const HIDING = /display\s*:\s*none|visibility\s*:\s*hidden|aria-hidden\s*=\s*\{?\s*["']?true|\bhidden\b\s*(=|\/?>)|sr-only|clip\s*:\s*rect/i;
+/** Markers of content hidden from users or assistive technology; a candidate may not add them. */
+const HIDING = ["display:none", "visibility:hidden", "aria-hidden", "sr-only", "visually-hidden", "clip:rect"];
+
+/**
+ * Whether a changed line hides content: a hiding style or class, or a bare
+ * `hidden` attribute inside markup. Case and spacing are ignored.
+ * @param {string} line Added source line.
+ * @returns {boolean} True when the line adds hidden content.
+ */
+export function hidesContent(line: string): boolean {
+  const lower = line.toLowerCase();
+  const squeezed = lower.split(/\s+/).join("");
+  if (HIDING.some((m) => squeezed.includes(m))) return true;
+  return lower.includes("<") && !lower.includes("overflow") && lower.split(/[\s<>/="'{}]+/).includes("hidden");
+}
+
+/**
+ * Find a program on PATH once and use its absolute path from then on, so the
+ * loop never relies on a PATH lookup when it runs git or pnpm.
+ * @param {string} name Program name.
+ * @returns {string} Absolute path of the program.
+ */
+function resolveTool(name: string): string {
+  for (const dir of (process.env.PATH ?? "").split(delimiter)) {
+    const candidate = join(dir, name);
+    if (dir && isAbsolute(dir) && existsSync(candidate)) return candidate;
+  }
+  throw new Error(`${name} was not found on PATH.`);
+}
+
+const GIT = resolveTool("git");
+const PNPM = resolveTool("pnpm");
 
 interface PatrolSnapshot {
   routeId: string;
@@ -183,11 +216,11 @@ function redact(s: string): string {
 async function repair(): Promise<void> {
   const log: string[] = [];
   const startedAt = new Date().toISOString();
-  const head = execFileSync("git", ["rev-parse", "HEAD"], { encoding: "utf8" }).trim();
+  const head = execFileSync(GIT, ["rev-parse", "HEAD"], { encoding: "utf8" }).trim();
   note(log, `repair loop start base=${head.slice(0, 7)}`);
 
   // 1. Omega Scout + Triage on the current build.
-  const baseBuild = gate(REPO_ROOT, "pnpm", ["build"]);
+  const baseBuild = gate(REPO_ROOT, PNPM, ["build"]);
   if (!baseBuild.ok) throw new Error(`Base build failed:\n${baseBuild.tail}`);
   const { run, results } = await patrolBuild(join(REPO_ROOT, "dist"), 4180);
   const before = snapshot(results);
@@ -223,7 +256,7 @@ async function repair(): Promise<void> {
     const scopePath = item.fileScope[0];
     const original = readFileSync(join(REPO_ROOT, scopePath), "utf8");
     const added = file.split("\n").filter((l) => !original.includes(l));
-    const hiding = added.filter((l) => HIDING.test(l));
+    const hiding = added.filter((l) => hidesContent(l));
     if (hiding.length > 0) {
       note(log, `review policy: rejected, adds hiding markup: ${hiding[0].trim()}`);
       continue;
@@ -233,17 +266,17 @@ async function repair(): Promise<void> {
     const wt = mkdtempSync(join(tmpdir(), "cue-candidate-"));
     rmSync(wt, { recursive: true, force: true });
     const branch = `cue/candidate-${item.id}-${Date.now()}`;
-    execFileSync("git", ["worktree", "add", "-q", "-b", branch, wt, head]);
+    execFileSync(GIT, ["worktree", "add", "-q", "-b", branch, wt, head]);
     try {
       writeFileSync(join(wt, scopePath), file);
       symlinkSync(join(REPO_ROOT, "node_modules"), join(wt, "node_modules"), "dir");
-      const diff = execFileSync("git", ["diff", "--", scopePath], { cwd: wt, encoding: "utf8" });
+      const diff = execFileSync(GIT, ["diff", "--", scopePath], { cwd: wt, encoding: "utf8" });
       writeFileSync(join(dir, "candidate.diff"), diff);
       note(log, `candidate applied in worktree on local branch ${branch} (+${diff.split("\n").filter((l) => l.startsWith("+") && !l.startsWith("+++")).length} lines)`);
 
       const gates: Record<string, { ok: boolean; code: number | null; tail: string }> = {};
       for (const [name, cmd] of [["typecheck", ["typecheck"]], ["lint", ["lint"]], ["test", ["test"]], ["build", ["build"]]] as const) {
-        gates[name] = gate(wt, "pnpm", [...cmd]);
+        gates[name] = gate(wt, PNPM, [...cmd]);
         note(log, `gate ${name}: ${gates[name].ok ? "pass" : `FAIL (exit ${gates[name].code})`}`);
         if (!gates[name].ok) break;
       }
@@ -261,9 +294,9 @@ async function repair(): Promise<void> {
       }
       note(log, `re-patrol: ${targetChecks.join(", ")} passes on every route, no new failures`);
 
-      execFileSync("git", ["add", scopePath], { cwd: wt });
-      execFileSync("git", ["commit", "-q", "-m", `fix(${item.id}): each route path opens its own screen\n\nCandidate written by Tirion through Cue's Omega repair loop.\nGates passed: review policy, typecheck, lint, tests, build, rendered re-patrol.\nEvidence: ${join("evidence", "repair", item.id)}`], { cwd: wt });
-      const sha = execFileSync("git", ["rev-parse", "HEAD"], { cwd: wt, encoding: "utf8" }).trim();
+      execFileSync(GIT, ["add", scopePath], { cwd: wt });
+      execFileSync(GIT, ["commit", "-q", "-m", `fix(${item.id}): each route path opens its own screen\n\nCandidate written by Tirion through Cue's Omega repair loop.\nGates passed: review policy, typecheck, lint, tests, build, rendered re-patrol.\nEvidence: ${join("evidence", "repair", item.id)}`], { cwd: wt });
+      const sha = execFileSync(GIT, ["rev-parse", "HEAD"], { cwd: wt, encoding: "utf8" }).trim();
       note(log, `candidate committed ${sha.slice(0, 7)} on ${branch}; status awaiting human review, then the Sonar gate on promotion`);
       writeFileSync(
         join(dir, "result.json"),
@@ -272,7 +305,7 @@ async function repair(): Promise<void> {
       return;
     } finally {
       writeFileSync(join(dir, "repair.log"), log.join("\n") + "\n");
-      execFileSync("git", ["worktree", "remove", "--force", wt]);
+      execFileSync(GIT, ["worktree", "remove", "--force", wt]);
     }
   }
   writeFileSync(join(dir, "result.json"), JSON.stringify({ task: item.id, status: "no-candidate-passed", startedAt }, null, 2) + "\n");
@@ -290,7 +323,11 @@ async function sonarGateFor(sha: string): Promise<{ gate: string; analysedAt: st
   const headers = { Authorization: `Bearer ${process.env.SONAR_TOKEN ?? ""}` };
   const end = Date.now() + 20 * 60_000;
   while (Date.now() < end) {
-    const res = await fetch(`https://sonarcloud.io/api/project_branches/list?project=${encodeURIComponent(key)}`, { headers });
+    const res = await fetch(`https://sonarcloud.io/api/project_branches/list?project=${encodeURIComponent(key)}`, { headers, signal: AbortSignal.timeout(30_000) }).catch(() => null);
+    if (!res?.ok) {
+      await new Promise((r) => setTimeout(r, 20_000));
+      continue;
+    }
     const body = (await res.json()) as { branches?: Array<{ isMain: boolean; analysisDate: string; commit?: { sha: string }; status?: { qualityGateStatus: string } }> };
     const main = body.branches?.find((b) => b.isMain);
     if (main?.commit?.sha === sha && main.status) return { gate: main.status.qualityGateStatus, analysedAt: main.analysisDate };
@@ -312,15 +349,21 @@ async function promote(dir: string): Promise<void> {
   if (result.status !== "awaiting-review") throw new Error(`Candidate status is ${String(result.status)}, not awaiting-review.`);
   const log = existsSync(join(dir, "repair.log")) ? readFileSync(join(dir, "repair.log"), "utf8").trimEnd().split("\n") : [];
   note(log, `review: approved by ${reviewer}`);
-  execFileSync("git", ["cherry-pick", String(result.candidate)]);
-  const sha = execFileSync("git", ["rev-parse", "HEAD"], { encoding: "utf8" }).trim();
-  execFileSync("git", ["push", "-q", "origin", "HEAD:main"]);
-  note(log, `promoted ${sha.slice(0, 7)} to main; waiting for SonarQube Cloud to analyse this commit`);
+  // --sha resumes a promotion whose commit is already on main (for example after a network failure while waiting).
+  let sha = arg("sha", "");
+  if (!sha) {
+    execFileSync(GIT, ["cherry-pick", String(result.candidate)]);
+    sha = execFileSync(GIT, ["rev-parse", "HEAD"], { encoding: "utf8" }).trim();
+    execFileSync(GIT, ["push", "-q", "origin", "HEAD:main"]);
+    note(log, `promoted ${sha.slice(0, 7)} to main; waiting for SonarQube Cloud to analyse this commit`);
+  } else {
+    note(log, `resuming the Sonar gate wait for ${sha.slice(0, 7)}, already on main`);
+  }
   const sonar = await sonarGateFor(sha);
   note(log, `sonar gate on ${sha.slice(0, 7)}: ${sonar.gate} (analysed ${sonar.analysedAt})`);
   if (sonar.gate !== "OK") {
-    execFileSync("git", ["revert", "--no-edit", sha]);
-    execFileSync("git", ["push", "-q", "origin", "HEAD:main"]);
+    execFileSync(GIT, ["revert", "--no-edit", sha]);
+    execFileSync(GIT, ["push", "-q", "origin", "HEAD:main"]);
     note(log, "sonar gate failed: candidate reverted on main");
   }
   Object.assign(result, { status: sonar.gate === "OK" ? "verified" : "reverted", reviewer, promoted: sha, sonar });

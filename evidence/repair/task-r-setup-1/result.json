@@ -1,16 +1,5 @@
 {
   "task": "task-r-setup-1",
-  "checks": [
-    "distinct-state"
-  ],
-  "fileScope": [
-    "src/App.tsx"
-  ],
-  "base": "666cdb81ebadf94688abc6151ca5d1579f7c964e",
-  "branch": "cue/candidate-task-r-setup-1-1798051956517",
-  "candidate": "fa84ba8105e394107d8879b162e64499511bfa41",
-  "attempt": 1,
-  "startedAt": "2026-12-23T18:52:26.151Z",
-  "status": "awaiting-review",
-  "sonar": null
+  "status": "no-candidate-passed",
+  "startedAt": "2026-12-23T19:14:45.308Z"
 }

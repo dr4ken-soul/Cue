@@ -28,6 +28,29 @@ export interface PatrolOptions {
 }
 
 /**
+ * Text of the first <h1>, found with index scans rather than a backtracking regex.
+ * @param {string} html Page HTML.
+ * @returns {string | undefined} Heading text without tags, or undefined.
+ */
+export function firstHeading(html: string): string | undefined {
+  const lower = html.toLowerCase();
+  let start = lower.indexOf("<h1");
+  while (start >= 0 && !/[\s>]/.test(lower[start + 3] ?? "")) start = lower.indexOf("<h1", start + 3);
+  if (start < 0) return undefined;
+  const open = lower.indexOf(">", start);
+  const close = lower.indexOf("</h1>", open);
+  if (open < 0 || close < 0) return undefined;
+  let text = "";
+  let inTag = false;
+  for (const ch of html.slice(open + 1, close)) {
+    if (ch === "<") inTag = true;
+    else if (ch === ">") inTag = false;
+    else if (!inTag) text += ch;
+  }
+  return text.trim() || undefined;
+}
+
+/**
  * Run the deterministic checks on one page and package the result.
  * @param {string} routeId Route state id.
  * @param {number} status HTTP status.
@@ -37,7 +60,7 @@ export interface PatrolOptions {
  */
 function observe(routeId: string, status: number, html: string, source: "rendered" | "http"): PatrolResult {
   const ok = status >= 200 && status < 400;
-  const heading = /<h1\b[^>]*>([\s\S]*?)<\/h1>/i.exec(html)?.[1]?.replace(/<[^>]+>/g, "").trim();
+  const heading = firstHeading(html);
   return {
     routeId,
     visit: ok ? "Observed" : "Error",

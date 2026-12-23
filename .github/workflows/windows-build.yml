@@ -120,7 +120,7 @@ jobs:
           [System.Drawing.Graphics]::FromImage($bmp).CopyFromScreen($b.Location, [System.Drawing.Point]::Empty, $b.Size)
           $bmp.Save("$PWD/native-evidence/desktop.png")
           Get-CimInstance Win32_Process -Filter "Name='msedgewebview2.exe'" | Select-Object -First 1 -ExpandProperty CommandLine | Out-File native-evidence/webview2-cmdline.txt
-          node scripts/native-e2e.ts native-evidence
+          node scripts/native-e2e.ts
           $code = $LASTEXITCODE
           Stop-Process -Id $app.Id -ErrorAction SilentlyContinue
           exit $code

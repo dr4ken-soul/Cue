@@ -7,7 +7,7 @@
  * own navigation, checks each surface renders exactly one matching <h1>,
  * runs axe-core inside the native webview and saves a screenshot per surface.
  *
- * Usage: node scripts/native-e2e.ts <evidenceDir>
+ * Usage: node scripts/native-e2e.ts   (writes to ./native-evidence)
  */
 import { chromium } from "playwright";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
@@ -15,7 +15,8 @@ import { createRequire } from "node:module";
 import { join } from "node:path";
 import { release, version } from "node:os";
 
-const outDir = process.argv[2] ?? "native-e2e";
+// Fixed output folder (relative to the working directory); no path comes from the command line.
+const outDir = "native-evidence";
 const surfaces = [
   { nav: "Overview", heading: "Follow the route states, not just the first page." },
   { nav: "Setup", heading: "Setup and manifest review" },

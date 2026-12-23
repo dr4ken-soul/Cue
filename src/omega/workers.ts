@@ -84,7 +84,16 @@ export async function omegaRun(repoRoot: string, input: string): Promise<WorkerR
   if (!bin) {
     return { ok: false, stdout: "", stderr: "Omega CLI is not installed in this checkout.", exitCode: null, command: "omega run" };
   }
-  return run(process.execPath, [bin, "run", "--spec", join(repoRoot, "omega.agent.json"), "--input", input], 120_000);
+  // A clean home per run: Omega auto-loads user-level skill files (for example
+  // ~/.claude/skills), and stray skills from the host must not leak into the agent.
+  const home = mkdtempSync(join(tmpdir(), "cue-omega-home-"));
+  try {
+    return await run(process.execPath, [bin, "run", "--spec", join(repoRoot, "omega.agent.json"), "--input", input], 120_000, {
+      env: { HOME: home, USERPROFILE: home, OMEGA_TELEMETRY: "0", DO_NOT_TRACK: "1" },
+    });
+  } finally {
+    rmSync(home, { recursive: true, force: true });
+  }
 }
 
 /** Upper bound on scoped source copied into a repair workspace (bytes). */
