@@ -118,3 +118,67 @@ jobs:
         with:
           name: cue-windows11-native-e2e
           path: native-evidence
+
+  windows-x64-native:
+    # GitHub-hosted x64 Windows (Server 2025, the Windows 11 24H2 code base): installs the
+    # x64 build, runs the UI Automation check natively on x64, then listens with NVDA.
+    needs: windows
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4
+        with:
+          version: 10
+
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 22.18
+          cache: pnpm
+
+      - name: Install test dependencies
+        run: pnpm install --frozen-lockfile --ignore-scripts
+
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: cue-windows-x64
+          path: build
+
+      - name: Install Cue silently and record the environment
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force native-evidence | Out-Null
+          Get-ComputerInfo -Property OsName, OsVersion, OsBuildNumber, OsArchitecture | Format-List | Tee-Object native-evidence/os.txt
+          $setup = Get-ChildItem build -Recurse -Filter '*-setup.exe' | Select-Object -First 1
+          Start-Process $setup.FullName -ArgumentList '/S' -Wait
+          $exe = Get-ChildItem "$env:LOCALAPPDATA\Cue", "$env:ProgramFiles\Cue" -Filter cue.exe -Recurse -ErrorAction SilentlyContinue | Select-Object -First 1
+          if (-not $exe) { throw 'cue.exe was not installed' }
+          "installed=$($exe.FullName)" | Tee-Object -Append native-evidence/os.txt
+          "CUE_EXE=$($exe.FullName)" >> $env:GITHUB_ENV
+
+      - name: Install the NVDA screen reader for automation
+        run: npx --yes @guidepup/setup@0.30.0 --ci
+
+      - name: Launch Cue, run the UI Automation check on x64 and listen with NVDA
+        shell: pwsh
+        run: |
+          $app = Start-Process $env:CUE_EXE -PassThru
+          Start-Sleep -Seconds 10
+          if (-not (Get-Process -Id $app.Id -ErrorAction SilentlyContinue)) { throw 'Cue exited right after launch' }
+          ./scripts/native-e2e.ps1 -ProcessId $app.Id
+          (New-Object -ComObject WScript.Shell).AppActivate($app.Id) | Out-Null
+          Start-Sleep -Seconds 2
+          node scripts/screen-reader.ts
+          $code = $LASTEXITCODE
+          Write-Output '----- NVDA transcript -----'
+          Get-Content native-evidence/nvda-transcript.txt
+          Stop-Process -Id $app.Id -ErrorAction SilentlyContinue
+          exit $code
+
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: always()
+        with:
+          name: cue-windows-x64-native-and-nvda
+          path: native-evidence
+

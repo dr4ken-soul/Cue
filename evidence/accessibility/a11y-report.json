@@ -1,0 +1,249 @@
+{
+  "at": "2026-12-23T20:00:47.455Z",
+  "browser": "159.0.8154.112",
+  "routes": [
+    {
+      "route": "/",
+      "ok": true,
+      "axeViolations": [],
+      "tabStops": [
+        {
+          "tag": "button",
+          "name": "Overview",
+          "visibleIndicator": true
+        },
+        {
+          "tag": "button",
+          "name": "Setup",
+          "visibleIndicator": true
+        },
+        {
+          "tag": "button",
+          "name": "Night Shift",
+          "visibleIndicator": true
+        },
+        {
+          "tag": "button",
+          "name": "Evidence Folio",
+          "visibleIndicator": true
+        },
+        {
+          "tag": "button",
+          "name": "Set up a patrol",
+          "visibleIndicator": true
+        },
+        {
+          "tag": "button",
+          "name": "Show what this build can and cannot do today",
+          "visibleIndicator": true
+        }
+      ],
+      "focusable": 6,
+      "unreached": 0,
+      "trapped": false,
+      "withoutVisibleFocus": []
+    },
+    {
+      "route": "/setup",
+      "ok": true,
+      "axeViolations": [],
+      "tabStops": [
+        {
+          "tag": "button",
+          "name": "Overview",
+          "visibleIndicator": true
+        },
+        {
+          "tag": "button",
+          "name": "Setup",
+          "visibleIndicator": true
+        },
+        {
+          "tag": "button",
+          "name": "Night Shift",
+          "visibleIndicator": true
+        },
+        {
+          "tag": "button",
+          "name": "Evidence Folio",
+          "visibleIndicator": true
+        },
+        {
+          "tag": "button",
+          "name": "Validate Omega agent spec",
+          "visibleIndicator": true
+        },
+        {
+          "tag": "textarea",
+          "name": "",
+          "visibleIndicator": true
+        },
+        {
+          "tag": "button",
+          "name": "Validate manifest",
+          "visibleIndicator": true
+        }
+      ],
+      "focusable": 7,
+      "unreached": 0,
+      "trapped": false,
+      "withoutVisibleFocus": []
+    },
+    {
+      "route": "/nightshift",
+      "ok": true,
+      "axeViolations": [],
+      "tabStops": [
+        {
+          "tag": "button",
+          "name": "Overview",
+          "visibleIndicator": true
+        },
+        {
+          "tag": "button",
+          "name": "Setup",
+          "visibleIndicator": true
+        },
+        {
+          "tag": "button",
+          "name": "Night Shift",
+          "visibleIndicator": true
+        },
+        {
+          "tag": "button",
+          "name": "Evidence Folio",
+          "visibleIndicator": true
+        },
+        {
+          "tag": "button",
+          "name": "Open Patch Review",
+          "visibleIndicator": true
+        },
+        {
+          "tag": "button",
+          "name": "Open Evidence Folio",
+          "visibleIndicator": true
+        }
+      ],
+      "focusable": 6,
+      "unreached": 0,
+      "trapped": false,
+      "withoutVisibleFocus": []
+    },
+    {
+      "route": "/folio",
+      "ok": true,
+      "axeViolations": [],
+      "tabStops": [
+        {
+          "tag": "button",
+          "name": "Overview",
+          "visibleIndicator": true
+        },
+        {
+          "tag": "button",
+          "name": "Setup",
+          "visibleIndicator": true
+        },
+        {
+          "tag": "button",
+          "name": "Night Shift",
+          "visibleIndicator": true
+        },
+        {
+          "tag": "button",
+          "name": "Evidence Folio",
+          "visibleIndicator": true
+        }
+      ],
+      "focusable": 4,
+      "unreached": 0,
+      "trapped": false,
+      "withoutVisibleFocus": []
+    },
+    {
+      "route": "/recovery",
+      "ok": true,
+      "axeViolations": [],
+      "tabStops": [
+        {
+          "tag": "button",
+          "name": "Overview",
+          "visibleIndicator": true
+        },
+        {
+          "tag": "button",
+          "name": "Setup",
+          "visibleIndicator": true
+        },
+        {
+          "tag": "button",
+          "name": "Night Shift",
+          "visibleIndicator": true
+        },
+        {
+          "tag": "button",
+          "name": "Evidence Folio",
+          "visibleIndicator": true
+        },
+        {
+          "tag": "button",
+          "name": "Inspect evidence",
+          "visibleIndicator": true
+        },
+        {
+          "tag": "button",
+          "name": "Resume",
+          "visibleIndicator": true
+        },
+        {
+          "tag": "button",
+          "name": "Leave unchanged",
+          "visibleIndicator": true
+        }
+      ],
+      "focusable": 7,
+      "unreached": 0,
+      "trapped": false,
+      "withoutVisibleFocus": []
+    }
+  ],
+  "keyboardFlow": [
+    {
+      "step": "Tab to \"Setup\" and press Enter",
+      "reached": true,
+      "h1": [
+        "Setup and manifest review"
+      ],
+      "url": "http://127.0.0.1:4190/setup",
+      "ok": true
+    },
+    {
+      "step": "Tab to \"Night Shift\" and press Enter",
+      "reached": true,
+      "h1": [
+        "Night Shift"
+      ],
+      "url": "http://127.0.0.1:4190/nightshift",
+      "ok": true
+    },
+    {
+      "step": "Tab to \"Evidence Folio\" and press Enter",
+      "reached": true,
+      "h1": [
+        "Evidence Folio / Morning Report"
+      ],
+      "url": "http://127.0.0.1:4190/folio",
+      "ok": true
+    },
+    {
+      "step": "Tab to \"Overview\" and press Enter",
+      "reached": true,
+      "h1": [
+        "Follow the route states, not just the first page."
+      ],
+      "url": "http://127.0.0.1:4190/",
+      "ok": true
+    }
+  ]
+}
