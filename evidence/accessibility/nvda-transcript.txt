@@ -1,0 +1,42 @@
+001  Cue
+002  Primary, navigation landmark, button, Overview, button, Setup, button, Night Shift, button, Evidence Folio
+003  No run selected
+004  No project selected
+005  main landmark, Evidence Folio slash Morning Report, region, heading, level 1, Evidence Folio slash Morning Report
+006  A provenance-led handover, not a scorecard. What ran, what changed, what passed or failed, what is still uncertain.
+007  list, with 8 items, Run
+008  No run
+009  Lifecycle
+010  Draft
+011  Manifest revision
+012  None loaded
+013  Target
+014  None
+015  Route states observed
+016  0 of 0
+017  Coverage gaps
+018  0
+019  Human dispositions recorded
+020  0
+021  Patch candidates
+022  out of list, out of region, banner landmark, Cue
+023  Cue, document
+024  Setup, button
+025  current page
+026  Cue
+027  main landmark, Setup and manifest review, region, Setup and manifest review, heading, level 1
+028  Validate Omega agent spec, button
+029  Manifest JSON, edit, multi line, Query strings and fragments are rejected. Setup actions are limited to navigation and read-only UI actions., schema Version : 1, manifest Id : ... , target Alias : ... , origins : http: slash slash 127.0.0.1:5173 , capture Screenshots : false, route States : ..., blank
+030  Validate manifest, button
+031  
+032  banner landmark, Primary, navigation landmark, Overview, button
+033  Setup, button, current page
+034  Night Shift, button
+035  current page
+036  Cue
+037  main landmark, Night Shift, region, Night Shift, heading, level 1
+038  Open Patch Review, button
+039  Open Evidence Folio, button
+040  
+041  out of region, banner landmark, Cue
+042  main landmark, Evidence Folio slash Morning Report, region, Evidence Folio slash Morning Report, heading, level 1

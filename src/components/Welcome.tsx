@@ -107,8 +107,9 @@ export function Welcome(props: { state: CueState; onStart: () => void }) {
             Recovery Review, an Evidence Folio with local export and scoped deletion, and a
             Patch Review surface for candidates. Verified: a six-hour unattended run, a live
             pull-the-plug resume, a Tirion repair that passed review, tests and the SonarQube
-            gate, and a native check on Windows 11. Not yet verified: Windows 10, x64
-            Windows 11 hardware, and screen reader listening tests.
+            gate, native checks on Windows 11 and x64 Windows, and automated keyboard, axe
+            and NVDA checks. Not yet verified: Windows 10, a Windows 11 desktop on x64
+            hardware, and a person listening with a screen reader.
           </p>
         )}
       </section>

@@ -41,7 +41,9 @@ Evidence, all from 2026-12-23:
 - **Windows**: the `Windows build` workflow builds the x64 MSI and NSIS installers on Windows Server 2025, then installs the NSIS build on a Windows 11 runner (build 26200, ARM64, x64 emulation) and drives it through Windows UI Automation; 4 of 4 surfaces pass (`evidence/windows11/`).
 - **Demo**: `evidence/demo/cue-demo.mp4` was submitted; `evidence/demo/cue-demo-v2.mp4` was made after the submission and adds the repair loop, the live pull-the-plug and Windows 11.
 
-Not yet verified: Windows 10, x64 Windows 11 hardware, and keyboard-only and screen reader listening tests.
+- **Accessibility** (`evidence/accessibility/`): on every route, axe-core finds 0 WCAG A/AA violations, and every control is reachable with Tab alone, shows a visible focus ring and lets focus move on (`node scripts/a11y-check.ts`). On x64 Windows (Server 2025, build 26100) the installed app passes the UI Automation check natively, and NVDA, driven by `scripts/screen-reader.ts`, announces the navigation landmark, the button names and each screen's level-1 heading; its full transcript is committed.
+
+Not yet verified: Windows 10 (GitHub has no Windows 10 runners), a Windows 11 desktop on x64 hardware, and a person listening with a screen reader.
 
 
 ## What the agents do

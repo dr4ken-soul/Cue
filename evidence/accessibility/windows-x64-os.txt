@@ -1,0 +1,4 @@
+OsName         : Microsoft Windows Server 2025 Datacenter
+OsVersion      : 10.0.26100
+OsBuildNumber  : 26100
+OsArchitecture : 64-bit

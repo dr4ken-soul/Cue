@@ -1,0 +1,6 @@
+PASS Primary navigation landmark announced
+PASS Navigation buttons announced by name
+PASS The open screen's main heading announced as heading level 1
+PASS Tab to "Setup", Enter, then "1" announces "Setup and manifest review" as heading level 1
+PASS Tab to "Night Shift", Enter, then "1" announces "Night Shift" as heading level 1
+PASS Tab to "Evidence Folio", Enter, then "1" announces "Evidence Folio" as heading level 1
