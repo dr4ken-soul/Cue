@@ -1,0 +1,550 @@
+2026-12-23T02:36:04.282Z driver start runId=run-20261223023604-faa7 hours=6 target=http://127.0.0.1:4173 served_by_driver=false provider=groq/openai/gpt-oss-120b
+2026-12-23T02:36:05.712Z omega validate ok=true exit=0
+2026-12-23T02:36:05.713Z cycle 1 start
+2026-12-23T02:36:06.212Z route r-overview visit=Observed fails=1 note=model
+2026-12-23T02:36:08.201Z route r-setup visit=Observed fails=1 note=model
+2026-12-23T02:36:09.890Z route r-nightshift visit=Observed fails=1 note=model
+2026-12-23T02:36:11.619Z route r-folio visit=Observed fails=1 note=local
+2026-12-23T02:36:13.296Z route r-recovery visit=Observed fails=1 note=model
+2026-12-23T02:36:16.574Z omega run ok=true exit=0
+2026-12-23T02:36:16.576Z cycle 1 done items=5 model_notes=4 elapsed_s=11 remaining_s=21709
+2026-12-23T02:37:16.582Z cycle 2 start
+2026-12-23T02:37:16.764Z route r-overview visit=Observed fails=1 note=model
+2026-12-23T02:37:18.745Z route r-setup visit=Observed fails=1 note=model
+2026-12-23T02:37:20.745Z route r-nightshift visit=Observed fails=1 note=model
+2026-12-23T02:37:22.725Z route r-folio visit=Observed fails=1 note=model
+2026-12-23T02:37:24.690Z route r-recovery visit=Observed fails=1 note=model
+2026-12-23T02:37:26.195Z cycle 2 done items=10 model_notes=9 elapsed_s=10 remaining_s=21640
+2026-12-23T02:42:26.286Z cycle 3 start
+2026-12-23T02:42:26.535Z route r-overview visit=Observed fails=1 note=model
+2026-12-23T02:42:28.413Z route r-setup visit=Observed fails=1 note=local
+2026-12-23T02:42:30.099Z route r-nightshift visit=Observed fails=1 note=model
+2026-12-23T02:42:31.972Z route r-folio visit=Observed fails=1 note=model
+2026-12-23T02:42:33.833Z route r-recovery visit=Observed fails=1 note=model
+2026-12-23T02:42:42.426Z tirion attempt task-r-overview-1 ok=false exit=1
+2026-12-23T02:42:42.475Z cycle 3 done items=15 model_notes=13 elapsed_s=16 remaining_s=21323
+2026-12-23T02:47:42.498Z cycle 4 start
+2026-12-23T02:47:43.250Z route r-overview visit=Observed fails=1 note=model
+2026-12-23T02:47:45.129Z route r-setup visit=Observed fails=1 note=model
+2026-12-23T02:47:47.011Z route r-nightshift visit=Observed fails=1 note=model
+2026-12-23T02:47:49.004Z route r-folio visit=Observed fails=1 note=model
+2026-12-23T02:47:50.978Z route r-recovery visit=Observed fails=1 note=local
+2026-12-23T02:47:54.878Z omega run ok=true exit=0
+2026-12-23T02:47:54.879Z cycle 4 done items=20 model_notes=17 elapsed_s=12 remaining_s=21011
+2026-12-23T02:52:54.934Z cycle 5 start
+2026-12-23T02:52:55.142Z route r-overview visit=Observed fails=1 note=model
+2026-12-23T02:52:56.830Z route r-setup visit=Observed fails=1 note=model
+2026-12-23T02:52:58.547Z route r-nightshift visit=Observed fails=1 note=model
+2026-12-23T02:53:00.449Z route r-folio visit=Observed fails=1 note=model
+2026-12-23T02:53:02.125Z route r-recovery visit=Observed fails=1 note=model
+2026-12-23T02:53:03.627Z cycle 5 done items=25 model_notes=22 elapsed_s=9 remaining_s=20702
+2026-12-23T02:58:03.689Z cycle 6 start
+2026-12-23T02:58:04.242Z route r-overview visit=Observed fails=1 note=model
+2026-12-23T02:58:05.962Z route r-setup visit=Observed fails=1 note=model
+2026-12-23T02:58:07.933Z route r-nightshift visit=Observed fails=1 note=model
+2026-12-23T02:58:09.619Z route r-folio visit=Observed fails=1 note=local
+2026-12-23T02:58:11.347Z route r-recovery visit=Observed fails=1 note=local
+2026-12-23T02:58:32.711Z tirion attempt task-r-setup-2 ok=false exit=1
+2026-12-23T02:58:32.824Z cycle 6 done items=30 model_notes=25 elapsed_s=29 remaining_s=20373
+2026-12-23T03:03:32.909Z cycle 7 start
+2026-12-23T03:03:33.662Z route r-overview visit=Observed fails=1 note=model
+2026-12-23T03:03:35.678Z route r-setup visit=Observed fails=1 note=model
+2026-12-23T03:03:37.706Z route r-nightshift visit=Observed fails=1 note=model
+2026-12-23T03:03:39.704Z route r-folio visit=Observed fails=1 note=local
+2026-12-23T03:03:41.391Z route r-recovery visit=Observed fails=1 note=model
+2026-12-23T03:03:42.895Z cycle 7 done items=35 model_notes=29 elapsed_s=10 remaining_s=20063
+2026-12-23T03:08:42.942Z cycle 8 start
+2026-12-23T03:08:43.437Z route r-overview visit=Observed fails=1 note=model
+2026-12-23T03:08:45.413Z route r-setup visit=Observed fails=1 note=model
+2026-12-23T03:08:47.309Z route r-nightshift visit=Observed fails=1 note=model
+2026-12-23T03:08:49.175Z route r-folio visit=Observed fails=1 note=model
+2026-12-23T03:08:51.146Z route r-recovery visit=Observed fails=1 note=model
+2026-12-23T03:08:54.952Z omega run ok=true exit=0
+2026-12-23T03:08:54.955Z cycle 8 done items=40 model_notes=34 elapsed_s=12 remaining_s=19751
+2026-12-23T03:13:54.966Z cycle 9 start
+2026-12-23T03:13:55.485Z route r-overview visit=Observed fails=1 note=local
+2026-12-23T03:13:57.208Z route r-setup visit=Observed fails=1 note=model
+2026-12-23T03:13:58.923Z route r-nightshift visit=Observed fails=1 note=model
+2026-12-23T03:14:00.793Z route r-folio visit=Observed fails=1 note=model
+2026-12-23T03:14:02.473Z route r-recovery visit=Observed fails=1 note=model
+2026-12-23T03:14:07.738Z tirion attempt task-r-nightshift-3 ok=false exit=1
+2026-12-23T03:14:07.782Z cycle 9 done items=45 model_notes=38 elapsed_s=13 remaining_s=19438
+2026-12-23T03:19:07.838Z cycle 10 start
+2026-12-23T03:19:08.222Z route r-overview visit=Observed fails=1 note=local
+2026-12-23T03:19:10.202Z route r-setup visit=Observed fails=1 note=model
+2026-12-23T03:19:12.187Z route r-nightshift visit=Observed fails=1 note=model
+2026-12-23T03:19:13.914Z route r-folio visit=Observed fails=1 note=model
+2026-12-23T03:19:15.911Z route r-recovery visit=Observed fails=1 note=model
+2026-12-23T03:19:17.415Z cycle 10 done items=50 model_notes=42 elapsed_s=10 remaining_s=19128
+2026-12-23T03:24:17.453Z cycle 11 start
+2026-12-23T03:24:17.855Z route r-overview visit=Observed fails=1 note=local
+2026-12-23T03:24:19.691Z route r-setup visit=Observed fails=1 note=model
+2026-12-23T03:24:21.371Z route r-nightshift visit=Observed fails=1 note=model
+2026-12-23T03:24:23.257Z route r-folio visit=Observed fails=1 note=local
+2026-12-23T03:24:25.068Z route r-recovery visit=Observed fails=1 note=model
+2026-12-23T03:24:26.572Z cycle 11 done items=55 model_notes=45 elapsed_s=9 remaining_s=18819
+2026-12-23T03:29:26.590Z cycle 12 start
+2026-12-23T03:29:27.113Z route r-overview visit=Observed fails=1 note=model
+2026-12-23T03:29:29.111Z route r-setup visit=Observed fails=1 note=model
+2026-12-23T03:29:31.091Z route r-nightshift visit=Observed fails=1 note=model
+2026-12-23T03:29:33.062Z route r-folio visit=Observed fails=1 note=model
+2026-12-23T03:29:34.782Z route r-recovery visit=Observed fails=1 note=model
+2026-12-23T03:29:38.479Z omega run ok=true exit=0
+2026-12-23T03:29:43.189Z tirion attempt task-r-folio-4 ok=false exit=1
+2026-12-23T03:29:43.235Z cycle 12 done items=60 model_notes=50 elapsed_s=17 remaining_s=18502
+2026-12-23T03:34:43.321Z cycle 13 start
+2026-12-23T03:34:44.160Z route r-overview visit=Observed fails=1 note=model
+2026-12-23T03:34:46.152Z route r-setup visit=Observed fails=1 note=local
+2026-12-23T03:34:48.134Z route r-nightshift visit=Observed fails=1 note=model
+2026-12-23T03:34:50.030Z route r-folio visit=Observed fails=1 note=local
+2026-12-23T03:34:52.014Z route r-recovery visit=Observed fails=1 note=local
+2026-12-23T03:34:53.518Z cycle 13 done items=65 model_notes=52 elapsed_s=10 remaining_s=18192
+2026-12-23T03:39:53.567Z cycle 14 start
+2026-12-23T03:39:54.052Z route r-overview visit=Observed fails=1 note=model
+2026-12-23T03:39:55.737Z route r-setup visit=Observed fails=1 note=model
+2026-12-23T03:39:57.464Z route r-nightshift visit=Observed fails=1 note=model
+2026-12-23T03:39:59.434Z route r-folio visit=Observed fails=1 note=model
+2026-12-23T03:40:01.128Z route r-recovery visit=Observed fails=1 note=model
+2026-12-23T03:40:02.631Z cycle 14 done items=70 model_notes=57 elapsed_s=9 remaining_s=17883
+2026-12-23T03:45:02.676Z cycle 15 start
+2026-12-23T03:45:02.863Z route r-overview visit=Observed fails=1 note=model
+2026-12-23T03:45:04.880Z route r-setup visit=Observed fails=1 note=model
+2026-12-23T03:45:06.768Z route r-nightshift visit=Observed fails=1 note=local
+2026-12-23T03:45:08.446Z route r-folio visit=Observed fails=1 note=local
+2026-12-23T03:45:10.310Z route r-recovery visit=Observed fails=1 note=model
+2026-12-23T03:45:17.642Z tirion attempt task-r-recovery-5 ok=false exit=1
+2026-12-23T03:45:17.726Z cycle 15 done items=75 model_notes=60 elapsed_s=15 remaining_s=17568
+2026-12-23T03:50:17.806Z cycle 16 start
+2026-12-23T03:50:18.640Z route r-overview visit=Observed fails=1 note=model
+2026-12-23T03:50:20.644Z route r-setup visit=Observed fails=1 note=model
+2026-12-23T03:50:22.374Z route r-nightshift visit=Observed fails=1 note=model
+2026-12-23T03:50:24.264Z route r-folio visit=Observed fails=1 note=local
+2026-12-23T03:50:26.241Z route r-recovery visit=Observed fails=1 note=model
+2026-12-23T03:50:29.690Z omega run ok=false exit=1
+2026-12-23T03:50:29.692Z cycle 16 done items=80 model_notes=64 elapsed_s=12 remaining_s=17256
+2026-12-23T03:55:29.747Z cycle 17 start
+2026-12-23T03:55:29.816Z route r-overview visit=Observed fails=1 note=local
+2026-12-23T03:55:31.474Z route r-setup visit=Observed fails=1 note=local
+2026-12-23T03:55:33.028Z route r-nightshift visit=Observed fails=1 note=local
+2026-12-23T03:55:34.579Z route r-folio visit=Observed fails=1 note=local
+2026-12-23T03:55:36.114Z route r-recovery visit=Observed fails=1 note=local
+2026-12-23T03:55:37.615Z cycle 17 done items=85 model_notes=64 elapsed_s=8 remaining_s=16948
+2026-12-23T04:00:37.651Z cycle 18 start
+2026-12-23T04:00:37.713Z route r-overview visit=Observed fails=1 note=local
+2026-12-23T04:00:39.244Z route r-setup visit=Observed fails=1 note=local
+2026-12-23T04:00:40.770Z route r-nightshift visit=Observed fails=1 note=local
+2026-12-23T04:00:42.294Z route r-folio visit=Observed fails=1 note=local
+2026-12-23T04:00:43.826Z route r-recovery visit=Observed fails=1 note=local
+2026-12-23T04:00:55.630Z tirion attempt task-r-overview-6 ok=false exit=1
+2026-12-23T04:00:55.702Z cycle 18 done items=90 model_notes=64 elapsed_s=18 remaining_s=16630
+2026-12-23T04:05:55.786Z cycle 19 start
+2026-12-23T04:05:56.317Z route r-overview visit=Observed fails=1 note=model
+2026-12-23T04:05:57.884Z route r-setup visit=Observed fails=1 note=local
+2026-12-23T04:05:59.452Z route r-nightshift visit=Observed fails=1 note=local
+2026-12-23T04:06:00.986Z route r-folio visit=Observed fails=1 note=local
+2026-12-23T04:06:02.528Z route r-recovery visit=Observed fails=1 note=local
+2026-12-23T04:06:04.028Z cycle 19 done items=95 model_notes=65 elapsed_s=8 remaining_s=16322
+2026-12-23T04:11:04.093Z cycle 20 start
+2026-12-23T04:11:05.591Z route r-overview visit=Observed fails=1 note=local
+2026-12-23T04:11:07.174Z route r-setup visit=Observed fails=1 note=local
+2026-12-23T04:11:08.787Z route r-nightshift visit=Observed fails=1 note=local
+2026-12-23T04:11:10.388Z route r-folio visit=Observed fails=1 note=local
+2026-12-23T04:11:11.919Z route r-recovery visit=Observed fails=1 note=local
+2026-12-23T04:11:25.180Z omega run ok=false exit=1
+2026-12-23T04:11:25.191Z cycle 20 done items=100 model_notes=65 elapsed_s=21 remaining_s=16001
+2026-12-23T04:16:25.265Z cycle 21 start
+2026-12-23T04:16:25.438Z route r-overview visit=Observed fails=1 note=local
+2026-12-23T04:16:26.981Z route r-setup visit=Observed fails=1 note=local
+2026-12-23T04:16:28.531Z route r-nightshift visit=Observed fails=1 note=local
+2026-12-23T04:16:30.065Z route r-folio visit=Observed fails=1 note=local
+2026-12-23T04:16:31.613Z route r-recovery visit=Observed fails=1 note=local
+2026-12-23T04:16:40.335Z tirion attempt task-r-setup-7 ok=false exit=1
+2026-12-23T04:16:40.391Z cycle 21 done items=105 model_notes=65 elapsed_s=15 remaining_s=15685
+2026-12-23T04:21:40.491Z cycle 22 start
+2026-12-23T04:21:41.208Z route r-overview visit=Observed fails=1 note=model
+2026-12-23T04:21:42.752Z route r-setup visit=Observed fails=1 note=local
+2026-12-23T04:21:44.303Z route r-nightshift visit=Observed fails=1 note=local
+2026-12-23T04:21:45.835Z route r-folio visit=Observed fails=1 note=local
+2026-12-23T04:21:47.377Z route r-recovery visit=Observed fails=1 note=local
+2026-12-23T04:21:48.877Z cycle 22 done items=110 model_notes=66 elapsed_s=8 remaining_s=15377
+2026-12-23T04:26:48.918Z cycle 23 start
+2026-12-23T04:26:49.146Z route r-overview visit=Observed fails=1 note=local
+2026-12-23T04:26:50.708Z route r-setup visit=Observed fails=1 note=local
+2026-12-23T04:26:52.249Z route r-nightshift visit=Observed fails=1 note=local
+2026-12-23T04:26:53.787Z route r-folio visit=Observed fails=1 note=local
+2026-12-23T04:26:55.314Z route r-recovery visit=Observed fails=1 note=local
+2026-12-23T04:26:56.816Z cycle 23 done items=115 model_notes=66 elapsed_s=8 remaining_s=15069
+2026-12-23T04:31:56.855Z cycle 24 start
+2026-12-23T04:31:56.932Z route r-overview visit=Observed fails=1 note=local
+2026-12-23T04:31:58.466Z route r-setup visit=Observed fails=1 note=local
+2026-12-23T04:32:00.026Z route r-nightshift visit=Observed fails=1 note=local
+2026-12-23T04:32:01.557Z route r-folio visit=Observed fails=1 note=local
+2026-12-23T04:32:03.104Z route r-recovery visit=Observed fails=1 note=local
+2026-12-23T04:32:06.404Z omega run ok=false exit=1
+2026-12-23T04:32:11.426Z tirion attempt task-r-nightshift-8 ok=false exit=1
+2026-12-23T04:32:11.521Z cycle 24 done items=120 model_notes=66 elapsed_s=15 remaining_s=14754
+2026-12-23T04:37:11.574Z cycle 25 start
+2026-12-23T04:37:12.559Z route r-overview visit=Observed fails=1 note=local
+2026-12-23T04:37:14.137Z route r-setup visit=Observed fails=1 note=local
+2026-12-23T04:37:15.673Z route r-nightshift visit=Observed fails=1 note=local
+2026-12-23T04:37:17.207Z route r-folio visit=Observed fails=1 note=local
+2026-12-23T04:37:18.758Z route r-recovery visit=Observed fails=1 note=local
+2026-12-23T04:37:20.258Z cycle 25 done items=125 model_notes=66 elapsed_s=9 remaining_s=14445
+2026-12-23T04:42:20.296Z cycle 26 start
+2026-12-23T04:42:20.348Z route r-overview visit=Observed fails=1 note=local
+2026-12-23T04:42:21.879Z route r-setup visit=Observed fails=1 note=local
+2026-12-23T04:42:23.410Z route r-nightshift visit=Observed fails=1 note=local
+2026-12-23T04:42:24.935Z route r-folio visit=Observed fails=1 note=local
+2026-12-23T04:42:26.463Z route r-recovery visit=Observed fails=1 note=local
+2026-12-23T04:42:27.963Z cycle 26 done items=130 model_notes=66 elapsed_s=8 remaining_s=14138
+2026-12-23T04:47:27.967Z cycle 27 start
+2026-12-23T04:47:28.026Z route r-overview visit=Observed fails=1 note=local
+2026-12-23T04:47:29.559Z route r-setup visit=Observed fails=1 note=local
+2026-12-23T04:47:31.086Z route r-nightshift visit=Observed fails=1 note=local
+2026-12-23T04:47:32.613Z route r-folio visit=Observed fails=1 note=local
+2026-12-23T04:47:34.148Z route r-recovery visit=Observed fails=1 note=local
+2026-12-23T04:47:42.085Z tirion attempt task-r-folio-9 ok=false exit=1
+2026-12-23T04:47:42.253Z cycle 27 done items=135 model_notes=66 elapsed_s=14 remaining_s=13823
+2026-12-23T04:52:42.443Z cycle 28 start
+2026-12-23T04:52:44.484Z route r-overview visit=Observed fails=1 note=model
+2026-12-23T04:52:46.047Z route r-setup visit=Observed fails=1 note=local
+2026-12-23T04:52:47.596Z route r-nightshift visit=Observed fails=1 note=local
+2026-12-23T04:52:49.179Z route r-folio visit=Observed fails=1 note=local
+2026-12-23T04:52:50.708Z route r-recovery visit=Observed fails=1 note=local
+2026-12-23T04:52:53.959Z omega run ok=false exit=1
+2026-12-23T04:52:53.961Z cycle 28 done items=140 model_notes=67 elapsed_s=12 remaining_s=13512
+2026-12-23T04:57:53.968Z cycle 29 start
+2026-12-23T04:57:54.023Z route r-overview visit=Observed fails=1 note=local
+2026-12-23T04:57:55.556Z route r-setup visit=Observed fails=1 note=local
+2026-12-23T04:57:57.091Z route r-nightshift visit=Observed fails=1 note=local
+2026-12-23T04:57:58.625Z route r-folio visit=Observed fails=1 note=local
+2026-12-23T04:58:00.168Z route r-recovery visit=Observed fails=1 note=local
+2026-12-23T04:58:01.668Z cycle 29 done items=145 model_notes=67 elapsed_s=8 remaining_s=13204
+2026-12-23T05:03:01.715Z cycle 30 start
+2026-12-23T05:03:03.261Z route r-overview visit=Observed fails=1 note=local
+2026-12-23T05:03:04.814Z route r-setup visit=Observed fails=1 note=local
+2026-12-23T05:03:06.366Z route r-nightshift visit=Observed fails=1 note=local
+2026-12-23T05:03:07.902Z route r-folio visit=Observed fails=1 note=local
+2026-12-23T05:03:09.431Z route r-recovery visit=Observed fails=1 note=local
+2026-12-23T05:03:30.384Z tirion attempt task-r-recovery-10 ok=false exit=1
+2026-12-23T05:03:30.538Z cycle 30 done items=150 model_notes=67 elapsed_s=29 remaining_s=12875
+2026-12-23T05:08:30.625Z cycle 31 start
+2026-12-23T05:08:31.335Z route r-overview visit=Observed fails=1 note=model
+2026-12-23T05:08:32.922Z route r-setup visit=Observed fails=1 note=local
+2026-12-23T05:08:34.484Z route r-nightshift visit=Observed fails=1 note=local
+2026-12-23T05:08:36.012Z route r-folio visit=Observed fails=1 note=local
+2026-12-23T05:08:37.539Z route r-recovery visit=Observed fails=1 note=local
+2026-12-23T05:08:39.040Z cycle 31 done items=155 model_notes=68 elapsed_s=8 remaining_s=12567
+2026-12-23T05:13:39.070Z cycle 32 start
+2026-12-23T05:13:39.125Z route r-overview visit=Observed fails=1 note=local
+2026-12-23T05:13:40.661Z route r-setup visit=Observed fails=1 note=local
+2026-12-23T05:13:42.197Z route r-nightshift visit=Observed fails=1 note=local
+2026-12-23T05:13:43.730Z route r-folio visit=Observed fails=1 note=local
+2026-12-23T05:13:45.261Z route r-recovery visit=Observed fails=1 note=local
+2026-12-23T05:13:50.187Z omega run ok=false exit=1
+2026-12-23T05:13:50.290Z cycle 32 done items=160 model_notes=68 elapsed_s=11 remaining_s=12255
+2026-12-23T05:18:50.346Z cycle 33 start
+2026-12-23T05:18:50.886Z route r-overview visit=Observed fails=1 note=local
+2026-12-23T05:18:52.421Z route r-setup visit=Observed fails=1 note=local
+2026-12-23T05:18:53.952Z route r-nightshift visit=Observed fails=1 note=local
+2026-12-23T05:18:55.483Z route r-folio visit=Observed fails=1 note=local
+2026-12-23T05:18:57.008Z route r-recovery visit=Observed fails=1 note=local
+2026-12-23T05:19:02.246Z tirion attempt task-r-overview-11 ok=false exit=1
+2026-12-23T05:19:02.258Z cycle 33 done items=165 model_notes=68 elapsed_s=12 remaining_s=11943
+2026-12-23T05:24:02.326Z cycle 34 start
+2026-12-23T05:24:02.809Z route r-overview visit=Observed fails=1 note=local
+2026-12-23T05:24:04.360Z route r-setup visit=Observed fails=1 note=local
+2026-12-23T05:24:05.895Z route r-nightshift visit=Observed fails=1 note=local
+2026-12-23T05:24:07.431Z route r-folio visit=Observed fails=1 note=local
+2026-12-23T05:24:08.969Z route r-recovery visit=Observed fails=1 note=local
+2026-12-23T05:24:10.469Z cycle 34 done items=170 model_notes=68 elapsed_s=8 remaining_s=11635
+2026-12-23T05:29:10.501Z cycle 35 start
+2026-12-23T05:29:10.559Z route r-overview visit=Observed fails=1 note=local
+2026-12-23T05:29:12.092Z route r-setup visit=Observed fails=1 note=local
+2026-12-23T05:29:13.621Z route r-nightshift visit=Observed fails=1 note=local
+2026-12-23T05:29:15.158Z route r-folio visit=Observed fails=1 note=local
+2026-12-23T05:29:16.686Z route r-recovery visit=Observed fails=1 note=local
+2026-12-23T05:29:18.186Z cycle 35 done items=175 model_notes=68 elapsed_s=8 remaining_s=11328
+2026-12-23T05:34:18.206Z cycle 36 start
+2026-12-23T05:34:18.256Z route r-overview visit=Observed fails=1 note=local
+2026-12-23T05:34:19.791Z route r-setup visit=Observed fails=1 note=local
+2026-12-23T05:34:21.525Z route r-nightshift visit=Observed fails=1 note=local
+2026-12-23T05:34:23.059Z route r-folio visit=Observed fails=1 note=local
+2026-12-23T05:34:24.585Z route r-recovery visit=Observed fails=1 note=local
+2026-12-23T05:34:28.121Z omega run ok=false exit=1
+2026-12-23T05:34:32.187Z tirion attempt task-r-setup-12 ok=false exit=1
+2026-12-23T05:34:32.201Z cycle 36 done items=180 model_notes=68 elapsed_s=14 remaining_s=11014
+2026-12-23T05:39:32.246Z cycle 37 start
+2026-12-23T05:39:32.624Z route r-overview visit=Observed fails=1 note=local
+2026-12-23T05:39:34.174Z route r-setup visit=Observed fails=1 note=local
+2026-12-23T05:39:35.703Z route r-nightshift visit=Observed fails=1 note=local
+2026-12-23T05:39:37.232Z route r-folio visit=Observed fails=1 note=local
+2026-12-23T05:39:38.760Z route r-recovery visit=Observed fails=1 note=local
+2026-12-23T05:39:40.260Z cycle 37 done items=185 model_notes=68 elapsed_s=8 remaining_s=10705
+2026-12-23T05:44:40.290Z cycle 38 start
+2026-12-23T05:44:40.344Z route r-overview visit=Observed fails=1 note=local
+2026-12-23T05:44:41.876Z route r-setup visit=Observed fails=1 note=local
+2026-12-23T05:44:43.415Z route r-nightshift visit=Observed fails=1 note=local
+2026-12-23T05:44:44.943Z route r-folio visit=Observed fails=1 note=local
+2026-12-23T05:44:46.472Z route r-recovery visit=Observed fails=1 note=local
+2026-12-23T05:44:47.973Z cycle 38 done items=190 model_notes=68 elapsed_s=8 remaining_s=10398
+2026-12-23T05:49:47.995Z cycle 39 start
+2026-12-23T05:49:48.116Z route r-overview visit=Observed fails=1 note=local
+2026-12-23T05:49:49.653Z route r-setup visit=Observed fails=1 note=local
+2026-12-23T05:49:51.186Z route r-nightshift visit=Observed fails=1 note=local
+2026-12-23T05:49:52.712Z route r-folio visit=Observed fails=1 note=local
+2026-12-23T05:49:54.240Z route r-recovery visit=Observed fails=1 note=local
+2026-12-23T05:50:02.468Z tirion attempt task-r-nightshift-13 ok=false exit=1
+2026-12-23T05:50:02.518Z cycle 39 done items=195 model_notes=68 elapsed_s=15 remaining_s=10083
+2026-12-23T05:55:02.592Z cycle 40 start
+2026-12-23T05:55:03.062Z route r-overview visit=Observed fails=1 note=model
+2026-12-23T05:55:04.607Z route r-setup visit=Observed fails=1 note=local
+2026-12-23T05:55:06.149Z route r-nightshift visit=Observed fails=1 note=local
+2026-12-23T05:55:07.679Z route r-folio visit=Observed fails=1 note=local
+2026-12-23T05:55:09.223Z route r-recovery visit=Observed fails=1 note=local
+2026-12-23T05:55:13.100Z omega run ok=false exit=1
+2026-12-23T05:55:13.122Z cycle 40 done items=200 model_notes=69 elapsed_s=11 remaining_s=9773
+2026-12-23T06:00:13.159Z cycle 41 start
+2026-12-23T06:00:13.406Z route r-overview visit=Observed fails=1 note=local
+2026-12-23T06:00:14.951Z route r-setup visit=Observed fails=1 note=local
+2026-12-23T06:00:16.496Z route r-nightshift visit=Observed fails=1 note=local
+2026-12-23T06:00:18.029Z route r-folio visit=Observed fails=1 note=local
+2026-12-23T06:00:19.559Z route r-recovery visit=Observed fails=1 note=local
+2026-12-23T06:00:21.059Z cycle 41 done items=205 model_notes=69 elapsed_s=8 remaining_s=9465
+2026-12-23T06:05:21.140Z cycle 42 start
+2026-12-23T06:05:22.802Z route r-overview visit=Observed fails=1 note=local
+2026-12-23T06:05:24.368Z route r-setup visit=Observed fails=1 note=local
+2026-12-23T06:05:25.911Z route r-nightshift visit=Observed fails=1 note=local
+2026-12-23T06:05:27.444Z route r-folio visit=Observed fails=1 note=local
+2026-12-23T06:05:28.974Z route r-recovery visit=Observed fails=1 note=local
+2026-12-23T06:05:52.791Z tirion attempt task-r-folio-14 ok=false exit=1
+2026-12-23T06:05:53.029Z cycle 42 done items=210 model_notes=69 elapsed_s=32 remaining_s=9133
+2026-12-23T06:10:53.111Z cycle 43 start
+2026-12-23T06:10:53.945Z route r-overview visit=Observed fails=1 note=model
+2026-12-23T06:10:55.500Z route r-setup visit=Observed fails=1 note=local
+2026-12-23T06:10:57.049Z route r-nightshift visit=Observed fails=1 note=local
+2026-12-23T06:10:58.577Z route r-folio visit=Observed fails=1 note=local
+2026-12-23T06:11:00.112Z route r-recovery visit=Observed fails=1 note=local
+2026-12-23T06:11:01.614Z cycle 43 done items=215 model_notes=70 elapsed_s=9 remaining_s=8824
+2026-12-23T06:16:01.660Z cycle 44 start
+2026-12-23T06:16:02.860Z route r-overview visit=Observed fails=1 note=local
+2026-12-23T06:16:04.422Z route r-setup visit=Observed fails=1 note=local
+2026-12-23T06:16:05.970Z route r-nightshift visit=Observed fails=1 note=local
+2026-12-23T06:16:07.509Z route r-folio visit=Observed fails=1 note=local
+2026-12-23T06:16:09.048Z route r-recovery visit=Observed fails=1 note=local
+2026-12-23T06:16:13.500Z omega run ok=false exit=1
+2026-12-23T06:16:13.504Z cycle 44 done items=220 model_notes=70 elapsed_s=12 remaining_s=8512
+2026-12-23T06:21:13.603Z cycle 45 start
+2026-12-23T06:21:15.183Z route r-overview visit=Observed fails=1 note=local
+2026-12-23T06:21:16.738Z route r-setup visit=Observed fails=1 note=local
+2026-12-23T06:21:18.307Z route r-nightshift visit=Observed fails=1 note=local
+2026-12-23T06:21:19.840Z route r-folio visit=Observed fails=1 note=local
+2026-12-23T06:21:21.372Z route r-recovery visit=Observed fails=1 note=local
+2026-12-23T06:21:32.704Z tirion attempt task-r-recovery-15 ok=false exit=1
+2026-12-23T06:21:33.136Z cycle 45 done items=225 model_notes=70 elapsed_s=20 remaining_s=8193
+2026-12-23T06:26:33.211Z cycle 46 start
+2026-12-23T06:26:34.293Z route r-overview visit=Observed fails=1 note=model
+2026-12-23T06:26:35.875Z route r-setup visit=Observed fails=1 note=local
+2026-12-23T06:26:37.415Z route r-nightshift visit=Observed fails=1 note=local
+2026-12-23T06:26:38.943Z route r-folio visit=Observed fails=1 note=local
+2026-12-23T06:26:40.474Z route r-recovery visit=Observed fails=1 note=local
+2026-12-23T06:26:41.974Z cycle 46 done items=230 model_notes=71 elapsed_s=9 remaining_s=7884
+2026-12-23T06:31:42.016Z cycle 47 start
+2026-12-23T06:31:43.000Z route r-overview visit=Observed fails=1 note=local
+2026-12-23T06:31:44.573Z route r-setup visit=Observed fails=1 note=local
+2026-12-23T06:31:46.114Z route r-nightshift visit=Observed fails=1 note=local
+2026-12-23T06:31:47.650Z route r-folio visit=Observed fails=1 note=local
+2026-12-23T06:31:49.189Z route r-recovery visit=Observed fails=1 note=local
+2026-12-23T06:31:50.690Z cycle 47 done items=235 model_notes=71 elapsed_s=9 remaining_s=7575
+2026-12-23T06:36:50.702Z cycle 48 start
+2026-12-23T06:36:50.755Z route r-overview visit=Observed fails=1 note=local
+2026-12-23T06:36:52.293Z route r-setup visit=Observed fails=1 note=local
+2026-12-23T06:36:53.831Z route r-nightshift visit=Observed fails=1 note=local
+2026-12-23T06:36:55.361Z route r-folio visit=Observed fails=1 note=local
+2026-12-23T06:36:56.892Z route r-recovery visit=Observed fails=1 note=local
+2026-12-23T06:37:00.189Z omega run ok=false exit=1
+2026-12-23T06:37:10.336Z tirion attempt task-r-overview-16 ok=false exit=1
+2026-12-23T06:37:10.471Z cycle 48 done items=240 model_notes=71 elapsed_s=20 remaining_s=7255
+2026-12-23T06:42:10.560Z cycle 49 start
+2026-12-23T06:42:11.704Z route r-overview visit=Observed fails=1 note=model
+2026-12-23T06:42:13.262Z route r-setup visit=Observed fails=1 note=local
+2026-12-23T06:42:14.800Z route r-nightshift visit=Observed fails=1 note=local
+2026-12-23T06:42:16.334Z route r-folio visit=Observed fails=1 note=local
+2026-12-23T06:42:17.869Z route r-recovery visit=Observed fails=1 note=local
+2026-12-23T06:42:19.369Z cycle 49 done items=245 model_notes=72 elapsed_s=9 remaining_s=6946
+2026-12-23T06:47:19.408Z cycle 50 start
+2026-12-23T06:47:19.463Z route r-overview visit=Observed fails=1 note=local
+2026-12-23T06:47:20.994Z route r-setup visit=Observed fails=1 note=local
+2026-12-23T06:47:22.523Z route r-nightshift visit=Observed fails=1 note=local
+2026-12-23T06:47:24.056Z route r-folio visit=Observed fails=1 note=local
+2026-12-23T06:47:25.584Z route r-recovery visit=Observed fails=1 note=local
+2026-12-23T06:47:27.084Z cycle 50 done items=250 model_notes=72 elapsed_s=8 remaining_s=6639
+2026-12-23T06:52:27.131Z cycle 51 start
+2026-12-23T06:52:28.019Z route r-overview visit=Observed fails=1 note=local
+2026-12-23T06:52:29.562Z route r-setup visit=Observed fails=1 note=local
+2026-12-23T06:52:31.093Z route r-nightshift visit=Observed fails=1 note=local
+2026-12-23T06:52:32.630Z route r-folio visit=Observed fails=1 note=local
+2026-12-23T06:52:34.178Z route r-recovery visit=Observed fails=1 note=local
+2026-12-23T06:52:55.349Z tirion attempt task-r-setup-17 ok=false exit=1
+2026-12-23T06:52:55.486Z cycle 51 done items=255 model_notes=72 elapsed_s=28 remaining_s=6310
+2026-12-23T06:57:55.585Z cycle 52 start
+2026-12-23T06:57:56.632Z route r-overview visit=Observed fails=1 note=local
+2026-12-23T06:57:58.164Z route r-setup visit=Observed fails=1 note=local
+2026-12-23T06:57:59.695Z route r-nightshift visit=Observed fails=1 note=local
+2026-12-23T06:58:01.235Z route r-folio visit=Observed fails=1 note=local
+2026-12-23T06:58:02.764Z route r-recovery visit=Observed fails=1 note=local
+2026-12-23T06:58:06.265Z omega run ok=false exit=1
+2026-12-23T06:58:06.267Z cycle 52 done items=260 model_notes=72 elapsed_s=11 remaining_s=5999
+2026-12-23T07:03:06.301Z cycle 53 start
+2026-12-23T07:03:06.362Z route r-overview visit=Observed fails=1 note=local
+2026-12-23T07:03:07.899Z route r-setup visit=Observed fails=1 note=local
+2026-12-23T07:03:09.437Z route r-nightshift visit=Observed fails=1 note=local
+2026-12-23T07:03:10.971Z route r-folio visit=Observed fails=1 note=local
+2026-12-23T07:03:12.508Z route r-recovery visit=Observed fails=1 note=local
+2026-12-23T07:03:14.008Z cycle 53 done items=265 model_notes=72 elapsed_s=8 remaining_s=5692
+2026-12-23T07:08:14.047Z cycle 54 start
+2026-12-23T07:08:14.099Z route r-overview visit=Observed fails=1 note=local
+2026-12-23T07:08:15.633Z route r-setup visit=Observed fails=1 note=local
+2026-12-23T07:08:17.162Z route r-nightshift visit=Observed fails=1 note=local
+2026-12-23T07:08:18.691Z route r-folio visit=Observed fails=1 note=local
+2026-12-23T07:08:20.223Z route r-recovery visit=Observed fails=1 note=local
+2026-12-23T07:08:40.595Z tirion attempt task-r-nightshift-18 ok=false exit=1
+2026-12-23T07:08:40.873Z cycle 54 done items=270 model_notes=72 elapsed_s=27 remaining_s=5365
+2026-12-23T07:13:40.943Z cycle 55 start
+2026-12-23T07:13:42.385Z route r-overview visit=Observed fails=1 note=model
+2026-12-23T07:13:43.949Z route r-setup visit=Observed fails=1 note=local
+2026-12-23T07:13:45.503Z route r-nightshift visit=Observed fails=1 note=local
+2026-12-23T07:13:47.037Z route r-folio visit=Observed fails=1 note=local
+2026-12-23T07:13:48.564Z route r-recovery visit=Observed fails=1 note=local
+2026-12-23T07:13:50.065Z cycle 55 done items=275 model_notes=73 elapsed_s=9 remaining_s=5056
+2026-12-23T07:18:50.106Z cycle 56 start
+2026-12-23T07:18:50.165Z route r-overview visit=Observed fails=1 note=local
+2026-12-23T07:18:51.701Z route r-setup visit=Observed fails=1 note=local
+2026-12-23T07:18:53.232Z route r-nightshift visit=Observed fails=1 note=local
+2026-12-23T07:18:54.768Z route r-folio visit=Observed fails=1 note=local
+2026-12-23T07:18:56.302Z route r-recovery visit=Observed fails=1 note=local
+2026-12-23T07:19:08.653Z omega run ok=false exit=1
+2026-12-23T07:19:08.694Z cycle 56 done items=280 model_notes=73 elapsed_s=19 remaining_s=4737
+2026-12-23T07:24:08.766Z cycle 57 start
+2026-12-23T07:24:08.827Z route r-overview visit=Observed fails=1 note=local
+2026-12-23T07:24:10.366Z route r-setup visit=Observed fails=1 note=local
+2026-12-23T07:24:11.905Z route r-nightshift visit=Observed fails=1 note=local
+2026-12-23T07:24:13.439Z route r-folio visit=Observed fails=1 note=local
+2026-12-23T07:24:14.969Z route r-recovery visit=Observed fails=1 note=local
+2026-12-23T07:24:26.166Z tirion attempt task-r-folio-19 ok=false exit=1
+2026-12-23T07:24:26.418Z cycle 57 done items=285 model_notes=73 elapsed_s=18 remaining_s=4419
+2026-12-23T07:29:26.440Z cycle 58 start
+2026-12-23T07:29:27.490Z route r-overview visit=Observed fails=1 note=model
+2026-12-23T07:29:29.062Z route r-setup visit=Observed fails=1 note=local
+2026-12-23T07:29:30.610Z route r-nightshift visit=Observed fails=1 note=local
+2026-12-23T07:29:32.148Z route r-folio visit=Observed fails=1 note=local
+2026-12-23T07:29:33.687Z route r-recovery visit=Observed fails=1 note=local
+2026-12-23T07:29:35.188Z cycle 58 done items=290 model_notes=74 elapsed_s=9 remaining_s=4111
+2026-12-23T07:34:35.190Z cycle 59 start
+2026-12-23T07:34:35.267Z route r-overview visit=Observed fails=1 note=local
+2026-12-23T07:34:36.807Z route r-setup visit=Observed fails=1 note=local
+2026-12-23T07:34:38.345Z route r-nightshift visit=Observed fails=1 note=local
+2026-12-23T07:34:39.882Z route r-folio visit=Observed fails=1 note=local
+2026-12-23T07:34:41.416Z route r-recovery visit=Observed fails=1 note=local
+2026-12-23T07:34:42.917Z cycle 59 done items=295 model_notes=74 elapsed_s=8 remaining_s=3803
+2026-12-23T07:39:42.931Z cycle 60 start
+2026-12-23T07:39:42.982Z route r-overview visit=Observed fails=1 note=local
+2026-12-23T07:39:44.518Z route r-setup visit=Observed fails=1 note=local
+2026-12-23T07:39:46.063Z route r-nightshift visit=Observed fails=1 note=local
+2026-12-23T07:39:47.595Z route r-folio visit=Observed fails=1 note=local
+2026-12-23T07:39:49.132Z route r-recovery visit=Observed fails=1 note=local
+2026-12-23T07:39:52.621Z omega run ok=false exit=1
+2026-12-23T07:39:56.328Z tirion attempt task-r-recovery-20 ok=false exit=1
+2026-12-23T07:39:56.341Z cycle 60 done items=300 model_notes=74 elapsed_s=13 remaining_s=3489
+2026-12-23T07:44:56.428Z cycle 61 start
+2026-12-23T07:44:58.222Z route r-overview visit=Observed fails=1 note=local
+2026-12-23T07:44:59.793Z route r-setup visit=Observed fails=1 note=local
+2026-12-23T07:45:01.337Z route r-nightshift visit=Observed fails=1 note=local
+2026-12-23T07:45:02.878Z route r-folio visit=Observed fails=1 note=local
+2026-12-23T07:45:04.435Z route r-recovery visit=Observed fails=1 note=local
+2026-12-23T07:45:05.936Z cycle 61 done items=305 model_notes=74 elapsed_s=10 remaining_s=3180
+2026-12-23T07:50:05.975Z cycle 62 start
+2026-12-23T07:50:06.034Z route r-overview visit=Observed fails=1 note=local
+2026-12-23T07:50:07.572Z route r-setup visit=Observed fails=1 note=local
+2026-12-23T07:50:09.109Z route r-nightshift visit=Observed fails=1 note=local
+2026-12-23T07:50:10.644Z route r-folio visit=Observed fails=1 note=local
+2026-12-23T07:50:12.185Z route r-recovery visit=Observed fails=1 note=local
+2026-12-23T07:50:13.685Z cycle 62 done items=310 model_notes=74 elapsed_s=8 remaining_s=2872
+2026-12-23T07:55:13.717Z cycle 63 start
+2026-12-23T07:55:13.784Z route r-overview visit=Observed fails=1 note=local
+2026-12-23T07:55:15.325Z route r-setup visit=Observed fails=1 note=local
+2026-12-23T07:55:16.864Z route r-nightshift visit=Observed fails=1 note=local
+2026-12-23T07:55:18.406Z route r-folio visit=Observed fails=1 note=local
+2026-12-23T07:55:19.948Z route r-recovery visit=Observed fails=1 note=local
+2026-12-23T07:55:25.441Z tirion attempt task-r-overview-21 ok=false exit=1
+2026-12-23T07:55:25.451Z cycle 63 done items=315 model_notes=74 elapsed_s=12 remaining_s=2560
+2026-12-23T08:00:25.506Z cycle 64 start
+2026-12-23T08:00:26.458Z route r-overview visit=Observed fails=1 note=model
+2026-12-23T08:00:28.009Z route r-setup visit=Observed fails=1 note=local
+2026-12-23T08:00:29.545Z route r-nightshift visit=Observed fails=1 note=local
+2026-12-23T08:00:31.086Z route r-folio visit=Observed fails=1 note=local
+2026-12-23T08:00:32.626Z route r-recovery visit=Observed fails=1 note=local
+2026-12-23T08:00:36.134Z omega run ok=false exit=1
+2026-12-23T08:00:36.148Z cycle 64 done items=320 model_notes=75 elapsed_s=11 remaining_s=2250
+2026-12-23T08:05:36.196Z cycle 65 start
+2026-12-23T08:05:36.272Z route r-overview visit=Observed fails=1 note=local
+2026-12-23T08:05:37.819Z route r-setup visit=Observed fails=1 note=local
+2026-12-23T08:05:39.359Z route r-nightshift visit=Observed fails=1 note=local
+2026-12-23T08:05:40.900Z route r-folio visit=Observed fails=1 note=local
+2026-12-23T08:05:42.443Z route r-recovery visit=Observed fails=1 note=local
+2026-12-23T08:05:43.943Z cycle 65 done items=325 model_notes=75 elapsed_s=8 remaining_s=1942
+2026-12-23T08:10:43.976Z cycle 66 start
+2026-12-23T08:10:44.036Z route r-overview visit=Observed fails=1 note=local
+2026-12-23T08:10:45.576Z route r-setup visit=Observed fails=1 note=local
+2026-12-23T08:10:47.109Z route r-nightshift visit=Observed fails=1 note=local
+2026-12-23T08:10:48.642Z route r-folio visit=Observed fails=1 note=local
+2026-12-23T08:10:50.182Z route r-recovery visit=Observed fails=1 note=local
+2026-12-23T08:10:57.489Z tirion attempt task-r-setup-22 ok=false exit=1
+2026-12-23T08:10:57.533Z cycle 66 done items=330 model_notes=75 elapsed_s=14 remaining_s=1628
+2026-12-23T08:15:57.590Z cycle 67 start
+2026-12-23T08:15:58.564Z route r-overview visit=Observed fails=1 note=local
+2026-12-23T08:16:00.119Z route r-setup visit=Observed fails=1 note=local
+2026-12-23T08:16:01.701Z route r-nightshift visit=Observed fails=1 note=local
+2026-12-23T08:16:03.238Z route r-folio visit=Observed fails=1 note=local
+2026-12-23T08:16:04.773Z route r-recovery visit=Observed fails=1 note=local
+2026-12-23T08:16:06.274Z cycle 67 done items=335 model_notes=75 elapsed_s=9 remaining_s=1319
+2026-12-23T08:21:06.376Z cycle 68 start
+2026-12-23T08:21:07.158Z route r-overview visit=Observed fails=1 note=local
+2026-12-23T08:21:08.703Z route r-setup visit=Observed fails=1 note=local
+2026-12-23T08:21:10.258Z route r-nightshift visit=Observed fails=1 note=local
+2026-12-23T08:21:11.804Z route r-folio visit=Observed fails=1 note=local
+2026-12-23T08:21:13.339Z route r-recovery visit=Observed fails=1 note=local
+2026-12-23T08:21:25.150Z omega run ok=false exit=1
+2026-12-23T08:21:25.162Z cycle 68 done items=340 model_notes=75 elapsed_s=19 remaining_s=1001
+2026-12-23T08:26:25.216Z cycle 69 start
+2026-12-23T08:26:25.278Z route r-overview visit=Observed fails=1 note=local
+2026-12-23T08:26:26.818Z route r-setup visit=Observed fails=1 note=local
+2026-12-23T08:26:28.372Z route r-nightshift visit=Observed fails=1 note=local
+2026-12-23T08:26:29.902Z route r-folio visit=Observed fails=1 note=local
+2026-12-23T08:26:31.436Z route r-recovery visit=Observed fails=1 note=local
+2026-12-23T08:26:41.954Z tirion attempt task-r-nightshift-23 ok=false exit=1
+2026-12-23T08:26:41.984Z cycle 69 done items=345 model_notes=75 elapsed_s=17 remaining_s=684
+2026-12-23T08:31:42.078Z cycle 70 start
+2026-12-23T08:31:42.728Z route r-overview visit=Observed fails=1 note=model
+2026-12-23T08:31:44.276Z route r-setup visit=Observed fails=1 note=local
+2026-12-23T08:31:45.815Z route r-nightshift visit=Observed fails=1 note=local
+2026-12-23T08:31:47.351Z route r-folio visit=Observed fails=1 note=local
+2026-12-23T08:31:48.889Z route r-recovery visit=Observed fails=1 note=local
+2026-12-23T08:31:50.389Z cycle 70 done items=350 model_notes=76 elapsed_s=8 remaining_s=375
+2026-12-23T08:36:50.418Z cycle 71 start
+2026-12-23T08:36:50.581Z route r-overview visit=Observed fails=1 note=local
+2026-12-23T08:36:52.120Z route r-setup visit=Observed fails=1 note=local
+2026-12-23T08:36:53.663Z route r-nightshift visit=Observed fails=1 note=local
+2026-12-23T08:36:55.197Z route r-folio visit=Observed fails=1 note=local
+2026-12-23T08:36:56.730Z route r-recovery visit=Observed fails=1 note=local
+2026-12-23T08:36:58.230Z cycle 71 done items=355 model_notes=76 elapsed_s=8 remaining_s=67
+2026-12-23T08:38:00.726Z cycle 72 start
+2026-12-23T08:38:00.782Z route r-overview visit=Observed fails=1 note=local
+2026-12-23T08:38:02.320Z route r-setup visit=Observed fails=1 note=local
+2026-12-23T08:38:03.858Z route r-nightshift visit=Observed fails=1 note=local
+2026-12-23T08:38:05.395Z route r-folio visit=Observed fails=1 note=local
+2026-12-23T08:38:06.948Z route r-recovery visit=Observed fails=1 note=local
+2026-12-23T08:38:19.293Z omega run ok=false exit=1
+2026-12-23T08:38:34.654Z tirion attempt task-r-folio-24 ok=false exit=1
+2026-12-23T08:38:34.860Z cycle 72 done items=360 model_notes=76 elapsed_s=34 remaining_s=-29
+2026-12-23T08:38:34.970Z driver done runId=run-20261223023604-faa7 cycles=72 patrols=360
