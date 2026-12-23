@@ -31,7 +31,7 @@ pnpm build      # production web build
 pnpm nightshift # six-hour unattended night shift on loopback
 ```
 
-Status: the core workflow is implemented and `pnpm test` passes 30 tests in 8 files, including a real pull-the-plug recovery test. The Tauri Linux shell builds and launches. The SonarQube project `dr4ken-soul_Cue` is public with gate OK, and the deployed app at https://cautio-nine.vercel.app verifies the Groq provider and Sonar gate at `/api/provider` and `/api/sonar-status`. The six-hour unattended night shift (`pnpm nightshift`) finished at 2026-12-23T08:38:34Z with exit 0, 72 cycles, 360 route patrols and 0 errors; run logs stay in `~/.cue` and are not committed.
+Status: the core workflow is implemented and `pnpm test` passes 30 tests in 8 files, including a real pull-the-plug recovery test. The Tauri Linux shell builds and launches. The SonarQube project `dr4ken-soul_Cue` is public with gate OK, and the serverless endpoints `/api/provider` and `/api/sonar-status` verify the Groq provider and Sonar gate on the deployed build. The six-hour unattended night shift (`pnpm nightshift`) finished at 2026-12-23T08:38:34Z with exit 0, 72 cycles, 360 route patrols and 0 errors; run logs stay in `~/.cue` and are not committed.
 
 Outstanding: the Tauri Windows build needs a Windows host, Tirion repairs returned 0/24 because Groq's free tier rejected the requests, and the demo video and feedback form are still to be done.
 
