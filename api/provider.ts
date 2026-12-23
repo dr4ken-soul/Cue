@@ -2,7 +2,9 @@
 // Reads MODEL_PROVIDER / GROQ_MODEL / GROQ_API_KEY from the deployment env,
 // asks Groq whether the key is accepted and whether the model exists.
 // Never returns or logs the key.
-export default async function handler(_req: any, res: any): Promise<void> {
+import type { JsonResponse } from "./_http.ts";
+
+export default async function handler(_req: unknown, res: JsonResponse): Promise<void> {
   const provider = (process.env.MODEL_PROVIDER ?? "").trim() || "none";
   const model = (process.env.GROQ_MODEL ?? "").trim() || "openai/gpt-oss-120b";
   const key = (process.env.GROQ_API_KEY ?? "").trim();

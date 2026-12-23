@@ -1,6 +1,8 @@
 // Vercel serverless function: return the SonarQube Cloud issues for the Cue
 // project so they can be fixed. Token stays server-side, never exposed.
-export default async function handler(_req: any, res: any): Promise<void> {
+import type { JsonResponse } from "./_http.ts";
+
+export default async function handler(_req: unknown, res: JsonResponse): Promise<void> {
   const token = (process.env.SONAR_TOKEN ?? "").trim();
   const project = (process.env.SONAR_PROJECT_KEY ?? "").trim();
   if (!token || !project) {

@@ -174,7 +174,7 @@ export async function tirionRepair(prompt: string, repoRoot: string, fileScope: 
         "--reasoning-effort",
         "off",
         "--max-output-tokens",
-        "1024",
+        "2048",
         "--deny-tool",
         "*",
       ],

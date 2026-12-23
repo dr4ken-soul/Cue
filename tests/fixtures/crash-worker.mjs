@@ -1,3 +1,4 @@
+/* global process, setTimeout, console */
 /**
  * Crash worker for the pull-the-plug test.
  * Durable workflow: checkpoint after every route, resume from it on restart.

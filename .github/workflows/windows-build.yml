@@ -104,19 +104,26 @@ jobs:
       - name: Launch the installed app and run the native end-to-end check
         shell: pwsh
         run: |
+          # WebView2's per-app policy turns on remote debugging for cue.exe only, for this test.
+          $key = 'HKCU:\Software\Policies\Microsoft\Edge\WebView2\AdditionalBrowserArguments'
+          New-Item -Path $key -Force | Out-Null
+          New-ItemProperty -Path $key -Name 'cue.exe' -Value '--remote-debugging-port=9222' -PropertyType String -Force | Out-Null
           $env:WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS = '--remote-debugging-port=9222'
           $app = Start-Process $env:CUE_EXE -PassThru
-          Start-Sleep -Seconds 8
+          Start-Sleep -Seconds 10
           $p = Get-Process -Id $app.Id -ErrorAction SilentlyContinue
           if (-not $p) { throw 'Cue exited right after launch' }
           "pid=$($p.Id) title=$($p.MainWindowTitle)" | Tee-Object -Append native-evidence/os.txt
-          node scripts/native-e2e.ts native-evidence
           Add-Type -AssemblyName System.Windows.Forms, System.Drawing
           $b = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds
           $bmp = New-Object System.Drawing.Bitmap $b.Width, $b.Height
           [System.Drawing.Graphics]::FromImage($bmp).CopyFromScreen($b.Location, [System.Drawing.Point]::Empty, $b.Size)
           $bmp.Save("$PWD/native-evidence/desktop.png")
-          Stop-Process -Id $app.Id
+          Get-CimInstance Win32_Process -Filter "Name='msedgewebview2.exe'" | Select-Object -First 1 -ExpandProperty CommandLine | Out-File native-evidence/webview2-cmdline.txt
+          node scripts/native-e2e.ts native-evidence
+          $code = $LASTEXITCODE
+          Stop-Process -Id $app.Id -ErrorAction SilentlyContinue
+          exit $code
 
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: always()

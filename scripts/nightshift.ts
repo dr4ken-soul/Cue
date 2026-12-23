@@ -61,6 +61,8 @@ interface Progress {
   tirionCalls: number;
   tirionOk: number;
   endAt: number;
+  /** Main heading per route, so distinct-state still compares routes after a restart. */
+  headings: Record<string, string>;
 }
 
 const RESUME_ID = arg("resume", "");
@@ -116,7 +118,7 @@ function checkpoint(): void {
     savedAt: new Date().toISOString(),
   };
   saveCheckpoint(runId, JSON.stringify(cp, null, 2) + "\n");
-  const progress: Progress = { cycles, patrols, modelNotes, omegaCalls, omegaOk, tirionCalls, tirionOk, endAt };
+  const progress: Progress = { cycles, patrols, modelNotes, omegaCalls, omegaOk, tirionCalls, tirionOk, endAt, headings: Object.fromEntries(run.headings ?? []) };
   saveRouteResults(runId, progress as unknown as Record<string, unknown>);
 }
 
@@ -163,6 +165,7 @@ async function main(): Promise<void> {
   const mode = run.renderer ? "rendered" : "http";
   if (resumed) {
     ({ cycles, patrols, modelNotes, omegaCalls, omegaOk, tirionCalls, tirionOk, endAt } = resumed);
+    run.headings = new Map(Object.entries(resumed.headings ?? {}));
     log(`driver resume runId=${runId} cycle=${cycles} completed=[${run.completedRouteIds.join(",")}] pending=[${run.pendingRouteIds.join(",")}] patrol=${mode}`);
   } else {
     log(`driver start runId=${runId} hours=${HOURS} target=${TARGET} served_by_driver=${server !== null} provider=${provider.provider}/${provider.model} patrol=${mode}`);

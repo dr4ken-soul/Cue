@@ -1,7 +1,9 @@
 // Vercel serverless function: verify the SonarQube Cloud token and project
 // gate, server-side, without ever exposing the token in the response.
 // Uses the deployment env (SONAR_TOKEN / SONAR_ORG / SONAR_PROJECT_KEY).
-export default async function handler(_req: any, res: any): Promise<void> {
+import type { JsonResponse } from "./_http.ts";
+
+export default async function handler(_req: unknown, res: JsonResponse): Promise<void> {
   const token = (process.env.SONAR_TOKEN ?? "").trim();
   const org = (process.env.SONAR_ORG ?? "").trim();
   const project = (process.env.SONAR_PROJECT_KEY ?? "").trim();
