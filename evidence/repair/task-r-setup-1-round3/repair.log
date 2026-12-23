@@ -1,0 +1,35 @@
+2026-12-23T19:18:24.114Z repair loop start base=5ce901e
+2026-12-23T19:18:31.299Z scout r-overview heading="Follow the route states, not just the first page." failing=0
+2026-12-23T19:18:31.299Z scout r-setup heading="Follow the route states, not just the first page." failing=1
+2026-12-23T19:18:31.299Z scout r-nightshift heading="Follow the route states, not just the first page." failing=1
+2026-12-23T19:18:31.299Z scout r-folio heading="Follow the route states, not just the first page." failing=1
+2026-12-23T19:18:31.299Z scout r-recovery heading="Follow the route states, not just the first page." failing=1
+2026-12-23T19:18:31.300Z triage: 4 work item(s); handing task-r-setup-1 (distinct-state) scope=src/App.tsx to Tirion
+2026-12-23T19:18:31.300Z tirion attempt 1/3
+2026-12-23T19:18:35.614Z tirion exit=0 ok=true
+2026-12-23T19:18:35.615Z review policy: only src/App.tsx changes; no hidden content added
+2026-12-23T19:18:35.688Z candidate applied in worktree on local branch cue/candidate-task-r-setup-1-1798053515615 (+41 lines)
+2026-12-23T19:18:36.692Z gate typecheck: FAIL (exit 2)
+2026-12-23T19:18:36.701Z tirion attempt 2/3 (with the previous attempt's gate failure)
+2026-12-23T19:19:29.536Z tirion exit=0 ok=true
+2026-12-23T19:19:29.538Z review policy: only src/App.tsx changes; no hidden content added
+2026-12-23T19:19:29.607Z candidate applied in worktree on local branch cue/candidate-task-r-setup-1-1798053569538 (+56 lines)
+2026-12-23T19:19:31.745Z gate typecheck: FAIL (exit 2)
+2026-12-23T19:19:31.755Z tirion attempt 3/3 (with the previous attempt's gate failure)
+2026-12-23T19:20:04.917Z tirion exit=0 ok=true
+2026-12-23T19:20:04.918Z review policy: only src/App.tsx changes; no hidden content added
+2026-12-23T19:20:04.986Z candidate applied in worktree on local branch cue/candidate-task-r-setup-1-1798053604919 (+68 lines)
+2026-12-23T19:20:07.322Z gate typecheck: pass
+2026-12-23T19:20:08.767Z gate lint: pass
+2026-12-23T19:20:11.273Z gate test: pass
+2026-12-23T19:20:14.492Z gate build: pass
+2026-12-23T19:20:18.148Z re-patrol r-overview heading="Follow the route states, not just the first page." failing=0
+2026-12-23T19:20:18.148Z re-patrol r-setup heading="Setup and manifest review" failing=0
+2026-12-23T19:20:18.148Z re-patrol r-nightshift heading="Night Shift" failing=0
+2026-12-23T19:20:18.148Z re-patrol r-folio heading="Evidence Folio / Morning Report" failing=0
+2026-12-23T19:20:18.148Z re-patrol r-recovery heading="Recovery Review" failing=0
+2026-12-23T19:20:18.148Z re-patrol: distinct-state passes on every route, no new failures
+2026-12-23T19:20:18.302Z candidate committed f215d12 on cue/candidate-task-r-setup-1-1798053604919; status awaiting human review, then the Sonar gate on promotion
+2026-12-23T19:21:20.636Z review: approved by Claude Code (operator, on the repository owner's instruction)
+2026-12-23T19:21:22.654Z promoted 5f40915 to main; waiting for SonarQube Cloud to analyse this commit
+2026-12-23T19:22:04.073Z sonar gate on 5f40915: OK (analysed 2026-12-23T19:21:27+0000)

@@ -1,0 +1,17 @@
+2026-12-23T19:17:33.879Z repair loop start base=5ce901e
+2026-12-23T19:17:40.744Z scout r-overview heading="Follow the route states, not just the first page." failing=0
+2026-12-23T19:17:40.744Z scout r-setup heading="Follow the route states, not just the first page." failing=1
+2026-12-23T19:17:40.744Z scout r-nightshift heading="Follow the route states, not just the first page." failing=1
+2026-12-23T19:17:40.744Z scout r-folio heading="Follow the route states, not just the first page." failing=1
+2026-12-23T19:17:40.744Z scout r-recovery heading="Follow the route states, not just the first page." failing=1
+2026-12-23T19:17:40.744Z triage: 4 work item(s); handing task-r-setup-1 (distinct-state) scope=src/App.tsx to Tirion
+2026-12-23T19:17:40.745Z tirion attempt 1/2
+2026-12-23T19:17:43.227Z tirion exit=0 ok=true
+2026-12-23T19:17:43.229Z review policy: only src/App.tsx changes; no hidden content added
+2026-12-23T19:17:43.321Z candidate applied in worktree on local branch cue/candidate-task-r-setup-1-1798053463229 (+47 lines)
+2026-12-23T19:17:44.286Z gate typecheck: FAIL (exit 2)
+2026-12-23T19:17:44.295Z tirion attempt 2/2
+2026-12-23T19:18:01.327Z tirion exit=0 ok=true
+2026-12-23T19:18:01.329Z review policy: only src/App.tsx changes; no hidden content added
+2026-12-23T19:18:01.403Z candidate applied in worktree on local branch cue/candidate-task-r-setup-1-1798053481329 (+67 lines)
+2026-12-23T19:18:03.442Z gate typecheck: FAIL (exit 2)

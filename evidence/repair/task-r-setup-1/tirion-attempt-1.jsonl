@@ -1,2 +1,515 @@
-{"type":"stream_header","data":{"schema_version":1,"permission_mode":"allow-and-record","capabilities":["text_delta","reasoning_delta","tool_events","approval_events","interaction_declined_events","warning_events","cache_waste_details","mcp_status_events","background_drain_events","background_drain_details","todo_list_events","command_events","provider_retry","gateway_response_diagnostics","pricing_status","provider_retry_historical","provider_retry_protocol_fallback","provider_retry_refusal","turn_routed","sandbox_warning","recovery_events","service_recovery_events","subagent_events","subagent_tool_execution_signature","effective_configuration","cost","turn_timing_opt_in","context_compaction_events","steers_deferred","terminal_event"]},"ts_unix_ms":1798053293199}
-{"type":"failed","data":{"message":"Choose primary credentials in this Provider profile's Authentication settings","session_cost":null,"outcome":{"status":"failed"}},"ts_unix_ms":1798053293202}
+{"type":"stream_header","data":{"schema_version":1,"session_id":"sess_7f4161786dbcb7bb","provider":"groq","model":"openai/gpt-oss-120b","permission_mode":"allow-and-record","session_mode":"ask","effective_configuration":{"requested_provider":"groq","provider_profile":"groq","requested_model":"openai/gpt-oss-120b","served_identity_unavailable_reason":"not_available_before_first_provider_response","wire_protocol":"open_ai_chat_completions","sampling":{"requested":{},"effective":{}},"reasoning":{"requested_effort":"none","effective_effort":"low","summary":"auto","display_reasoning":true},"limits":{"raw_context_window_tokens":131072,"effective_input_window_tokens":112518,"context_limit_source":"provider live","context_limit_confidence":"exact","requested_output_tokens":2048,"effective_output_tokens":2048,"model_output_limit_tokens":65536,"output_limit_source":"provider live","output_limit_confidence":"exact"},"restrictions":{"deny_tools":["*"],"no_subagents":true,"no_memory_auto_save":true,"offline":false,"output_schema_required":false}},"capabilities":["text_delta","reasoning_delta","tool_events","approval_events","interaction_declined_events","warning_events","cache_waste_details","mcp_status_events","background_drain_events","background_drain_details","todo_list_events","command_events","provider_retry","gateway_response_diagnostics","pricing_status","provider_retry_historical","provider_retry_protocol_fallback","provider_retry_refusal","turn_routed","sandbox_warning","recovery_events","service_recovery_events","subagent_events","subagent_tool_execution_signature","effective_configuration","cost","turn_timing_opt_in","context_compaction_events","session_usage_outcome","steers_deferred","run_outcome","terminal_event"]},"ts_unix_ms":1798051954015}
+{"type":"effective_restrictions","data":{"allow_patterns":[],"deny_patterns":["*"],"unmatched_allow":[],"unmatched_deny":[],"max_model_requests":null,"max_output_tokens":2048,"no_subagents":true,"no_memory_auto_save":true},"ts_unix_ms":1798051954016}
+{"type":"accepted","ts_unix_ms":1798051954018}
+{"type":"sandbox_warning","data":"Ask mode can't keep your workspace read-only here: this machine has no working sandbox. Full access refuses commands that may change your files. Other access levels ask you or refuse the command if nobody can answer.","ts_unix_ms":1798051954038}
+{"type":"pricing_status","data":{"status":{"provider":"groq","providerProfile":"groq","model":"openai/gpt-oss-120b","pricing":{"origin":"provider_reported","estimateOnly":false,"accountingUnavailable":false},"referenceInputUsdMicrosPerMtok":330000,"referenceOutputUsdMicrosPerMtok":710000,"accountingAvailable":true,"pinRateConfigPath":["base_model_facts","groq:openai/gpt-oss-120b"]}},"ts_unix_ms":1798051954068}
+{"type":"started","ts_unix_ms":1798051954561}
+{"type":"reasoning_delta","data":"User ","ts_unix_ms":1798051954710}
+{"type":"reasoning_delta","data":"wants ","ts_unix_ms":1798051954714}
+{"type":"reasoning_delta","data":"updated ","ts_unix_ms":1798051954717}
+{"type":"reasoning_delta","data":"src/App.tsx ","ts_unix_ms":1798051954719}
+{"type":"reasoning_delta","data":"with ","ts_unix_ms":1798051954719}
+{"type":"reasoning_delta","data":"routing ","ts_unix_ms":1798051954719}
+{"type":"reasoning_delta","data":"based ","ts_unix_ms":1798051954719}
+{"type":"reasoning_delta","data":"on ","ts_unix_ms":1798051954719}
+{"type":"reasoning_delta","data":"URL. ","ts_unix_ms":1798051954723}
+{"type":"reasoning_delta","data":"Need ","ts_unix_ms":1798051954730}
+{"type":"reasoning_delta","data":"to ","ts_unix_ms":1798051954730}
+{"type":"reasoning_delta","data":"implement ","ts_unix_ms":1798051954735}
+{"type":"reasoning_delta","data":"location ","ts_unix_ms":1798051954735}
+{"type":"reasoning_delta","data":"handling. ","ts_unix_ms":1798051954739}
+{"type":"reasoning_delta","data":"Likely ","ts_unix_ms":1798051954741}
+{"type":"reasoning_delta","data":"use ","ts_unix_ms":1798051954750}
+{"type":"reasoning_delta","data":"window.history ","ts_unix_ms":1798051954750}
+{"type":"reasoning_delta","data":"and ","ts_unix_ms":1798051954753}
+{"type":"reasoning_delta","data":"popstate. ","ts_unix_ms":1798051954757}
+{"type":"reasoning_delta","data":"Add ","ts_unix_ms":1798051954759}
+{"type":"reasoning_delta","data":"effect ","ts_unix_ms":1798051954767}
+{"type":"reasoning_delta","data":"to ","ts_unix_ms":1798051954768}
+{"type":"reasoning_delta","data":"sync ","ts_unix_ms":1798051954777}
+{"type":"reasoning_delta","data":"state.surface ","ts_unix_ms":1798051954777}
+{"type":"reasoning_delta","data":"with ","ts_unix_ms":1798051954779}
+{"type":"reasoning_delta","data":"path, ","ts_unix_ms":1798051954779}
+{"type":"reasoning_delta","data":"and ","ts_unix_ms":1798051954783}
+{"type":"reasoning_delta","data":"navigation ","ts_unix_ms":1798051954788}
+{"type":"reasoning_delta","data":"updates ","ts_unix_ms":1798051954800}
+{"type":"reasoning_delta","data":"URL.\n\n","ts_unix_ms":1798051954801}
+{"type":"reasoning_delta","data":"Implement ","ts_unix_ms":1798051954805}
+{"type":"reasoning_delta","data":"map: ","ts_unix_ms":1798051954811}
+{"type":"reasoning_delta","data":"\"/\" ","ts_unix_ms":1798051954811}
+{"type":"reasoning_delta","data":"=> ","ts_unix_ms":1798051954814}
+{"type":"reasoning_delta","data":"\"welcome\"? ","ts_unix_ms":1798051954814}
+{"type":"reasoning_delta","data":"Actually ","ts_unix_ms":1798051954819}
+{"type":"reasoning_delta","data":"overview ","ts_unix_ms":1798051954820}
+{"type":"reasoning_delta","data":"is ","ts_unix_ms":1798051954820}
+{"type":"reasoning_delta","data":"default ","ts_unix_ms":1798051954826}
+{"type":"reasoning_delta","data":"first ","ts_unix_ms":1798051954829}
+{"type":"reasoning_delta","data":"screen ","ts_unix_ms":1798051954830}
+{"type":"reasoning_delta","data":"maybe ","ts_unix_ms":1798051954835}
+{"type":"reasoning_delta","data":"\"welcome\"? ","ts_unix_ms":1798051954838}
+{"type":"reasoning_delta","data":"In ","ts_unix_ms":1798051954838}
+{"type":"reasoning_delta","data":"original, ","ts_unix_ms":1798051954843}
+{"type":"reasoning_delta","data":"welcome ","ts_unix_ms":1798051954844}
+{"type":"reasoning_delta","data":"is ","ts_unix_ms":1798051954850}
+{"type":"reasoning_delta","data":"initial. ","ts_unix_ms":1798051954850}
+{"type":"reasoning_delta","data":"So ","ts_unix_ms":1798051954853}
+{"type":"reasoning_delta","data":"map ","ts_unix_ms":1798051954875}
+{"type":"reasoning_delta","data":"\"/\" ","ts_unix_ms":1798051954875}
+{"type":"reasoning_delta","data":"to ","ts_unix_ms":1798051954880}
+{"type":"reasoning_delta","data":"welcome. ","ts_unix_ms":1798051954885}
+{"type":"reasoning_delta","data":"Others: ","ts_unix_ms":1798051954895}
+{"type":"reasoning_delta","data":"\"setup\",\"nightshift\",\"folio\",\"recovery\". ","ts_unix_ms":1798051954895}
+{"type":"reasoning_delta","data":"Also ","ts_unix_ms":1798051954895}
+{"type":"reasoning_delta","data":"unknown ","ts_unix_ms":1798051954895}
+{"type":"reasoning_delta","data":"paths ","ts_unix_ms":1798051954896}
+{"type":"reasoning_delta","data":"map ","ts_unix_ms":1798051954904}
+{"type":"reasoning_delta","data":"to ","ts_unix_ms":1798051954904}
+{"type":"reasoning_delta","data":"welcome.\n\n","ts_unix_ms":1798051954904}
+{"type":"reasoning_delta","data":"Implement ","ts_unix_ms":1798051954904}
+{"type":"reasoning_delta","data":"useEffect ","ts_unix_ms":1798051954916}
+{"type":"reasoning_delta","data":"to ","ts_unix_ms":1798051954916}
+{"type":"reasoning_delta","data":"listen ","ts_unix_ms":1798051954916}
+{"type":"reasoning_delta","data":"popstate ","ts_unix_ms":1798051954917}
+{"type":"reasoning_delta","data":"and ","ts_unix_ms":1798051954917}
+{"type":"reasoning_delta","data":"dispatch ","ts_unix_ms":1798051954917}
+{"type":"reasoning_delta","data":"go ","ts_unix_ms":1798051954917}
+{"type":"reasoning_delta","data":"accordingly. ","ts_unix_ms":1798051954917}
+{"type":"reasoning_delta","data":"Also ","ts_unix_ms":1798051954917}
+{"type":"reasoning_delta","data":"modify ","ts_unix_ms":1798051954926}
+{"type":"reasoning_delta","data":"onNavigate ","ts_unix_ms":1798051954929}
+{"type":"reasoning_delta","data":"to ","ts_unix_ms":1798051954929}
+{"type":"reasoning_delta","data":"pushState.\n\n","ts_unix_ms":1798051954929}
+{"type":"reasoning_delta","data":"We ","ts_unix_ms":1798051954937}
+{"type":"reasoning_delta","data":"need ","ts_unix_ms":1798051954958}
+{"type":"reasoning_delta","data":"to ","ts_unix_ms":1798051954958}
+{"type":"reasoning_delta","data":"import ","ts_unix_ms":1798051954966}
+{"type":"reasoning_delta","data":"useEffect. ","ts_unix_ms":1798051954966}
+{"type":"reasoning_delta","data":"Update ","ts_unix_ms":1798051954966}
+{"type":"reasoning_delta","data":"go ","ts_unix_ms":1798051954966}
+{"type":"reasoning_delta","data":"dispatch ","ts_unix_ms":1798051954967}
+{"type":"reasoning_delta","data":"to ","ts_unix_ms":1798051954967}
+{"type":"reasoning_delta","data":"also ","ts_unix_ms":1798051954967}
+{"type":"reasoning_delta","data":"update ","ts_unix_ms":1798051954967}
+{"type":"reasoning_delta","data":"URL.\n\n","ts_unix_ms":1798051954972}
+{"type":"reasoning_delta","data":"Implement ","ts_unix_ms":1798051954975}
+{"type":"reasoning_delta","data":"function ","ts_unix_ms":1798051954978}
+{"type":"reasoning_delta","data":"surfaceFromPath.\n\nLet's produce code.","ts_unix_ms":1798051954985}
+{"type":"text_delta","data":"```tsx\n","ts_unix_ms":1798051954997}
+{"type":"text_delta","data":"import ","ts_unix_ms":1798051955001}
+{"type":"text_delta","data":"{ ","ts_unix_ms":1798051955006}
+{"type":"text_delta","data":"useReducer, ","ts_unix_ms":1798051955006}
+{"type":"text_delta","data":"useState, ","ts_unix_ms":1798051955010}
+{"type":"text_delta","data":"useEffect ","ts_unix_ms":1798051955010}
+{"type":"text_delta","data":"} ","ts_unix_ms":1798051955013}
+{"type":"text_delta","data":"from ","ts_unix_ms":1798051955016}
+{"type":"text_delta","data":"\"react\";\n","ts_unix_ms":1798051955023}
+{"type":"text_delta","data":"import ","ts_unix_ms":1798051955032}
+{"type":"text_delta","data":"{ ","ts_unix_ms":1798051955032}
+{"type":"text_delta","data":"initialState, ","ts_unix_ms":1798051955032}
+{"type":"text_delta","data":"reducer, ","ts_unix_ms":1798051955032}
+{"type":"text_delta","data":"runStatusText ","ts_unix_ms":1798051955040}
+{"type":"text_delta","data":"} ","ts_unix_ms":1798051955040}
+{"type":"text_delta","data":"from ","ts_unix_ms":1798051955041}
+{"type":"text_delta","data":"\"./lib/state\";\n","ts_unix_ms":1798051955047}
+{"type":"text_delta","data":"import ","ts_unix_ms":1798051955047}
+{"type":"text_delta","data":"{ ","ts_unix_ms":1798051955050}
+{"type":"text_delta","data":"validateManifest, ","ts_unix_ms":1798051955050}
+{"type":"text_delta","data":"ManifestError ","ts_unix_ms":1798051955056}
+{"type":"text_delta","data":"} ","ts_unix_ms":1798051955058}
+{"type":"text_delta","data":"from ","ts_unix_ms":1798051955058}
+{"type":"text_delta","data":"\"./lib/manifest\";\n","ts_unix_ms":1798051955058}
+{"type":"text_delta","data":"import ","ts_unix_ms":1798051955062}
+{"type":"text_delta","data":"{ ","ts_unix_ms":1798051955062}
+{"type":"text_delta","data":"Header ","ts_unix_ms":1798051955067}
+{"type":"text_delta","data":"} ","ts_unix_ms":1798051955067}
+{"type":"text_delta","data":"from ","ts_unix_ms":1798051955070}
+{"type":"text_delta","data":"\"./components/Header\";\n","ts_unix_ms":1798051955070}
+{"type":"text_delta","data":"import ","ts_unix_ms":1798051955070}
+{"type":"text_delta","data":"{ ","ts_unix_ms":1798051955073}
+{"type":"text_delta","data":"Welcome ","ts_unix_ms":1798051955077}
+{"type":"text_delta","data":"} ","ts_unix_ms":1798051955080}
+{"type":"text_delta","data":"from ","ts_unix_ms":1798051955080}
+{"type":"text_delta","data":"\"./components/Welcome\";\n","ts_unix_ms":1798051955080}
+{"type":"text_delta","data":"import ","ts_unix_ms":1798051955083}
+{"type":"text_delta","data":"{ ","ts_unix_ms":1798051955083}
+{"type":"text_delta","data":"Setup ","ts_unix_ms":1798051955085}
+{"type":"text_delta","data":"} ","ts_unix_ms":1798051955090}
+{"type":"text_delta","data":"from ","ts_unix_ms":1798051955096}
+{"type":"text_delta","data":"\"./components/Setup\";\n","ts_unix_ms":1798051955096}
+{"type":"text_delta","data":"import ","ts_unix_ms":1798051955096}
+{"type":"text_delta","data":"{ ","ts_unix_ms":1798051955096}
+{"type":"text_delta","data":"NightShift ","ts_unix_ms":1798051955102}
+{"type":"text_delta","data":"} ","ts_unix_ms":1798051955109}
+{"type":"text_delta","data":"from ","ts_unix_ms":1798051955110}
+{"type":"text_delta","data":"\"./components/NightShift\";\n","ts_unix_ms":1798051955110}
+{"type":"text_delta","data":"import ","ts_unix_ms":1798051955110}
+{"type":"text_delta","data":"{ ","ts_unix_ms":1798051955110}
+{"type":"text_delta","data":"PatchReview ","ts_unix_ms":1798051955117}
+{"type":"text_delta","data":"} ","ts_unix_ms":1798051955117}
+{"type":"text_delta","data":"from ","ts_unix_ms":1798051955117}
+{"type":"text_delta","data":"\"./components/PatchReview\";\n","ts_unix_ms":1798051955121}
+{"type":"text_delta","data":"import ","ts_unix_ms":1798051955122}
+{"type":"text_delta","data":"{ ","ts_unix_ms":1798051955122}
+{"type":"text_delta","data":"EvidenceFolio ","ts_unix_ms":1798051955131}
+{"type":"text_delta","data":"} ","ts_unix_ms":1798051955131}
+{"type":"text_delta","data":"from ","ts_unix_ms":1798051955137}
+{"type":"text_delta","data":"\"./components/EvidenceFolio\";\n","ts_unix_ms":1798051955137}
+{"type":"text_delta","data":"import ","ts_unix_ms":1798051955138}
+{"type":"text_delta","data":"{ ","ts_unix_ms":1798051955138}
+{"type":"text_delta","data":"RecoveryReview ","ts_unix_ms":1798051955142}
+{"type":"text_delta","data":"} ","ts_unix_ms":1798051955152}
+{"type":"text_delta","data":"from ","ts_unix_ms":1798051955152}
+{"type":"text_delta","data":"\"./components/RecoveryReview\";\n\n","ts_unix_ms":1798051955152}
+{"type":"text_delta","data":"type ","ts_unix_ms":1798051955153}
+{"type":"text_delta","data":"Surface ","ts_unix_ms":1798051955157}
+{"type":"text_delta","data":"= ","ts_unix_ms":1798051955159}
+{"type":"text_delta","data":"\"welcome\" ","ts_unix_ms":1798051955159}
+{"type":"text_delta","data":"| ","ts_unix_ms":1798051955163}
+{"type":"text_delta","data":"\"setup\" ","ts_unix_ms":1798051955164}
+{"type":"text_delta","data":"| ","ts_unix_ms":1798051955167}
+{"type":"text_delta","data":"\"nightshift\" ","ts_unix_ms":1798051955167}
+{"type":"text_delta","data":"| ","ts_unix_ms":1798051955175}
+{"type":"text_delta","data":"\"patch\" ","ts_unix_ms":1798051955175}
+{"type":"text_delta","data":"| ","ts_unix_ms":1798051955175}
+{"type":"text_delta","data":"\"folio\" ","ts_unix_ms":1798051955179}
+{"type":"text_delta","data":"| ","ts_unix_ms":1798051955184}
+{"type":"text_delta","data":"\"recovery\";\n\n","ts_unix_ms":1798051955192}
+{"type":"text_delta","data":"function surfaceFromPath(path: ","ts_unix_ms":1798051955192}
+{"type":"text_delta","data":"string): ","ts_unix_ms":1798051955196}
+{"type":"text_delta","data":"Surface {\n  ","ts_unix_ms":1798051955202}
+{"type":"text_delta","data":"switch ","ts_unix_ms":1798051955203}
+{"type":"text_delta","data":"(path) ","ts_unix_ms":1798051955206}
+{"type":"text_delta","data":"{\n    ","ts_unix_ms":1798051955209}
+{"type":"text_delta","data":"case ","ts_unix_ms":1798051955209}
+{"type":"text_delta","data":"\"/setup\":\n      ","ts_unix_ms":1798051955213}
+{"type":"text_delta","data":"return ","ts_unix_ms":1798051955215}
+{"type":"text_delta","data":"\"setup\";\n    ","ts_unix_ms":1798051955218}
+{"type":"text_delta","data":"case ","ts_unix_ms":1798051955223}
+{"type":"text_delta","data":"\"/nightshift\":\n      ","ts_unix_ms":1798051955225}
+{"type":"text_delta","data":"return ","ts_unix_ms":1798051955228}
+{"type":"text_delta","data":"\"nightshift\";\n    ","ts_unix_ms":1798051955231}
+{"type":"text_delta","data":"case ","ts_unix_ms":1798051955234}
+{"type":"text_delta","data":"\"/folio\":\n      ","ts_unix_ms":1798051955236}
+{"type":"text_delta","data":"return ","ts_unix_ms":1798051955240}
+{"type":"text_delta","data":"\"folio\";\n    ","ts_unix_ms":1798051955244}
+{"type":"text_delta","data":"case ","ts_unix_ms":1798051955247}
+{"type":"text_delta","data":"\"/recovery\":\n      ","ts_unix_ms":1798051955250}
+{"type":"text_delta","data":"return ","ts_unix_ms":1798051955251}
+{"type":"text_delta","data":"\"recovery\";\n    ","ts_unix_ms":1798051955258}
+{"type":"text_delta","data":"case ","ts_unix_ms":1798051955261}
+{"type":"text_delta","data":"\"/\":\n    ","ts_unix_ms":1798051955261}
+{"type":"text_delta","data":"default:\n      ","ts_unix_ms":1798051955265}
+{"type":"text_delta","data":"// ","ts_unix_ms":1798051955265}
+{"type":"text_delta","data":"default ","ts_unix_ms":1798051955267}
+{"type":"text_delta","data":"and ","ts_unix_ms":1798051955270}
+{"type":"text_delta","data":"unknown ","ts_unix_ms":1798051955271}
+{"type":"text_delta","data":"paths ","ts_unix_ms":1798051955271}
+{"type":"text_delta","data":"map ","ts_unix_ms":1798051955272}
+{"type":"text_delta","data":"to ","ts_unix_ms":1798051955276}
+{"type":"text_delta","data":"the ","ts_unix_ms":1798051955277}
+{"type":"text_delta","data":"overview ","ts_unix_ms":1798051955281}
+{"type":"text_delta","data":"(welcome)\n      ","ts_unix_ms":1798051955282}
+{"type":"text_delta","data":"return ","ts_unix_ms":1798051955286}
+{"type":"text_delta","data":"\"welcome\";\n  ","ts_unix_ms":1798051955293}
+{"type":"text_delta","data":"}\n","ts_unix_ms":1798051955297}
+{"type":"text_delta","data":"}\n\n","ts_unix_ms":1798051955299}
+{"type":"text_delta","data":"/** ","ts_unix_ms":1798051955300}
+{"type":"text_delta","data":"Push ","ts_unix_ms":1798051955300}
+{"type":"text_delta","data":"a ","ts_unix_ms":1798051955304}
+{"type":"text_delta","data":"new ","ts_unix_ms":1798051955304}
+{"type":"text_delta","data":"URL ","ts_unix_ms":1798051955304}
+{"type":"text_delta","data":"reflecting ","ts_unix_ms":1798051955307}
+{"type":"text_delta","data":"the ","ts_unix_ms":1798051955312}
+{"type":"text_delta","data":"given surface ","ts_unix_ms":1798051955322}
+{"type":"text_delta","data":"without ","ts_unix_ms":1798051955322}
+{"type":"text_delta","data":"reloading. ","ts_unix_ms":1798051955339}
+{"type":"text_delta","data":"*/\nfunction ","ts_unix_ms":1798051955342}
+{"type":"text_delta","data":"pushUrlForSurface(surface: ","ts_unix_ms":1798051955345}
+{"type":"text_delta","data":"Surface) {\n  ","ts_unix_ms":1798051955350}
+{"type":"text_delta","data":"const ","ts_unix_ms":1798051955359}
+{"type":"text_delta","data":"path ","ts_unix_ms":1798051955359}
+{"type":"text_delta","data":"=\n    ","ts_unix_ms":1798051955360}
+{"type":"text_delta","data":"surface ","ts_unix_ms":1798051955364}
+{"type":"text_delta","data":"=== ","ts_unix_ms":1798051955364}
+{"type":"text_delta","data":"\"welcome\"\n      ","ts_unix_ms":1798051955371}
+{"type":"text_delta","data":"? ","ts_unix_ms":1798051955371}
+{"type":"text_delta","data":"\"/\"\n      ","ts_unix_ms":1798051955374}
+{"type":"text_delta","data":": ","ts_unix_ms":1798051955375}
+{"type":"text_delta","data":"surface ","ts_unix_ms":1798051955380}
+{"type":"text_delta","data":"=== ","ts_unix_ms":1798051955380}
+{"type":"text_delta","data":"\"setup\"\n      ","ts_unix_ms":1798051955384}
+{"type":"text_delta","data":"? ","ts_unix_ms":1798051955385}
+{"type":"text_delta","data":"\"/setup\"\n      ","ts_unix_ms":1798051955385}
+{"type":"text_delta","data":": ","ts_unix_ms":1798051955388}
+{"type":"text_delta","data":"surface ","ts_unix_ms":1798051955393}
+{"type":"text_delta","data":"=== ","ts_unix_ms":1798051955396}
+{"type":"text_delta","data":"\"nightshift\"\n      ","ts_unix_ms":1798051955397}
+{"type":"text_delta","data":"? ","ts_unix_ms":1798051955400}
+{"type":"text_delta","data":"\"/nightshift\"\n      ","ts_unix_ms":1798051955400}
+{"type":"text_delta","data":": ","ts_unix_ms":1798051955402}
+{"type":"text_delta","data":"surface ","ts_unix_ms":1798051955405}
+{"type":"text_delta","data":"=== ","ts_unix_ms":1798051955406}
+{"type":"text_delta","data":"\"folio\"\n      ","ts_unix_ms":1798051955412}
+{"type":"text_delta","data":"? ","ts_unix_ms":1798051955412}
+{"type":"text_delta","data":"\"/folio\"\n      ","ts_unix_ms":1798051955413}
+{"type":"text_delta","data":": ","ts_unix_ms":1798051955419}
+{"type":"text_delta","data":"surface ","ts_unix_ms":1798051955425}
+{"type":"text_delta","data":"=== ","ts_unix_ms":1798051955428}
+{"type":"text_delta","data":"\"recovery\"\n      ","ts_unix_ms":1798051955430}
+{"type":"text_delta","data":"? ","ts_unix_ms":1798051955434}
+{"type":"text_delta","data":"\"/recovery\"\n      ","ts_unix_ms":1798051955437}
+{"type":"text_delta","data":": ","ts_unix_ms":1798051955437}
+{"type":"text_delta","data":"\"/\"; ","ts_unix_ms":1798051955443}
+{"type":"text_delta","data":"// ","ts_unix_ms":1798051955451}
+{"type":"text_delta","data":"fallback\n  ","ts_unix_ms":1798051955451}
+{"type":"text_delta","data":"if (window.location.pathname ","ts_unix_ms":1798051955453}
+{"type":"text_delta","data":"!== ","ts_unix_ms":1798051955466}
+{"type":"text_delta","data":"path) ","ts_unix_ms":1798051955469}
+{"type":"text_delta","data":"{\n    ","ts_unix_ms":1798051955469}
+{"type":"text_delta","data":"window.history.pushState(null, ","ts_unix_ms":1798051955473}
+{"type":"text_delta","data":"\"\", ","ts_unix_ms":1798051955473}
+{"type":"text_delta","data":"path);\n  ","ts_unix_ms":1798051955475}
+{"type":"text_delta","data":"}\n","ts_unix_ms":1798051955479}
+{"type":"text_delta","data":"}\n\nexport ","ts_unix_ms":1798051955479}
+{"type":"text_delta","data":"function ","ts_unix_ms":1798051955484}
+{"type":"text_delta","data":"App() ","ts_unix_ms":1798051955486}
+{"type":"text_delta","data":"{\n  ","ts_unix_ms":1798051955487}
+{"type":"text_delta","data":"const ","ts_unix_ms":1798051955487}
+{"type":"text_delta","data":"[state, ","ts_unix_ms":1798051955507}
+{"type":"text_delta","data":"dispatch] ","ts_unix_ms":1798051955511}
+{"type":"text_delta","data":"= ","ts_unix_ms":1798051955511}
+{"type":"text_delta","data":"useReducer(reducer, ","ts_unix_ms":1798051955514}
+{"type":"text_delta","data":"initialState);\n  ","ts_unix_ms":1798051955516}
+{"type":"text_delta","data":"const ","ts_unix_ms":1798051955516}
+{"type":"text_delta","data":"[notice, ","ts_unix_ms":1798051955523}
+{"type":"text_delta","data":"setNotice] ","ts_unix_ms":1798051955523}
+{"type":"text_delta","data":"= ","ts_unix_ms":1798051955525}
+{"type":"text_delta","data":"useState<string ","ts_unix_ms":1798051955529}
+{"type":"text_delta","data":"| ","ts_unix_ms":1798051955531}
+{"type":"text_delta","data":"null>(null);\n\n  ","ts_unix_ms":1798051955534}
+{"type":"text_delta","data":"// ","ts_unix_ms":1798051955541}
+{"type":"text_delta","data":"Sync ","ts_unix_ms":1798051955546}
+{"type":"text_delta","data":"URL ","ts_unix_ms":1798051955546}
+{"type":"text_delta","data":"-> ","ts_unix_ms":1798051955548}
+{"type":"text_delta","data":"app ","ts_unix_ms":1798051955553}
+{"type":"text_delta","data":"surface ","ts_unix_ms":1798051955557}
+{"type":"text_delta","data":"on ","ts_unix_ms":1798051955557}
+{"type":"text_delta","data":"mount ","ts_unix_ms":1798051955565}
+{"type":"text_delta","data":"and ","ts_unix_ms":1798051955565}
+{"type":"text_delta","data":"on ","ts_unix_ms":1798051955570}
+{"type":"text_delta","data":"back/forward navigation\n  ","ts_unix_ms":1798051955570}
+{"type":"text_delta","data":"useEffect(() ","ts_unix_ms":1798051955570}
+{"type":"text_delta","data":"=> ","ts_unix_ms":1798051955581}
+{"type":"text_delta","data":"{\n    ","ts_unix_ms":1798051955581}
+{"type":"text_delta","data":"const ","ts_unix_ms":1798051955581}
+{"type":"text_delta","data":"handlePopState = ","ts_unix_ms":1798051955582}
+{"type":"text_delta","data":"() ","ts_unix_ms":1798051955589}
+{"type":"text_delta","data":"=> ","ts_unix_ms":1798051955589}
+{"type":"text_delta","data":"{\n      ","ts_unix_ms":1798051955589}
+{"type":"text_delta","data":"const ","ts_unix_ms":1798051955595}
+{"type":"text_delta","data":"newSurface ","ts_unix_ms":1798051955602}
+{"type":"text_delta","data":"= ","ts_unix_ms":1798051955603}
+{"type":"text_delta","data":"surfaceFromPath(window.location.pathname);\n      ","ts_unix_ms":1798051955605}
+{"type":"text_delta","data":"dispatch({ ","ts_unix_ms":1798051955609}
+{"type":"text_delta","data":"type: \"go\", ","ts_unix_ms":1798051955610}
+{"type":"text_delta","data":"surface: ","ts_unix_ms":1798051955611}
+{"type":"text_delta","data":"newSurface ","ts_unix_ms":1798051955615}
+{"type":"text_delta","data":"});\n    ","ts_unix_ms":1798051955616}
+{"type":"text_delta","data":"};\n    ","ts_unix_ms":1798051955616}
+{"type":"text_delta","data":"// ","ts_unix_ms":1798051955620}
+{"type":"text_delta","data":"Initial ","ts_unix_ms":1798051955634}
+{"type":"text_delta","data":"sync\n    ","ts_unix_ms":1798051955637}
+{"type":"text_delta","data":"handlePopState();\n    ","ts_unix_ms":1798051955639}
+{"type":"text_delta","data":"window.addEventListener(\"popstate\", ","ts_unix_ms":1798051955647}
+{"type":"text_delta","data":"handlePopState);\n    ","ts_unix_ms":1798051955647}
+{"type":"text_delta","data":"return ","ts_unix_ms":1798051955651}
+{"type":"text_delta","data":"() ","ts_unix_ms":1798051955654}
+{"type":"text_delta","data":"=> window.removeEventListener(\"popstate\", ","ts_unix_ms":1798051955656}
+{"type":"text_delta","data":"handlePopState);\n  ","ts_unix_ms":1798051955660}
+{"type":"text_delta","data":"}, ","ts_unix_ms":1798051955663}
+{"type":"text_delta","data":"[]);\n\n  ","ts_unix_ms":1798051955663}
+{"type":"text_delta","data":"// ","ts_unix_ms":1798051955666}
+{"type":"text_delta","data":"When ","ts_unix_ms":1798051955671}
+{"type":"text_delta","data":"the ","ts_unix_ms":1798051955675}
+{"type":"text_delta","data":"app ","ts_unix_ms":1798051955676}
+{"type":"text_delta","data":"navigates ","ts_unix_ms":1798051955676}
+{"type":"text_delta","data":"internally, ","ts_unix_ms":1798051955676}
+{"type":"text_delta","data":"update ","ts_unix_ms":1798051955683}
+{"type":"text_delta","data":"the ","ts_unix_ms":1798051955686}
+{"type":"text_delta","data":"URL\n  function ","ts_unix_ms":1798051955693}
+{"type":"text_delta","data":"navigate(surface: ","ts_unix_ms":1798051955698}
+{"type":"text_delta","data":"Surface) ","ts_unix_ms":1798051955701}
+{"type":"text_delta","data":"{\n    ","ts_unix_ms":1798051955701}
+{"type":"text_delta","data":"dispatch({ type: ","ts_unix_ms":1798051955701}
+{"type":"text_delta","data":"\"go\", ","ts_unix_ms":1798051955713}
+{"type":"text_delta","data":"surface ","ts_unix_ms":1798051955713}
+{"type":"text_delta","data":"});\n    ","ts_unix_ms":1798051955715}
+{"type":"text_delta","data":"pushUrlForSurface(surface);\n  ","ts_unix_ms":1798051955720}
+{"type":"text_delta","data":"}\n\n  ","ts_unix_ms":1798051955722}
+{"type":"text_delta","data":"function loadManifest(raw: ","ts_unix_ms":1798051955725}
+{"type":"text_delta","data":"string): void ","ts_unix_ms":1798051955733}
+{"type":"text_delta","data":"{\n    ","ts_unix_ms":1798051955734}
+{"type":"text_delta","data":"try ","ts_unix_ms":1798051955738}
+{"type":"text_delta","data":"{\n      ","ts_unix_ms":1798051955738}
+{"type":"text_delta","data":"const ","ts_unix_ms":1798051955742}
+{"type":"text_delta","data":"manifest ","ts_unix_ms":1798051955748}
+{"type":"text_delta","data":"= ","ts_unix_ms":1798051955748}
+{"type":"text_delta","data":"validateManifest(JSON.parse(raw));\n      ","ts_unix_ms":1798051955758}
+{"type":"text_delta","data":"dispatch({ type: ","ts_unix_ms":1798051955761}
+{"type":"text_delta","data":"\"manifest-loaded\", ","ts_unix_ms":1798051955767}
+{"type":"text_delta","data":"manifest ","ts_unix_ms":1798051955770}
+{"type":"text_delta","data":"});\n      ","ts_unix_ms":1798051955770}
+{"type":"text_delta","data":"setNotice(null);\n    } ","ts_unix_ms":1798051955774}
+{"type":"text_delta","data":"catch ","ts_unix_ms":1798051955782}
+{"type":"text_delta","data":"(err) {\n      ","ts_unix_ms":1798051955782}
+{"type":"text_delta","data":"const ","ts_unix_ms":1798051955790}
+{"type":"text_delta","data":"message ","ts_unix_ms":1798051955790}
+{"type":"text_delta","data":"=\n        ","ts_unix_ms":1798051955793}
+{"type":"text_delta","data":"err ","ts_unix_ms":1798051955794}
+{"type":"text_delta","data":"instanceof ","ts_unix_ms":1798051955802}
+{"type":"text_delta","data":"ManifestError\n          ","ts_unix_ms":1798051955803}
+{"type":"text_delta","data":"? ","ts_unix_ms":1798051955808}
+{"type":"text_delta","data":"err.message\n          ","ts_unix_ms":1798051955808}
+{"type":"text_delta","data":": ","ts_unix_ms":1798051955808}
+{"type":"text_delta","data":"err ","ts_unix_ms":1798051955812}
+{"type":"text_delta","data":"instanceof ","ts_unix_ms":1798051955820}
+{"type":"text_delta","data":"SyntaxError\n          ","ts_unix_ms":1798051955824}
+{"type":"text_delta","data":"? ","ts_unix_ms":1798051955827}
+{"type":"text_delta","data":"`manifest: ","ts_unix_ms":1798051955833}
+{"type":"text_delta","data":"invalid ","ts_unix_ms":1798051955834}
+{"type":"text_delta","data":"JSON ","ts_unix_ms":1798051955837}
+{"type":"text_delta","data":"(${err.message})`\n          ","ts_unix_ms":1798051955841}
+{"type":"text_delta","data":": ","ts_unix_ms":1798051955845}
+{"type":"text_delta","data":"\"manifest: ","ts_unix_ms":1798051955846}
+{"type":"text_delta","data":"unknown ","ts_unix_ms":1798051955849}
+{"type":"text_delta","data":"error\";\n      ","ts_unix_ms":1798051955857}
+{"type":"text_delta","data":"dispatch({ ","ts_unix_ms":1798051955863}
+{"type":"text_delta","data":"type: \"manifest-invalid\", ","ts_unix_ms":1798051955865}
+{"type":"text_delta","data":"error: ","ts_unix_ms":1798051955865}
+{"type":"text_delta","data":"message ","ts_unix_ms":1798051955868}
+{"type":"text_delta","data":"});\n    ","ts_unix_ms":1798051955872}
+{"type":"text_delta","data":"}\n  ","ts_unix_ms":1798051955876}
+{"type":"text_delta","data":"}\n\n  ","ts_unix_ms":1798051955877}
+{"type":"text_delta","data":"const ","ts_unix_ms":1798051955879}
+{"type":"text_delta","data":"runContext ","ts_unix_ms":1798051955880}
+{"type":"text_delta","data":"= ","ts_unix_ms":1798051955898}
+{"type":"text_delta","data":"state.manifest\n    ","ts_unix_ms":1798051955901}
+{"type":"text_delta","data":"? ","ts_unix_ms":1798051955914}
+{"type":"text_delta","data":"`${state.manifest.targetAlias} ","ts_unix_ms":1798051955917}
+{"type":"text_delta","data":"/ ","ts_unix_ms":1798051955922}
+{"type":"text_delta","data":"${state.manifest.manifestId}${state.runId ","ts_unix_ms":1798051955929}
+{"type":"text_delta","data":"? ","ts_unix_ms":1798051955931}
+{"type":"text_delta","data":"` ","ts_unix_ms":1798051955935}
+{"type":"text_delta","data":"/ ","ts_unix_ms":1798051955936}
+{"type":"text_delta","data":"${state.runId}` ","ts_unix_ms":1798051955937}
+{"type":"text_delta","data":": ","ts_unix_ms":1798051955943}
+{"type":"text_delta","data":"\"\"}`\n    ","ts_unix_ms":1798051955947}
+{"type":"text_delta","data":": ","ts_unix_ms":1798051955956}
+{"type":"text_delta","data":"\"No ","ts_unix_ms":1798051955958}
+{"type":"text_delta","data":"project ","ts_unix_ms":1798051955960}
+{"type":"text_delta","data":"selected\";\n  ","ts_unix_ms":1798051955960}
+{"type":"text_delta","data":"const ","ts_unix_ms":1798051955964}
+{"type":"text_delta","data":"checkpoint ","ts_unix_ms":1798051955967}
+{"type":"text_delta","data":"= ","ts_unix_ms":1798051955980}
+{"type":"text_delta","data":"state.checkpoint\n    ","ts_unix_ms":1798051955988}
+{"type":"text_delta","data":"? ","ts_unix_ms":1798051955992}
+{"type":"text_delta","data":"`checkpoint ","ts_unix_ms":1798051956000}
+{"type":"text_delta","data":"${state.checkpoint.completed} ","ts_unix_ms":1798051956004}
+{"type":"text_delta","data":"done, ","ts_unix_ms":1798051956007}
+{"type":"text_delta","data":"${state.checkpoint.pending} ","ts_unix_ms":1798051956012}
+{"type":"text_delta","data":"pending`\n    : ","ts_unix_ms":1798051956013}
+{"type":"text_delta","data":"null;\n\n  ","ts_unix_ms":1798051956021}
+{"type":"text_delta","data":"return ","ts_unix_ms":1798051956027}
+{"type":"text_delta","data":"(\n    ","ts_unix_ms":1798051956033}
+{"type":"text_delta","data":"<div ","ts_unix_ms":1798051956038}
+{"type":"text_delta","data":"className=\"app-shell\">\n      ","ts_unix_ms":1798051956050}
+{"type":"text_delta","data":"<Header\n        ","ts_unix_ms":1798051956054}
+{"type":"text_delta","data":"surface={state.surface}\n        ","ts_unix_ms":1798051956060}
+{"type":"text_delta","data":"status={runStatusText(state)}\n        ","ts_unix_ms":1798051956069}
+{"type":"text_delta","data":"runContext={runContext}\n        ","ts_unix_ms":1798051956071}
+{"type":"text_delta","data":"checkpoint={checkpoint}\n        ","ts_unix_ms":1798051956071}
+{"type":"text_delta","data":"onNavigate={(surface) ","ts_unix_ms":1798051956075}
+{"type":"text_delta","data":"=> ","ts_unix_ms":1798051956081}
+{"type":"text_delta","data":"navigate(surface)}\n      ","ts_unix_ms":1798051956087}
+{"type":"text_delta","data":"/>\n      ","ts_unix_ms":1798051956093}
+{"type":"text_delta","data":"<main ","ts_unix_ms":1798051956096}
+{"type":"text_delta","data":"id=\"main\" ","ts_unix_ms":1798051956100}
+{"type":"text_delta","data":"className=\"main\">\n        ","ts_unix_ms":1798051956100}
+{"type":"text_delta","data":"{notice ","ts_unix_ms":1798051956109}
+{"type":"text_delta","data":"&& ","ts_unix_ms":1798051956114}
+{"type":"text_delta","data":"<p ","ts_unix_ms":1798051956114}
+{"type":"text_delta","data":"className=\"notice\">{notice}</p>}\n        ","ts_unix_ms":1798051956118}
+{"type":"text_delta","data":"{state.surface === ","ts_unix_ms":1798051956128}
+{"type":"text_delta","data":"\"welcome\" ","ts_unix_ms":1798051956129}
+{"type":"text_delta","data":"&& ","ts_unix_ms":1798051956132}
+{"type":"text_delta","data":"(\n          ","ts_unix_ms":1798051956138}
+{"type":"text_delta","data":"<Welcome ","ts_unix_ms":1798051956138}
+{"type":"text_delta","data":"state={state} onStart={() ","ts_unix_ms":1798051956142}
+{"type":"text_delta","data":"=> ","ts_unix_ms":1798051956146}
+{"type":"text_delta","data":"navigate(\"setup\")} ","ts_unix_ms":1798051956152}
+{"type":"text_delta","data":"/>\n        ","ts_unix_ms":1798051956152}
+{"type":"text_delta","data":")}\n        ","ts_unix_ms":1798051956156}
+{"type":"text_delta","data":"{state.surface === ","ts_unix_ms":1798051956158}
+{"type":"text_delta","data":"\"setup\" ","ts_unix_ms":1798051956161}
+{"type":"text_delta","data":"&& ","ts_unix_ms":1798051956181}
+{"type":"text_delta","data":"(\n          ","ts_unix_ms":1798051956192}
+{"type":"text_delta","data":"<Setup\n            ","ts_unix_ms":1798051956203}
+{"type":"text_delta","data":"manifest={state.manifest}\n            ","ts_unix_ms":1798051956209}
+{"type":"text_delta","data":"error={state.manifestError}\n            ","ts_unix_ms":1798051956209}
+{"type":"text_delta","data":"onLoad={loadManifest}\n            ","ts_unix_ms":1798051956214}
+{"type":"text_delta","data":"onReview={() ","ts_unix_ms":1798051956215}
+{"type":"text_delta","data":"=> ","ts_unix_ms":1798051956215}
+{"type":"text_delta","data":"navigate(\"nightshift\")}\n          ","ts_unix_ms":1798051956222}
+{"type":"text_delta","data":"/>\n        ","ts_unix_ms":1798051956222}
+{"type":"text_delta","data":")}\n        ","ts_unix_ms":1798051956228}
+{"type":"text_delta","data":"{state.surface === ","ts_unix_ms":1798051956228}
+{"type":"text_delta","data":"\"nightshift\" ","ts_unix_ms":1798051956235}
+{"type":"text_delta","data":"&& ","ts_unix_ms":1798051956238}
+{"type":"text_delta","data":"(\n          ","ts_unix_ms":1798051956244}
+{"type":"text_delta","data":"<NightShift state={state} ","ts_unix_ms":1798051956247}
+{"type":"text_delta","data":"dispatch={dispatch} ","ts_unix_ms":1798051956250}
+{"type":"text_delta","data":"onNotice={setNotice} ","ts_unix_ms":1798051956255}
+{"type":"text_delta","data":"/>\n        ","ts_unix_ms":1798051956255}
+{"type":"text_delta","data":")}\n        ","ts_unix_ms":1798051956259}
+{"type":"text_delta","data":"{state.surface ","ts_unix_ms":1798051956260}
+{"type":"text_delta","data":"=== ","ts_unix_ms":1798051956261}
+{"type":"text_delta","data":"\"patch\" && ","ts_unix_ms":1798051956267}
+{"type":"text_delta","data":"<PatchReview ","ts_unix_ms":1798051956271}
+{"type":"text_delta","data":"state={state} ","ts_unix_ms":1798051956272}
+{"type":"text_delta","data":"/>}\n        ","ts_unix_ms":1798051956278}
+{"type":"text_delta","data":"{state.surface ","ts_unix_ms":1798051956279}
+{"type":"text_delta","data":"=== ","ts_unix_ms":1798051956279}
+{"type":"text_delta","data":"\"folio\" && ","ts_unix_ms":1798051956286}
+{"type":"text_delta","data":"<EvidenceFolio ","ts_unix_ms":1798051956289}
+{"type":"text_delta","data":"state={state} ","ts_unix_ms":1798051956290}
+{"type":"text_delta","data":"/>}\n        ","ts_unix_ms":1798051956293}
+{"type":"text_delta","data":"{state.surface === ","ts_unix_ms":1798051956293}
+{"type":"text_delta","data":"\"recovery\" ","ts_unix_ms":1798051956300}
+{"type":"text_delta","data":"&& ","ts_unix_ms":1798051956305}
+{"type":"text_delta","data":"(\n          <RecoveryReview ","ts_unix_ms":1798051956309}
+{"type":"text_delta","data":"state={state} ","ts_unix_ms":1798051956313}
+{"type":"text_delta","data":"dispatch={dispatch} ","ts_unix_ms":1798051956315}
+{"type":"text_delta","data":"/>\n        ","ts_unix_ms":1798051956317}
+{"type":"text_delta","data":")}\n      ","ts_unix_ms":1798051956330}
+{"type":"text_delta","data":"</main>\n      ","ts_unix_ms":1798051956346}
+{"type":"text_delta","data":"<footer ","ts_unix_ms":1798051956346}
+{"type":"text_delta","data":"className=\"footer\">\n        ","ts_unix_ms":1798051956349}
+{"type":"text_delta","data":"<span>Local-first. ","ts_unix_ms":1798051956351}
+{"type":"text_delta","data":"No ","ts_unix_ms":1798051956354}
+{"type":"text_delta","data":"telemetry. ","ts_unix_ms":1798051956355}
+{"type":"text_delta","data":"Nothing ","ts_unix_ms":1798051956363}
+{"type":"text_delta","data":"is ","ts_unix_ms":1798051956363}
+{"type":"text_delta","data":"uploaded ","ts_unix_ms":1798051956366}
+{"type":"text_delta","data":"without ","ts_unix_ms":1798051956369}
+{"type":"text_delta","data":"separate ","ts_unix_ms":1798051956379}
+{"type":"text_delta","data":"approval.</span>\n        ","ts_unix_ms":1798051956386}
+{"type":"text_delta","data":"<span ","ts_unix_ms":1798051956392}
+{"type":"text_delta","data":"className=\"mono\">cue ","ts_unix_ms":1798051956397}
+{"type":"text_delta","data":"0.1.0</span>\n      ","ts_unix_ms":1798051956399}
+{"type":"text_delta","data":"</footer>\n    ","ts_unix_ms":1798051956403}
+{"type":"text_delta","data":"</div>\n  ","ts_unix_ms":1798051956409}
+{"type":"pricing_status","data":{"status":{"provider":"groq","providerProfile":"groq","model":"openai/gpt-oss-120b","pricing":{"origin":"provider_reported","estimateOnly":false,"accountingUnavailable":false},"referenceInputUsdMicrosPerMtok":330000,"referenceOutputUsdMicrosPerMtok":710000,"usdOrigin":"local_estimate","serviceTier":"default","accountingAvailable":true,"pinRateConfigPath":["base_model_facts","groq:openai/gpt-oss-120b"]}},"ts_unix_ms":1798051956419}
+{"type":"text_delta","data":");\n}\n```\n","ts_unix_ms":1798051956422}
+{"type":"completed","data":{"response_id":"chatcmpl-c0b1dfff-510d-443e-a69c-5fae8808e9e4","cost":{"input_tokens":5500,"output_tokens":1188,"reasoning_output_tokens":139,"cached_input_tokens":null,"cache_write_input_tokens":null,"estimated_usd_micros":2658,"usd_origin":"local_estimate","pricing":[{"origin":"provider_reported","estimate_only":false,"accounting_unavailable":false}],"applied_pricing":[{"provider":"groq","model":"openai/gpt-oss-120b","metadata":{"reference_source":{"store":"embedded_snapshot","url":"https://models.dev/api.json","captured_at":1797338166},"provider_fetched_at":1798043732,"rates":{"input":330000,"output":710000,"cache_read":170000,"cache_write":null,"cache_write_1h":null,"context_overflow":[]},"field_sources":{"cache_read":"provider","context_overflow":"bundled","input":"provider","output":"provider"},"source_models":{"provider":{"provider":"groq","model":"openai/gpt-oss-120b"},"models_dev":{"provider":"groq","model":"openai/gpt-oss-120b"},"bundled":{"provider":"groq","model":"openai/gpt-oss-120b"}},"legacy_replacement":false,"adjustments":[],"accounting_unavailable":false,"estimate_only":false}}],"priced_provider_calls":1,"provider_request_attempts":1,"provider_requests":[{"process_scope_id":"4ff797bc15dfecc0bb234c3cb27a9119","sequence":1,"logical_request_sequence":1,"attempt":1,"lane":"task","requested_provider":"groq","provider_profile":"groq","requested_model":"openai/gpt-oss-120b","wire_protocol":"open_ai_chat_completions","reasoning_effort":"low","requested_service_tier":"standard","served_model":"openai/gpt-oss-120b","dispatch_evidence":"transport_dispatch","response_accepted":true,"settlement":"settled","usage_authority":"provider_reported","input_tokens":5500,"output_tokens":1188,"reasoning_output_tokens":139,"estimated_input_tokens":5475,"gate_input_tokens":4592,"raw_context_window_tokens":131072,"effective_input_window_tokens":112518,"context_limit_source":"provider live","context_limit_confidence":"exact","requested_output_tokens":2048,"estimated_context_utilization_millionths":57395,"actual_context_utilization_millionths":51025,"estimated_usd_micros":2658,"usd_origin":"local_estimate","pricing":[{"origin":"provider_reported","estimate_only":false,"accounting_unavailable":false}],"service_tier":"standard","service_tier_source":"served"}]},"cost_scope":"turn","text":"```tsx\nimport { useReducer, useState, useEffect } from \"react\";\nimport { initialState, reducer, runStatusText } from \"./lib/state\";\nimport { validateManifest, ManifestError } from \"./lib/manifest\";\nimport { Header } from \"./components/Header\";\nimport { Welcome } from \"./components/Welcome\";\nimport { Setup } from \"./components/Setup\";\nimport { NightShift } from \"./components/NightShift\";\nimport { PatchReview } from \"./components/PatchReview\";\nimport { EvidenceFolio } from \"./components/EvidenceFolio\";\nimport { RecoveryReview } from \"./components/RecoveryReview\";\n\ntype Surface = \"welcome\" | \"setup\" | \"nightshift\" | \"patch\" | \"folio\" | \"recovery\";\n\nfunction surfaceFromPath(path: string): Surface {\n  switch (path) {\n    case \"/setup\":\n      return \"setup\";\n    case \"/nightshift\":\n      return \"nightshift\";\n    case \"/folio\":\n      return \"folio\";\n    case \"/recovery\":\n      return \"recovery\";\n    case \"/\":\n    default:\n      // default and unknown paths map to the overview (welcome)\n      return \"welcome\";\n  }\n}\n\n/** Push a new URL reflecting the given surface without reloading. */\nfunction pushUrlForSurface(surface: Surface) {\n  const path =\n    surface === \"welcome\"\n      ? \"/\"\n      : surface === \"setup\"\n      ? \"/setup\"\n      : surface === \"nightshift\"\n      ? \"/nightshift\"\n      : surface === \"folio\"\n      ? \"/folio\"\n      : surface === \"recovery\"\n      ? \"/recovery\"\n      : \"/\"; // fallback\n  if (window.location.pathname !== path) {\n    window.history.pushState(null, \"\", path);\n  }\n}\n\nexport function App() {\n  const [state, dispatch] = useReducer(reducer, initialState);\n  const [notice, setNotice] = useState<string | null>(null);\n\n  // Sync URL -> app surface on mount and on back/forward navigation\n  useEffect(() => {\n    const handlePopState = () => {\n      const newSurface = surfaceFromPath(window.location.pathname);\n      dispatch({ type: \"go\", surface: newSurface });\n    };\n    // Initial sync\n    handlePopState();\n    window.addEventListener(\"popstate\", handlePopState);\n    return () => window.removeEventListener(\"popstate\", handlePopState);\n  }, []);\n\n  // When the app navigates internally, update the URL\n  function navigate(surface: Surface) {\n    dispatch({ type: \"go\", surface });\n    pushUrlForSurface(surface);\n  }\n\n  function loadManifest(raw: string): void {\n    try {\n      const manifest = validateManifest(JSON.parse(raw));\n      dispatch({ type: \"manifest-loaded\", manifest });\n      setNotice(null);\n    } catch (err) {\n      const message =\n        err instanceof ManifestError\n          ? err.message\n          : err instanceof SyntaxError\n          ? `manifest: invalid JSON (${err.message})`\n          : \"manifest: unknown error\";\n      dispatch({ type: \"manifest-invalid\", error: message });\n    }\n  }\n\n  const runContext = state.manifest\n    ? `${state.manifest.targetAlias} / ${state.manifest.manifestId}${state.runId ? ` / ${state.runId}` : \"\"}`\n    : \"No project selected\";\n  const checkpoint = state.checkpoint\n    ? `checkpoint ${state.checkpoint.completed} done, ${state.checkpoint.pending} pending`\n    : null;\n\n  return (\n    <div className=\"app-shell\">\n      <Header\n        surface={state.surface}\n        status={runStatusText(state)}\n        runContext={runContext}\n        checkpoint={checkpoint}\n        onNavigate={(surface) => navigate(surface)}\n      />\n      <main id=\"main\" className=\"main\">\n        {notice && <p className=\"notice\">{notice}</p>}\n        {state.surface === \"welcome\" && (\n          <Welcome state={state} onStart={() => navigate(\"setup\")} />\n        )}\n        {state.surface === \"setup\" && (\n          <Setup\n            manifest={state.manifest}\n            error={state.manifestError}\n            onLoad={loadManifest}\n            onReview={() => navigate(\"nightshift\")}\n          />\n        )}\n        {state.surface === \"nightshift\" && (\n          <NightShift state={state} dispatch={dispatch} onNotice={setNotice} />\n        )}\n        {state.surface === \"patch\" && <PatchReview state={state} />}\n        {state.surface === \"folio\" && <EvidenceFolio state={state} />}\n        {state.surface === \"recovery\" && (\n          <RecoveryReview state={state} dispatch={dispatch} />\n        )}\n      </main>\n      <footer className=\"footer\">\n        <span>Local-first. No telemetry. Nothing is uploaded without separate approval.</span>\n        <span className=\"mono\">cue 0.1.0</span>\n      </footer>\n    </div>\n  );\n}\n```\n","effective_model":"openai/gpt-oss-120b","outcome":{"status":"completed"}},"ts_unix_ms":1798051956457}
+{"type":"session_usage","data":{"cost":{"input_tokens":5500,"output_tokens":1188,"reasoning_output_tokens":139,"cached_input_tokens":null,"cache_write_input_tokens":null,"estimated_usd_micros":2658,"usd_origin":"local_estimate","pricing":[{"origin":"provider_reported","estimate_only":false,"accounting_unavailable":false}],"applied_pricing":[{"provider":"groq","model":"openai/gpt-oss-120b","metadata":{"reference_source":{"store":"embedded_snapshot","url":"https://models.dev/api.json","captured_at":1797338166},"provider_fetched_at":1798043732,"rates":{"input":330000,"output":710000,"cache_read":170000,"cache_write":null,"cache_write_1h":null,"context_overflow":[]},"field_sources":{"cache_read":"provider","context_overflow":"bundled","input":"provider","output":"provider"},"source_models":{"provider":{"provider":"groq","model":"openai/gpt-oss-120b"},"models_dev":{"provider":"groq","model":"openai/gpt-oss-120b"},"bundled":{"provider":"groq","model":"openai/gpt-oss-120b"}},"legacy_replacement":false,"adjustments":[],"accounting_unavailable":false,"estimate_only":false}}],"priced_provider_calls":1,"provider_request_attempts":1,"provider_requests":[{"process_scope_id":"4ff797bc15dfecc0bb234c3cb27a9119","sequence":1,"logical_request_sequence":1,"attempt":1,"lane":"task","requested_provider":"groq","provider_profile":"groq","requested_model":"openai/gpt-oss-120b","wire_protocol":"open_ai_chat_completions","reasoning_effort":"low","requested_service_tier":"standard","served_model":"openai/gpt-oss-120b","dispatch_evidence":"transport_dispatch","response_accepted":true,"settlement":"settled","usage_authority":"provider_reported","input_tokens":5500,"output_tokens":1188,"reasoning_output_tokens":139,"estimated_input_tokens":5475,"gate_input_tokens":4592,"raw_context_window_tokens":131072,"effective_input_window_tokens":112518,"context_limit_source":"provider live","context_limit_confidence":"exact","requested_output_tokens":2048,"estimated_context_utilization_millionths":57395,"actual_context_utilization_millionths":51025,"estimated_usd_micros":2658,"usd_origin":"local_estimate","pricing":[{"origin":"provider_reported","estimate_only":false,"accounting_unavailable":false}],"service_tier":"standard","service_tier_source":"served"}],"tier":"default"},"cost_scope":"session"},"ts_unix_ms":1798051956475}
+{"type":"run_outcome","data":{"outcome":{"status":"completed"}},"ts_unix_ms":1798051956475}

@@ -1,0 +1,28 @@
+2026-12-23T18:52:26.155Z repair loop start base=666cdb8
+2026-12-23T18:52:33.708Z scout r-overview heading="Follow the route states, not just the first page." failing=0
+2026-12-23T18:52:33.708Z scout r-setup heading="Follow the route states, not just the first page." failing=1
+2026-12-23T18:52:33.708Z scout r-nightshift heading="Follow the route states, not just the first page." failing=1
+2026-12-23T18:52:33.708Z scout r-folio heading="Follow the route states, not just the first page." failing=1
+2026-12-23T18:52:33.708Z scout r-recovery heading="Follow the route states, not just the first page." failing=1
+2026-12-23T18:52:33.708Z triage: 4 work item(s); handing task-r-setup-1 (distinct-state) scope=src/App.tsx to Tirion
+2026-12-23T18:52:33.708Z tirion attempt 1/2
+2026-12-23T18:52:36.515Z tirion exit=0 ok=true
+2026-12-23T18:52:36.516Z review policy: only src/App.tsx changes; no hidden content added
+2026-12-23T18:52:36.585Z candidate applied in worktree on local branch cue/candidate-task-r-setup-1-1798051956517 (+62 lines)
+2026-12-23T18:52:39.116Z gate typecheck: pass
+2026-12-23T18:52:40.513Z gate lint: pass
+2026-12-23T18:52:43.011Z gate test: pass
+2026-12-23T18:52:46.597Z gate build: pass
+2026-12-23T18:52:50.408Z re-patrol r-overview heading="Follow the route states, not just the first page." failing=0
+2026-12-23T18:52:50.408Z re-patrol r-setup heading="Setup and manifest review" failing=0
+2026-12-23T18:52:50.408Z re-patrol r-nightshift heading="Night Shift" failing=0
+2026-12-23T18:52:50.408Z re-patrol r-folio heading="Evidence Folio / Morning Report" failing=0
+2026-12-23T18:52:50.408Z re-patrol r-recovery heading="Recovery Review" failing=0
+2026-12-23T18:52:50.409Z re-patrol: distinct-state passes on every route, no new failures
+2026-12-23T18:52:50.603Z candidate committed fa84ba8 on cue/candidate-task-r-setup-1-1798051956517; status awaiting human review, then the Sonar gate on promotion
+2026-12-23T18:54:09.813Z review: approved by Claude Code (operator, on the repository owner's instruction)
+2026-12-23T18:54:11.958Z promoted f81c548 to main; waiting for SonarQube Cloud to analyse this commit
+2026-12-23T19:13:47.829Z review: approved by Claude Code (operator, on the repository owner's instruction)
+2026-12-23T19:13:47.831Z resuming the Sonar gate wait for f81c548, already on main
+2026-12-23T19:13:48.332Z sonar gate on f81c548: ERROR (analysed 2026-12-23T18:54:17+0000)
+2026-12-23T19:13:50.503Z sonar gate failed: candidate reverted on main

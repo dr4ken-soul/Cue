@@ -32,6 +32,8 @@ import { createRun, scoutStep, triageStep, type OmegaRun } from "../src/omega/wo
 import { tirionRepair } from "../src/omega/workers.ts";
 import { createRenderer } from "../src/patrol/render.ts";
 import { serveBuild } from "../src/patrol/static-server.ts";
+import { hidesContent } from "../src/omega/review-policy.ts";
+import { pathToFileURL } from "node:url";
 import type { PatrolResult } from "../src/patrol/patrol.ts";
 import type { WorkItem } from "../src/lib/types.ts";
 
@@ -51,22 +53,6 @@ function arg(name: string, fallback: string): string {
 const REPO_ROOT = process.cwd();
 const MANIFEST = validateManifest(JSON.parse(readFileSync(resolve(arg("manifest", "scripts/manifest.live.json")), "utf8")));
 const MAX_ATTEMPTS = 3;
-/** Markers of content hidden from users or assistive technology; a candidate may not add them. */
-const HIDING = ["display:none", "visibility:hidden", "aria-hidden", "sr-only", "visually-hidden", "clip:rect"];
-
-/**
- * Whether a changed line hides content: a hiding style or class, or a bare
- * `hidden` attribute inside markup. Case and spacing are ignored.
- * @param {string} line Added source line.
- * @returns {boolean} True when the line adds hidden content.
- */
-export function hidesContent(line: string): boolean {
-  const lower = line.toLowerCase();
-  const squeezed = lower.split(/\s+/).join("");
-  if (HIDING.some((m) => squeezed.includes(m))) return true;
-  return lower.includes("<") && !lower.includes("overflow") && lower.split(/[\s<>/="'{}]+/).includes("hidden");
-}
-
 /**
  * Find a program on PATH once and use its absolute path from then on, so the
  * loop never relies on a PATH lookup when it runs git or pnpm.
@@ -381,8 +367,11 @@ async function promote(dir: string): Promise<void> {
   writeFileSync(join(dir, "repair.log"), log.join("\n") + "\n");
 }
 
-const promoteDir = arg("promote", "");
-(promoteDir ? promote(resolve(promoteDir)) : repair()).catch((err: unknown) => {
-  console.error(err instanceof Error ? err.message : String(err));
-  process.exit(1);
-});
+// Run only when executed directly, never when imported (for example by a test).
+if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
+  const promoteDir = arg("promote", "");
+  (promoteDir ? promote(resolve(promoteDir)) : repair()).catch((err: unknown) => {
+    console.error(err instanceof Error ? err.message : String(err));
+    process.exit(1);
+  });
+}
