@@ -1,6 +1,6 @@
 # CLAUDE.md — Cue
 
-> **G9 PLANNING BASELINE APPROVED; IMPLEMENTATION BUILT.** The four core documents remain the specification, and the Cue app, Omega workflow, tests and Night Shift driver now live in this repository. Implementation, the Sonar project, deployment and pushes to `main` have been authorised by the user; the Windows build, the demo video and the submission form remain separate actions that need their own authorisation.
+> **G9 PLANNING BASELINE APPROVED; IMPLEMENTATION BUILT.** The four core documents remain the specification, and the Cue app, Omega workflow, tests and Night Shift driver now live in this repository. Implementation, the Sonar project, deployment and pushes to `main` have been authorised by the user; the demo video and the submission form remain separate actions that need their own authorisation.
 
 ## 1. Project identity and current status
 
@@ -45,13 +45,13 @@ Do not re-create separate `ACCEPTANCE_GATES.md`, `TEST_MATRIX.md`, `PROJECT_BLUE
 
 ## 4. Design/spec gate ledger G0–G9
 
-These are **planning/specification gates**, not proof that an app or hackathon deliverable exists. G0–G8 record planning choices and concepts; G9 is the user's explicit approval of `CLAUDE.md`, `APP_BLUEPRINT.md`, `BUILD_GUIDE.md`, and `FRONTEND_SPEC.md` as the planning baseline, not a request to reselect delegated defaults. `README.md` is only an index. The current user-requested asset/design edits remain documentation-only; they do not authorize implementation, service use, uploads, repository actions, or publication.
+These are **planning/specification gates**, not proof that an app or hackathon deliverable exists. G0–G8 record planning choices and concepts; G9 is the user's explicit approval of `CLAUDE.md`, `APP_BLUEPRINT.md`, `BUILD_GUIDE.md`, and `FRONTEND_SPEC.md` as the planning baseline, not a request to reselect delegated defaults. `README.md` is only an index. Implementation and the services listed in §7 were authorised separately.
 
 | Gate | Topic | Planning record / approval status | Implementation or evidence still needed |
 |---|---|---|---|
 | G0 | Product identity and design dials | Route-state patrol / Evidence Folio direction and `DESIGN_VARIANCE=4/5`, `MOTION_INTENSITY=1/5`, `VISUAL_DENSITY=3/5` are documented delegated defaults; part of the G9 packet review. | UI implemented in `src/components/`; no formal content-density or usability review yet. |
 | G1 | User, first task, success | Developer/QA owner; overnight, evidence-backed route-state accessibility patrol with bounded draft repairs and human promotion control are documented defaults; part of G9. | Workflow implemented and exercised by the six-hour run; no external user validation yet. The intended outcome is a traceable report that separates observations, repairs, checks, human review and gaps, not a compliance score. |
-| G2 | Platform and product form | Tauri 2 Windows desktop, React/TypeScript, Win11 x64 24H2+ primary, Win10 x64 22H2 compatibility-only are documented; part of G9. | Tauri Linux shell builds and launches; no Windows host/session, native Windows build, or compatibility evidence yet. |
+| G2 | Platform and product form | Tauri 2 Windows desktop, React/TypeScript, Win11 x64 24H2+ primary, Win10 x64 22H2 compatibility-only are documented; part of G9. | Native Windows x64 build passes in CI (`.github/workflows/windows-build.yml`, run 51383456889 on Windows Server 2025, image windows-2025-vs2026): 30/30 tests pass on Windows and Tauri produces `Cue_0.1.0_x64_en-US.msi` and `Cue_0.1.0_x64-setup.exe`. A Windows 11 launch, native E2E and Windows 10 compatibility are not yet verified. |
 | G3 | Information architecture, content, copy | Welcome/Overview, Setup/Manifest, Night Shift, route-state inspector/trace, Patch Review, Evidence Folio/Morning Report, and Recovery Review are documented; conditional Quickstart CTA is specified; part of G9. | All seven surfaces are implemented and routed from `src/App.tsx`; the public Quickstart destination is not yet verified, so the CTA stays conditional. |
 | G4 | Interaction and UX contracts | Explicit JSON manifest/preflight, no unapproved route discovery, Omega triage, scoped Tirion patches, test/Sonar gate, durable checkpoint, explicit recovery, and no auto-merge are documented; part of G9. | Implemented; manifest, checkpoint, workflow and pull-the-plug recovery are covered by automated tests. Tirion patch promotion is not yet demonstrated. |
 | G5 | Composition and creative direction | Evidence Folio / Route Trace, centered hero, authentic Patrol UI below headline, distinct operational/evidence compositions, and paper/ink direction are user-approved in principle. The Evidence/Audit story uses a separate transparent foreground PNG in addition to its section-background JPG. | UI renders on Linux and on the deployed web build; no authentic Windows product capture yet. |
@@ -80,7 +80,7 @@ These event requirements are separate from design/specification gates G0–G9. �
 | ID | Requirement | Current status | What remains |
 |---|---|---|---|
 | AC-01 | Public repository with README, open-source license, and no committed secrets; create the project code, agents, and SonarQube project during the event. | **Passed (Observed)** | Public repository `dr4ken-soul/Cue` has a README, MIT `LICENSE`, `.env.example` only (no `.env` committed) and `runs/` gitignored. Code, agents and the Sonar project were created during the event. |
-| AC-02 | Build the project with Tirion and run the agent team on Omega. | **Partly passed** | Omega validates `omega.agent.json` and ran the agent team during the six-hour run. Tirion CLI 0.5.0.983 was invoked headlessly but returned 0/24 successful repairs because Groq's free tier rejected the requests (tokens per minute and ~100 requests per day). A Tirion repair needs a provider with enough quota. |
+| AC-02 | Build the project with Tirion and run the agent team on Omega. | **Partly passed** | Omega validates `omega.agent.json` and ran the agent team during the six-hour run, in which all 24 Tirion attempts failed: launched from the repository root, each request was 10207 tokens against Groq's 8000 free-tier cap. Since 2026-12-23 Tirion 0.5.0.983 runs each repair in a scoped workspace (about 4.5K tokens) and completed a real repair for `index.html`; that candidate was rejected at review because its hidden heading games the check. No Tirion candidate has yet passed tests and the Sonar gate. |
 | AC-03 | Public SonarQube Cloud project linked to the repository; the unchanged event quality gate passes on main. | **Live: project exists, gate status OK, token verified** | Project `dr4ken-soul_Cue` is public and the SonarCloud gate returns OK via the deployed `/api/sonar-status` endpoint (`tokenValid: true, gate: OK`). Record the exact main-branch result and preserve it at submission. |
 | AC-04 | Omega agents run unattended for at least six consecutive hours during the event, with a readable log. | **Passed (reported by run host)** | The six-hour unattended night shift finished at 2026-12-23T08:38:34Z with exit 0, 72 cycles, 360 route patrols, 76 model triage notes and 0 errors (run report on the run host; `runs/` is gitignored so the log is not in the repository). Attach that `nightshift.log` to the submission. |
 | AC-05 | Pull-the-plug recovery: stop the program mid-job, restart it, and continue from the last saved step without repeating completed work. | **Automated test passes; live demonstration outstanding** | `tests/recovery.test.ts` kills a real worker process mid-run and resumes from the durable checkpoint without repeating completed work. A live interruption still needs to be captured for the demo. |
@@ -93,7 +93,7 @@ These event requirements are separate from design/specification gates G0–G9. �
 
 - Research/planning is not a run or approval.
 - The discarded unauthorized prototype passed a local build, four Playwright tests, and automated axe checks on its own views. Those results are not Cue evidence and must not be reused or reported as a contest pass.
-- 2026-12-23: the Tauri Linux debug shell built and launched; no Windows build has run. The Sonar project and gate, the deployed web build, the six-hour run and the automated pull-the-plug test exist as recorded in AC-01 to AC-05. No OBS capture, demo or submission has been made.
+- 2026-12-23: the Tauri Linux debug shell built and launched, and the native Windows x64 build and tests passed in GitHub Actions on Windows Server 2025 (run 51383456889); no Windows 11 launch has been verified. The Sonar project and gate, the deployed web build, the six-hour run and the automated pull-the-plug test exist as recorded in AC-01 to AC-05. No OBS capture, demo or submission has been made.
 
 ## 6. User-approved product constraints
 
@@ -111,7 +111,7 @@ These event requirements are separate from design/specification gates G0–G9. �
 
 ### Current authorization
 
-**Authorised (2026-12-23):** implementation, package installs, builds, tests, the Groq provider, the Sonar project and analysis, the Vercel deployment, and commits and pushes to `origin/main` to close the documented gaps. **Not authorised here:** a Windows host/session, the demo video, the feedback form, submission and public social posts.
+**Authorised (2026-12-23):** implementation, package installs, builds, tests, the Groq provider, the Sonar project and analysis, the Vercel deployment, the Windows CI build on GitHub-hosted runners, Tirion repair runs, and commits and pushes to `origin/main` to close the documented gaps. **Not authorised here:** the demo video, the feedback form, submission and public social posts.
 
 ### Before implementation or contest submission
 
@@ -125,9 +125,9 @@ A previously skipped/ unanswered question, tool availability, a delegated planni
 
 ## 8. Service, privacy, and transfer guardrails
 
-- **No transfer is approved.** This includes source code, route manifests, URLs, DOM/page content, prompts, model context, command output, screenshots, traces, logs, findings, Sonar analysis, and credentials.
+- **Approved transfers only:** triage prompts and scoped repair files to Groq (directly and through Tirion), repository analysis to SonarQube Cloud, and the web build to Vercel. Anything else, including screenshots, traces, logs, findings and credentials, needs separate approval.
 - **Tirion:** current official documentation describes usage telemetry as on by default and release-channel session traces as off by default. If enabled/sent, a trace can include prompts, answers, commands, file contents, and pictures; images are not redacted. Tirion's selected model provider receives prompts, context, and tool results. Disabling telemetry does not make a remote model call local. Before any Tirion use, specify model/provider, exact context/files, telemetry and trace settings, cost, and consent. Current docs: https://www.tirioncode.com/reference/security/telemetry-and-feedback/ and https://www.tirioncode.com/reference/sandbox/windows/.
-- **Omega:** current repository docs state Node.js >=22.18.0; Windows support is partial. The CLI/TUI can send usage/crash telemetry by default; the reviewed repo documents `OMEGA_TELEMETRY=0` / `DO_NOT_TRACK=1` as opt-outs. Reconfirm version-specific settings before use. No Omega call or provider is approved.
+- **Omega:** current repository docs state Node.js >=22.18.0; Windows support is partial. The CLI/TUI can send usage/crash telemetry by default; the reviewed repo documents `OMEGA_TELEMETRY=0` / `DO_NOT_TRACK=1` as opt-outs. Reconfirm version-specific settings before use. Omega runs locally against the approved Groq provider.
 - **SonarQube Cloud:** public project analysis is the recommended contest route, but it uploads analysis from the project. The public project `dr4ken-soul_Cue` is approved and analyses the public repository. Before changing its scope or visibility, disclose source scope, exclusions, report contents, retention and account/cost.
 - Do not place tokens/secrets in frontend files, public issues, logs, screenshots, query strings, or these documents. Never ask for credentials in chat.
 

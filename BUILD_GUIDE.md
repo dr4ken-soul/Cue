@@ -1,6 +1,6 @@
 # Cue — Build, Verification, and Night Shift Submission Guide
 
-> **G9 PLANNING BASELINE APPROVED; IMPLEMENTATION BUILT.** The user later authorised implementation, the Groq provider, the Sonar project and pushes to `main`. This guide now tracks real evidence; event acceptance items are not passed merely because they are documented, and the Windows build, demo video and submission still need separate authorisation.
+> **G9 PLANNING BASELINE APPROVED; IMPLEMENTATION BUILT.** The user later authorised implementation, the Groq provider, the Sonar project and pushes to `main`. This guide now tracks real evidence; event acceptance items are not passed merely because they are documented, and the demo video and submission still need separate authorisation.
 
 ## 1. Purpose and evidence rules
 
@@ -24,8 +24,8 @@ A research result, draft, static mock, test from a deleted prototype, empty/idle
 
 ### Current authorization
 
-- Authorised: app code, installs, Tirion and Omega execution, the Groq provider, builds, tests, local preview, the Sonar project and scans, the Vercel deployment, commits and pushes to `origin/main`.
-- Not authorised: Windows sessions, the demo video, the feedback form, submissions and public posts.
+- Authorised: app code, installs, Tirion and Omega execution, the Groq provider, builds, tests, local preview, the Sonar project and scans, the Vercel deployment, the Windows CI build, commits and pushes to `origin/main`.
+- Not authorised: the demo video, the feedback form, submissions and public posts.
 - Observed 2026-12-23: the Cue app, Omega workflow, Night Shift driver and test suite exist in this repository; `pnpm test` passes 30 tests in 8 files and `pnpm build` succeeds. The GitHub `assets/` directory contains three section-background JPGs, a transparent Evidence/Audit foreground PNG, a transparent black-symbol logo PNG, and a symbol-only favicon PNG; exact paths and use are mapped in `FRONTEND_SPEC.md`.
 - A temporary unauthorized prototype was created and removed. It is not contest evidence and must not be reused. Any pre-event code would raise an eligibility concern under the published no-recycled-project rule; if uncertain, ask the event organizers before submission.
 - `pnpm dev` serves the UI on port 1420 for local development.
@@ -38,20 +38,20 @@ The user's delegation to choose a planning default is not an implementation, upl
 
 ## 3. Canonical design/spec gate register G0–G9
 
-These gate names match the canonical ledger in `CLAUDE.md`. They are **design/specification gates**, not event runtime/quality acceptance tests. G0–G8 choices and contracts are documented; G9 records the user's consolidated approval of the four core files as the planning baseline, not a request to reselect delegated defaults. The README is only an index. The current user-requested asset/design edits remain documentation-only; no implementation or external-action authorization follows.
+These gate names match the canonical ledger in `CLAUDE.md`. They are **design/specification gates**, not event runtime/quality acceptance tests. G0–G8 choices and contracts are documented; G9 records the user's consolidated approval of the four core files as the planning baseline, not a request to reselect delegated defaults. The README is only an index. Implementation and the services in `CLAUDE.md` §7 were authorised separately.
 
 | Gate | Planning record | Separate implementation or evidence dependency |
 |---|---|---|
-| G0 | Product identity, Evidence Folio / Route Trace direction, and design dials `4/5`, `1/5`, `3/5` are recorded delegated defaults. | No UI, actual-content density review, or usability result. |
-| G1 | Developer/QA owner, overnight route-state accessibility triage, bounded draft repairs, and a traceable honest Morning Report are documented. | No real task/workflow or user validation; no findings or report exists. |
-| G2 | Tauri 2 Windows desktop, React/TypeScript, Win11 x64 24H2+ primary and Win10 x64 22H2 compatibility-only are selected. | No agent-accessible Windows host, native build, Omega feasibility spike, or compatibility evidence. |
-| G3 | Welcome, Setup/Manifest, Night Shift, route-state inspector/trace, Patch Review, Evidence Folio/Morning Report, Recovery Review, and conditional Quickstart copy are documented. | No UI exists; a real verified public Quickstart destination is still needed before its CTA appears. |
-| G4 | Manifest/preflight, safe origin/action scope, Omega/Tirion handoffs, bounded retry, test/Sonar gate, checkpoint, explicit recovery, and no auto-merge are specified. | No implementation or end-to-end, checkpoint, or recovery tests. |
-| G5 | Evidence Folio / Route Trace, centered hero, authentic Patrol UI, distinct operational/evidence compositions, and paper/ink direction are user-approved in principle. The Evidence/Audit story has a separate transparent foreground PNG in addition to its background JPG. | No rendered app UI or authentic Windows product capture. |
+| G0 | Product identity, Evidence Folio / Route Trace direction, and design dials `4/5`, `1/5`, `3/5` are recorded delegated defaults. | UI implemented in `src/components/`; no formal content-density or usability review yet. |
+| G1 | Developer/QA owner, overnight route-state accessibility triage, bounded draft repairs, and a traceable honest Morning Report are documented. | Workflow implemented and exercised by the six-hour run; no external user validation yet. The outcome is an evidence-linked Morning Report with checks and gaps, not a compliance score. |
+| G2 | Tauri 2 Windows desktop, React/TypeScript, Win11 x64 24H2+ primary and Win10 x64 22H2 compatibility-only are selected. | Native Windows x64 build passes in CI (`.github/workflows/windows-build.yml`, run 51383456889 on Windows Server 2025, image windows-2025-vs2026): 30/30 tests pass on Windows and Tauri produces `Cue_0.1.0_x64_en-US.msi` and `Cue_0.1.0_x64-setup.exe`. A Windows 11 launch, native E2E and Windows 10 compatibility are not yet verified. |
+| G3 | Welcome, Setup/Manifest, Night Shift, route-state inspector/trace, Patch Review, Evidence Folio/Morning Report, Recovery Review, and conditional Quickstart copy are documented. | All seven surfaces are implemented and routed from `src/App.tsx`; the public Quickstart destination is not yet verified, so the CTA stays conditional. |
+| G4 | Manifest/preflight, safe origin/action scope, Omega/Tirion handoffs, bounded retry, test/Sonar gate, checkpoint, explicit recovery, and no auto-merge are specified. | Implemented; manifest, checkpoint, workflow and pull-the-plug recovery are covered by automated tests. No Tirion candidate has been promoted yet. |
+| G5 | Evidence Folio / Route Trace, centered hero, authentic Patrol UI, distinct operational/evidence compositions, and paper/ink direction are user-approved in principle. The Evidence/Audit story has a separate transparent foreground PNG in addition to its background JPG. | UI renders on Linux and on the deployed web build at https://cue-nightshift.vercel.app; no authentic Windows product capture yet. |
 | G6 | Light-first palette, type direction, tokens, breakpoints, and low-motion/moderate-density defaults are specified. | Contrast, font-license packaging, display scaling, screen-reader behavior, and native rendering are unverified. |
-| G7 | Cue GitHub `assets/` contains three section-background JPGs, transparent folder foreground `assets/cue-evidence-audit-foreground.png`, transparent black-symbol logo `assets/cue-logo.png`, and symbol-only favicon `assets/cue-favicon.png` with a warm-paper tile; all exact roles are mapped in `FRONTEND_SPEC.md`. | The section-image layout, brand placement, UI implementation, and authentic Windows product capture remain to be completed. |
-| G8 | Tauri/React, local Node/Omega, Tirion roles, MIT license, and the required public SonarQube Cloud path are selected for planning. | No install, service/project/scan, payload approval, provider decision, cost review, or Windows compatibility evidence. |
-| G9 | **Approved as the planning baseline on 2026-12-17 (Africa/Lagos); the current requested edits are documentation-only.** | The approval does not reopen delegated choices or authorize implementation or external actions; this update is not recorded as a new G9 re-review. |
+| G7 | Cue GitHub `assets/` contains three section-background JPGs, transparent folder foreground `assets/cue-evidence-audit-foreground.png`, transparent black-symbol logo `assets/cue-logo.png`, and symbol-only favicon `assets/cue-favicon.png` with a warm-paper tile; all exact roles are mapped in `FRONTEND_SPEC.md`. | Assets are wired into the UI and served from `public/assets/`; authentic Windows product capture remains outstanding. |
+| G8 | Tauri/React, local Node/Omega, Tirion roles, MIT license, and the required public SonarQube Cloud path are selected for planning. | Groq is the configured provider with a deterministic local fallback; Sonar project `dr4ken-soul_Cue` exists with gate OK; Tirion 0.5.0.983 runs scoped repairs through Groq. |
+| G9 | **Approved as the planning baseline on 2026-12-17 (Africa/Lagos).** | The approval does not reopen delegated choices; implementation was authorised separately and this update is not a new G9 re-review. |
 
 ## 4. Event acceptance ledger AC-01–AC-07
 
@@ -60,7 +60,7 @@ These seven IDs are the event/completion taxonomy, **not** the G0–G9 design/sp
 | ID | Event/submission requirement | Current status | Evidence needed to pass |
 |---|---|---|---|
 | AC-01 | Public repository with README, open-source license, and no committed secrets; project code, agents, and SonarQube project created during the event. | **Passed (Observed)** | Public repository with README, MIT `LICENSE`, `.env.example` only and `runs/` gitignored; code, agents and the Sonar project were created during the event. |
-| AC-02 | Build Cue with Tirion and run the agent team on Omega. | **Partly passed** | Omega validates the agent spec and ran the agent team during the six-hour run. Tirion was invoked 24 times headlessly with 0 successful repairs because Groq's free tier rejected the requests; a Tirion repair needs a provider with enough quota. |
+| AC-02 | Build Cue with Tirion and run the agent team on Omega. | **Partly passed** | Omega validates `omega.agent.json` and ran the agent team during the six-hour run, in which all 24 Tirion attempts failed: launched from the repository root, each request was 10207 tokens against Groq's 8000 free-tier cap. Since 2026-12-23 Tirion 0.5.0.983 runs each repair in a scoped workspace (about 4.5K tokens) and completed a real repair for `index.html`; that candidate was rejected at review because its hidden heading games the check. No Tirion candidate has yet passed tests and the Sonar gate. |
 | AC-03 | Public SonarQube Cloud project linked to repo; unchanged event quality gate passes on main. | **Live: project exists, gate OK, token verified via deployed endpoint** | `dr4ken-soul_Cue` is public; the SonarCloud quality gate returns OK (`tokenValid: true, gate: OK` at `/api/sonar-status`). Retain the main-branch scan evidence for submission and never weaken the gate. |
 | AC-04 | Omega agents run unattended for at least six consecutive hours during the event, with a readable log. | **Passed (reported by run host)** | Reported by the run host: the six-hour night shift finished at 2026-12-23T08:38:34Z with exit 0, 72 cycles, 360 route patrols, 76 model triage notes and 0 errors; `runs/` is gitignored so the log is not in the repository. Attach that `nightshift.log` to the submission. |
 | AC-05 | Pull-the-plug test: stop mid-job, restart, and continue from the last saved step without repeating completed work. | **Automated test passes; live capture outstanding** | `tests/recovery.test.ts` SIGKILLs a real worker mid-run and resumes from the durable checkpoint with no repeated route. A live interruption still needs to be captured for the demo. |
@@ -224,33 +224,33 @@ Every row is **not run** unless real evidence is later reviewed.
 
 | ID | Scenario | Expected result | Current status |
 |---|---|---|---|
-| T01 | Open Cue with no project/manifest | Explain setup; no fake scan, score, or zero-findings claim. | Not started |
-| T02 | Invalid manifest or unapproved origin | Block before navigation; identify the issue. | Not started |
-| T03 | Changed manifest/checkpoint version | Refuse unsafe resume/rebind; preserve record for review. | Not started |
-| T04 | Route-state selected in list | Inspector, trace, and evidence all resolve the same stable ID. | Not started |
-| T05 | Patrol observation | Record source, exact route/state, time, actual evidence, and uncertainty. | Not started |
-| T06 | Sonar issue intake | Store issue key/rule/status and source; no source context beyond approved scope. | Blocked: no Sonar project/approval |
-| T07 | Triage uncertain/duplicate finding | Link evidence, deduplicate without deleting raw observations; defer uncertain work. | Not started |
-| T08 | Tirion repair worker | Code change only in dedicated worktree; no unapproved file or target mutation. | Blocked: no Tirion/model approval |
-| T09 | Tests fail after patch | Candidate remains unverified; at most one bounded retry; preserve both attempts. | Not started |
-| T10 | Sonar gate fails | No promotion/merge; report exact failed gate and route to review. | Blocked: no Sonar project/approval |
-| T11 | Sonar gate passes | Candidate marked verified only after tests and gate pass; still no remote action without approval. | Blocked: no Sonar project/approval |
-| T12 | Interrupt during active Omega task | Durable checkpoint records last completed step and current task state. | Not started |
-| T13 | Restart after pull-the-plug | Resume at next unfinished step; no completed task repeats; log evidence matches. | Not started |
-| T14 | Corrupt/mismatched checkpoint | Block resume and preserve it; no silent reset. | Not started |
-| T15 | Six-hour unattended run | Real scheduled patrol/repair work, honest waits/errors, timestamped log for ≥6h. | Not started |
-| T16 | Permission denied/full storage | Safe stop with accurate preservation statement; no silent loss. | Not started |
-| T17 | No model/provider available | Fail safely or use approved local echo for wiring only; never report real findings. | Not started |
-| T18 | Telemetry and outbound traffic review | Only approved endpoints/payloads; settings verified; no secrets. | Blocked: no integration approval |
-| T19 | Keyboard-only core flow | Setup/review/recovery operable with visible focus and logical order. | Not started |
-| T20 | Screen reader, zoom, reduced motion | Semantic list/inspector/trace; status announcements; reflow; motion reduced. | Not started |
-| T21 | Narrow-screen view | Read/review only; no authoring or run controls. | Not started |
-| T22 | Windows 11 clean launch and native E2E | Actual app works on exact declared Windows/WebView2 version. | Blocked: no Windows session |
+| T01 | Open Cue with no project/manifest | Explain setup; no fake scan, score, or zero-findings claim. | Implemented: Welcome shows “No patrol run is selected” with no fake results; no automated UI test yet |
+| T02 | Invalid manifest or unapproved origin | Block before navigation; identify the issue. | Passed (automated): `tests/manifest.test.ts`, `tests/workflow.test.ts` |
+| T03 | Changed manifest/checkpoint version | Refuse unsafe resume/rebind; preserve record for review. | Passed (automated): `tests/checkpoint.test.ts` |
+| T04 | Route-state selected in list | Inspector, trace, and evidence all resolve the same stable ID. | Implemented in the UI; no automated UI test yet |
+| T05 | Patrol observation | Record source, exact route/state, time, actual evidence, and uncertainty. | Passed (automated): `tests/observations.test.ts`, `tests/workflow.test.ts` |
+| T06 | Sonar issue intake | Store issue key/rule/status and source; no source context beyond approved scope. | Implemented: `sonarIntake` reads open issues for `dr4ken-soul_Cue`; observed live with a validated token |
+| T07 | Triage uncertain/duplicate finding | Link evidence, deduplicate without deleting raw observations; defer uncertain work. | Passed (automated): `tests/workflow.test.ts` (no invented work item when no check fails) |
+| T08 | Tirion repair worker | Code change only in dedicated worktree; no unapproved file or target mutation. | Observed 2026-12-23: Tirion 0.5.0.983 completed a scoped repair in a temporary workspace and returned a diff for `index.html`; the candidate was rejected at review (hidden heading games the check) |
+| T09 | Tests fail after patch | Candidate remains unverified; at most one bounded retry; preserve both attempts. | Not demonstrated: no Tirion candidate has been applied and tested yet |
+| T10 | Sonar gate fails | No promotion/merge; report exact failed gate and route to review. | Not demonstrated for a Tirion candidate. On 2026-12-23 the gate on main failed (3 vulnerabilities from a nightshift.ts change) and passed again after the next commit |
+| T11 | Sonar gate passes | Candidate marked verified only after tests and gate pass; still no remote action without approval. | Not demonstrated for a Tirion candidate; main's gate is OK |
+| T12 | Interrupt during active Omega task | Durable checkpoint records last completed step and current task state. | Passed (automated): `tests/recovery.test.ts` |
+| T13 | Restart after pull-the-plug | Resume at next unfinished step; no completed task repeats; log evidence matches. | Passed (automated): `tests/recovery.test.ts` SIGKILLs a real worker and resumes with no repeated route; live capture outstanding |
+| T14 | Corrupt/mismatched checkpoint | Block resume and preserve it; no silent reset. | Passed (automated): `tests/checkpoint.test.ts` |
+| T15 | Six-hour unattended run | Real scheduled patrol/repair work, honest waits/errors, timestamped log for ≥6h. | Passed (reported by run host): finished 2026-12-23T08:38:34Z, exit 0, 72 cycles; log kept outside the repository |
+| T16 | Permission denied/full storage | Safe stop with accurate preservation statement; no silent loss. | Not tested |
+| T17 | No model/provider available | Fail safely or use approved local echo for wiring only; never report real findings. | Passed (automated): `tests/provider.test.ts` falls back to deterministic local notes |
+| T18 | Telemetry and outbound traffic review | Only approved endpoints/payloads; settings verified; no secrets. | Partly reviewed: outbound hosts are Groq, SonarCloud and the loopback target; Tirion telemetry to events.sonardata.io was blocked by the sandbox network |
+| T19 | Keyboard-only core flow | Setup/review/recovery operable with visible focus and logical order. | Not tested |
+| T20 | Screen reader, zoom, reduced motion | Semantic list/inspector/trace; status announcements; reflow; motion reduced. | Not tested |
+| T21 | Narrow-screen view | Read/review only; no authoring or run controls. | Not tested |
+| T22 | Windows 11 clean launch and native E2E | Actual app works on exact declared Windows/WebView2 version. | Partly: native x64 build and 30/30 tests pass on Windows Server 2025 in CI; Windows 11 launch and E2E not run |
 | T23 | Windows 10 compatibility | Exact supported scope/failures recorded; no security-support claim. | Blocked: no Windows session |
-| T24 | Tauri + Omega/Tirion feasibility spike | Local process handoff, checkpoint, and child-process cleanup work on Win11. | Blocked: no Windows session or implementation authorization |
+| T24 | Tauri + Omega/Tirion feasibility spike | Local process handoff, checkpoint, and child-process cleanup work on Win11. | Partly: tests including pull-the-plug recovery pass on Windows Server 2025; Tauri plus worker handoff on Windows 11 not run |
 | T25 | Authentic native still (supporting evidence, not a separate event rule) | Actual app on Windows; private data redacted. If no screenshot is needed, mark not collected rather than fabricate one. | Blocked: no app/host |
-| T26 | ≤3-minute demo | Shows Tirion build, Omega agents, Sonar gate, pull-the-plug, honest report. | Not started |
-| T27 | Submission | Repo, Sonar link, log, demo, and feedback form all accepted before cutoff. | Not started |
+| T26 | ≤3-minute demo | Shows Tirion build, Omega agents, Sonar gate, pull-the-plug, honest report. | Not started (user-owned) |
+| T27 | Submission | Repo, Sonar link, log, demo, and feedback form all accepted before cutoff. | Not started (user-owned) |
 
 ## 8. Evidence record and stop conditions
 

@@ -33,7 +33,9 @@ pnpm nightshift # six-hour unattended night shift on loopback
 
 Status: the core workflow is implemented and `pnpm test` passes 30 tests in 8 files, including a real pull-the-plug recovery test. The Tauri Linux shell builds and launches. The SonarQube project `dr4ken-soul_Cue` is public with gate OK, and the deployed app at https://cue-nightshift.vercel.app verifies the Groq provider and Sonar gate at `/api/provider` and `/api/sonar-status`. The six-hour unattended night shift (`pnpm nightshift`) finished at 2026-12-23T08:38:34Z with exit 0, 72 cycles, 360 route patrols and 0 errors; run logs stay in `~/.cue` and are not committed.
 
-Outstanding: the Tauri Windows build needs a Windows host, Tirion repairs returned 0/24 because Groq's free tier rejected the requests, and the demo video and feedback form are still to be done.
+Windows: the `Windows build` GitHub Actions workflow builds the native x64 MSI and NSIS installers and passes all 30 tests on Windows Server 2025; download them from the run's `cue-windows-x64` artifact. Tirion: the six-hour run's 24 repair attempts failed because Tirion was launched from the repository root and exceeded Groq's free-tier token cap. Repairs now run in a scoped workspace and complete, though no Tirion candidate has passed review yet.
+
+Outstanding: a Windows 11 launch and capture, a Tirion candidate that passes tests and the Sonar gate, the demo video and the feedback form.
 
 
 ## Selected planning defaults
@@ -56,6 +58,6 @@ The official Night Shift rules and schedule were rechecked on **2026-12-17 (Afri
 
 ## Authorization boundary
 
-Implementation, the Groq provider, the Sonar project, the Vercel deployment and pushes to `main` are authorised. A Windows session, the demo video, the feedback form, submission and public posts each still need separate authorisation.
+Implementation, the Groq provider, the Sonar project, the Vercel deployment and pushes to `main` are authorised. The Windows CI build is authorised. The demo video, the feedback form, submission and public posts each still need separate authorisation.
 
 A temporary prototype was removed and must not be reused as contest code, test evidence, or a screenshot source. See `CLAUDE.md` for the full historical and privacy record.

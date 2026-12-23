@@ -105,9 +105,9 @@ export function Welcome(props: { state: CueState; onStart: () => void }) {
             Implemented: manifest validation, allowlisted HTTP observations, a durable
             checkpointed Omega workflow with three role-scoped agents, Recovery Review,
             an Evidence Folio with local export and scoped deletion, and a Patch Review
-            surface for candidates. Verified: a six-hour unattended run and the
-            SonarQube gate. Not yet available: the Windows Tauri build, which needs a
-            Windows host, and Tirion patch generation, which needs provider quota.
+            surface for candidates. Verified: a six-hour unattended run, the SonarQube
+            gate and a native Windows x64 build in CI. Not yet verified: a Windows 11
+            launch, and a Tirion patch that passes review, tests and the Sonar gate.
           </p>
         )}
       </section>

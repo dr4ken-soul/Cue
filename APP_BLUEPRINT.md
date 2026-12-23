@@ -1,13 +1,13 @@
 # Cue — Application Blueprint
 
-> **G9 PLANNING BASELINE APPROVED; IMPLEMENTATION BUILT.** The user delegated planning choices; this blueprint records the assistant-selected defaults and their rationale. The user approved the four core planning documents on 2026-12-17 (Africa/Lagos) and later authorised the implementation that now lives in this repository. The Windows build, demo video and submission still require separate authorisation.
+> **G9 PLANNING BASELINE APPROVED; IMPLEMENTATION BUILT.** The user delegated planning choices; this blueprint records the assistant-selected defaults and their rationale. The user approved the four core planning documents on 2026-12-17 (Africa/Lagos) and later authorised the implementation that now lives in this repository. The demo video and submission still require separate authorisation.
 
 ## 1. Status, scope, and source of truth
 
 - **Project:** Cue — local-first, desktop-first route-state accessibility regression patrol and repair-triage tool for Night Shift.
 - **Planning date:** 2026-12-17 (Africa/Lagos).
 - **Selected planning architecture:** Tauri 2 Windows desktop app; React/TypeScript UI; local Node.js 22.18+ Omega worker; Tirion coding agent/repair worker; SonarQube Cloud quality gate.
-- **Status:** Decisions below were selected under the user's explicit “you choose” delegation and approved as the current planning baseline through G9. The current requested asset/design edits are documentation-only; implementation and tests remain separate, unperformed work.
+- **Status:** Decisions below were selected under the user's explicit “you choose” delegation and approved as the current planning baseline through G9. Implementation and tests were authorised separately and now exist in this repository.
 - **Observed worktree (2026-12-23):** the React/TypeScript UI, Omega workflow and workers (`src/omega/`), local API worker (`server/`), serverless status endpoints (`api/`), Tauri 2 host (`src-tauri/`), Night Shift driver (`scripts/nightshift.ts`) and 30 passing tests exist here, and SonarQube project `dr4ken-soul_Cue` is public with gate OK. The GitHub `assets/` directory contains the three section-background JPGs, the transparent Evidence/Audit foreground PNG, and the logo/favicon PNGs; their exact paths and use are mapped in `FRONTEND_SPEC.md`.
 - **Current authorisation:** implementation, installs, builds, tests, the Groq provider, the Sonar project and analysis, the Vercel deployment and pushes to `origin/main` are authorised. A Windows session, the demo video, the feedback form and submission are not.
 - **Event constraint (official rules/schedule rechecked 2026-12-17 Africa/Lagos):** planning may happen beforehand, but project code, agents, and the SonarQube project must be created during the Dec 17–23, 2026 IST event. The submission cutoff is Dec 23, 11:59 PM IST = **7:29 PM WAT (Africa/Lagos)**. No code from the deleted prototype may be reused. Recheck the official countdown before submission; see links in §14.
@@ -270,7 +270,7 @@ Accessibility verification targets WCAG 2.2 AA-oriented practice where applicabl
 
 | Tool | Selected planning role | Current research snapshot | Status |
 |---|---|---|---|
-| Tauri 2 + WebView2 | Windows desktop shell. | Tauri WebDriver/WebView2 documentation supports a native Windows E2E route; Windows build needs C++ Build Tools, WebView2, and Rust. | Linux debug shell builds and launches; Windows build still needs a Windows host. |
+| Tauri 2 + WebView2 | Windows desktop shell. | Tauri WebDriver/WebView2 documentation supports a native Windows E2E route; Windows build needs C++ Build Tools, WebView2, and Rust. | Linux debug shell builds and launches; native Windows x64 installers build in CI on Windows Server 2025. |
 | React + TypeScript | Frontend UI and shared types. | Fits Tauri UI and TypeScript Omega ecosystem. | Selected for planning; no packages installed. |
 | Node.js >=22.18.0 | Omega runtime. | Current Omega docs list this runtime minimum. | Selected floor; exact runtime pin at implementation. |
 | Omega TypeScript libraries (`@future-agi/omega-core`, `@future-agi/omega-sdk`, `@future-agi/omega-memory`) | Durable agent team. | Official Night Shift quickstart lists these packages; do not install packages under the `@omega` scope. | Role selected; no install/run. Windows support partial. |
@@ -286,11 +286,11 @@ The G9 baseline approval is recorded on 2026-12-17 (Africa/Lagos). The following
 
 1. **UI assets:** use the three background JPGs, separate transparent foreground PNG, transparent logo PNG, and favicon PNG at the exact paths and roles in `FRONTEND_SPEC.md` §11; apply the specified foreground/background placement in the UI.
 2. **Event-window work:** project code, agents, and the SonarQube project must be created during the event. Never reuse the deleted prototype or its artifacts.
-3. **Windows access (open):** the strategy is chosen (disposable Win11 24H2+ primary, separate Win10 22H2 compatibility), but no agent-accessible host/session is available, so only the Tauri Linux shell has been built.
-4. **Model/provider (resolved):** Groq is the approved provider with a deterministic local fallback. Its free tier (about 100 requests per day and a tokens-per-minute cap) blocked every Tirion repair attempt in the six-hour run (0/24), so a Tirion patch needs a provider with enough quota.
+3. **Windows (partly resolved):** GitHub's Windows Server 2025 runner builds the native x64 MSI and NSIS installers and passes all 30 tests (`.github/workflows/windows-build.yml`). A Windows 11 24H2+ launch and Windows 10 22H2 compatibility remain unverified.
+4. **Model/provider (resolved):** Groq is the approved provider with a deterministic local fallback. Its free-tier per-minute token cap blocked all 24 Tirion attempts in the six-hour run because Tirion was launched from the repository root (10207 tokens per request). Tirion now runs in a scoped workspace (about 4.5K tokens) and completes.
 5. **Sonar (resolved):** public project `dr4ken-soul_Cue` exists and its gate returns OK through `/api/sonar-status`.
 6. **Implementation authorisation (resolved):** the user authorised the implementation now in this repository.
-7. **Real tests/evidence:** the Sonar gate, the six-hour run and the automated pull-the-plug test exist. The Windows build, native E2E, a live pull-the-plug capture, the authentic ≤3-minute demo and the feedback form remain outstanding. A native still is supporting evidence only, not a separate event requirement.
+7. **Real tests/evidence:** the Sonar gate, the six-hour run and the automated pull-the-plug test exist. A Windows 11 launch, native E2E, a live pull-the-plug capture, the authentic ≤3-minute demo and the feedback form remain outstanding. A native still is supporting evidence only, not a separate event requirement.
 
 ## 14. Research references (current planning basis, not Cue test results)
 
