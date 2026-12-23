@@ -11,6 +11,11 @@
   "candidate": "f215d121c6118641e68bb78a927cc6fdb4d83d6a",
   "attempt": 3,
   "startedAt": "2026-12-23T19:18:24.110Z",
-  "status": "awaiting-review",
-  "sonar": null
+  "status": "verified",
+  "sonar": {
+    "gate": "OK",
+    "analysedAt": "2026-12-23T19:21:27+0000"
+  },
+  "reviewer": "Claude Code (operator, on the repository owner's instruction)",
+  "promoted": "5f409155b14374544d0afe29415301ca1eb90b7a"
 }

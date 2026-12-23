@@ -93,7 +93,7 @@ function Save-Capture([string]$name) {
 $window = Wait-Element $ae::RootElement (New-Object System.Windows.Automation.PropertyCondition($ae::ProcessIdProperty, $ProcessId)) 60
 if (-not $window) { throw "No UI Automation window found for cue.exe (pid $ProcessId)." }
 "window: name='$($window.Current.Name)' class='$($window.Current.ClassName)' framework='$($window.Current.FrameworkId)'"
-$window.SetFocus()
+try { $window.SetFocus() } catch { "focus: not available on this desktop session; continuing without it" }
 
 $navCondition = New-Object System.Windows.Automation.AndCondition(
   (New-Object System.Windows.Automation.PropertyCondition($ae::ControlTypeProperty, [System.Windows.Automation.ControlType]::Group)),
