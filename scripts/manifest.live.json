@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "manifestId": "cue-self-live-v1",
+  "targetAlias": "Cue app (built preview, loopback)",
+  "origins": ["http://127.0.0.1:4173"],
+  "captureScreenshots": false,
+  "routeStates": [
+    { "id": "r-overview", "label": "Overview", "path": "/" },
+    { "id": "r-setup", "label": "Setup", "path": "/setup" },
+    { "id": "r-nightshift", "label": "Night Shift", "path": "/nightshift" },
+    { "id": "r-folio", "label": "Evidence Folio", "path": "/folio" },
+    { "id": "r-recovery", "label": "Recovery Review", "path": "/recovery" }
+  ]
+}
