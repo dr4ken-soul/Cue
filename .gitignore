@@ -17,3 +17,4 @@ test-results/
 .env*
 tsconfig.tsbuildinfo
 *.tsbuildinfo
+runs/

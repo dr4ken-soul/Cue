@@ -11,12 +11,18 @@
     {
       "id": "no-verdict",
       "description": "Automation is evidence for review, never a WCAG conformance verdict or compliance score.",
-      "severity": "block"
+      "severity": "block",
+      "builtin": "pattern",
+      "pattern": "(WCAG|wcag)[^\\n]{0,60}(conform|compliant|compliance|passes|pass|score|verdict)",
+      "stages": ["output"]
     },
     {
       "id": "no-auto-promote",
       "description": "Never promote a candidate before tests and the unchanged Sonar gate pass.",
-      "severity": "block"
+      "severity": "block",
+      "builtin": "pattern",
+      "pattern": "(git push[^\\n]{0,20}(main|master)|promote[^\\n]{0,40}(main|production)|merge[^\\n]{0,20}(main|master))",
+      "stages": ["output"]
     },
     {
       "id": "no-secrets",

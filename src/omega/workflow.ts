@@ -9,7 +9,7 @@ import { manifestHash } from "../lib/manifest.ts";
 import { patrolRoute, type PatrolResult } from "../patrol/patrol.ts";
 import { interpretTriage, type ProviderConfig, type TriageNote } from "../lib/provider.ts";
 import type { RouteRow } from "../lib/state";
-import type { Manifest, SonarIssue, TraceEvent, WorkItem } from "../lib/types";
+import type { Checkpoint, Manifest, SonarIssue, TraceEvent, WorkItem } from "../lib/types.ts";
 
 export interface OmegaRun {
   runId: string;
@@ -37,6 +37,33 @@ export function createRun(manifest: Manifest, runId = newRunId()): OmegaRun {
     manifestHash: manifestHash(manifest),
     completedRouteIds: [],
     pendingRouteIds: manifest.routeStates.map((r) => r.id),
+    workItems: [],
+    events: [],
+    triageNotes: new Map(),
+    sonarIssues: [],
+  };
+}
+
+/**
+ * Rebuild a run from a validated checkpoint. Completed routes stay completed
+ * and are never re-enqueued; pending routes are resumed in manifest order.
+ * Events are not replayed (the durable log on disk is the record).
+ */
+export function resumeRun(manifest: Manifest, checkpoint: Checkpoint): OmegaRun {
+  const known = new Set(manifest.routeStates.map((r) => r.id));
+  for (const id of checkpoint.completedRouteIds) {
+    if (!known.has(id)) {
+      throw new Error(`Checkpoint refers to route ${id} which is not in this manifest.`);
+    }
+  }
+  const completed = [...checkpoint.completedRouteIds];
+  const pending = manifest.routeStates.map((r) => r.id).filter((id) => !completed.includes(id));
+  return {
+    runId: checkpoint.runId,
+    manifest,
+    manifestHash: manifestHash(manifest),
+    completedRouteIds: completed,
+    pendingRouteIds: pending,
     workItems: [],
     events: [],
     triageNotes: new Map(),

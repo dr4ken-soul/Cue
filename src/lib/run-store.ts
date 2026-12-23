@@ -68,6 +68,20 @@ export function ensureRunDir(runId: string): string {
   return dir;
 }
 
+/** Persist a map of route results so a resumed run keeps its completed rows. */
+export function saveRouteResults(runId: string, results: Record<string, unknown>): string {
+  ensureRunDir(runId);
+  const path = runFile(runId, "results.json");
+  writeFileSync(path, JSON.stringify(results, null, 2) + "\n");
+  return path;
+}
+
+export function loadRouteResults(runId: string): Record<string, unknown> | null {
+  const path = runFile(runId, "results.json");
+  if (!existsSync(path)) return null;
+  return JSON.parse(readFileSync(path, "utf8")) as Record<string, unknown>;
+}
+
 /** Append-only event log. Corrections are new events, never rewrites. */
 export function appendEvent(runId: string, event: Omit<TraceEvent, "seq">): TraceEvent {
   const dir = ensureRunDir(runId);

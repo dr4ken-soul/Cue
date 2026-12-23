@@ -69,11 +69,44 @@ export async function omegaRun(repoRoot: string, input: string): Promise<WorkerR
   return run(process.execPath, [bin, "run", "--spec", join(repoRoot, "omega.agent.json"), "--input", input], 120_000);
 }
 
-/** Ask Tirion for a bounded repair in an isolated worktree (headless). */
+/**
+ * Ask Tirion for a bounded repair in an isolated worktree (headless).
+ *
+ * Groq's free tier caps tokens per minute, and Tirion's tool catalogue pushes
+ * a request over that cap (observed: 8451 requested against an 8000 limit).
+ * The call therefore runs in `ask` mode with tools denied and a small output
+ * budget so the request fits. If the provider still refuses, the failure is
+ * reported verbatim and no patch is invented.
+ */
 export async function tirionRepair(prompt: string, cwd: string): Promise<WorkerResult> {
   const bin = tirionBin();
   if (!bin) {
     return { ok: false, stdout: "", stderr: "Tirion CLI is not installed on this host.", exitCode: null, command: "tirion --prompt" };
   }
-  return run(bin, ["--prompt", prompt, "--format", "jsonl", "-C", cwd, "--access", "workspace", "--prompt-permission-mode", "allow-and-record"], 300_000);
+  const providerArgs = process.env.GROQ_MODEL ? ["--build-provider-profile", "groq", "--build-base-model", process.env.GROQ_MODEL] : [];
+  return run(
+    bin,
+    [
+      "--prompt",
+      prompt,
+      "--format",
+      "jsonl",
+      "-C",
+      cwd,
+      "--access",
+      "manual",
+      ...providerArgs,
+      "--mode",
+      "ask",
+      "--no-subagents",
+      "--no-memory-auto-save",
+      "--reasoning-effort",
+      "off",
+      "--max-output-tokens",
+      "128",
+      "--deny-tool",
+      "*",
+    ],
+    300_000,
+  );
 }
