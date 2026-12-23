@@ -158,7 +158,9 @@ jobs:
           "CUE_EXE=$($exe.FullName)" >> $env:GITHUB_ENV
 
       - name: Install the NVDA screen reader for automation
-        run: npx --yes @guidepup/setup@0.30.0 setup --ci
+        run: |
+          npx --yes @guidepup/setup@0.30.0 setup --ci
+          npx --yes @guidepup/setup@0.30.0 install nvda
 
       - name: Launch Cue, run the UI Automation check on x64 and listen with NVDA
         shell: pwsh
@@ -172,7 +174,7 @@ jobs:
           node scripts/screen-reader.ts
           $code = $LASTEXITCODE
           Write-Output '----- NVDA transcript -----'
-          Get-Content native-evidence/nvda-transcript.txt
+          Get-Content native-evidence/nvda-transcript.txt -ErrorAction SilentlyContinue
           Stop-Process -Id $app.Id -ErrorAction SilentlyContinue
           exit $code
 
